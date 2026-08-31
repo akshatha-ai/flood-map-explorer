@@ -56,7 +56,9 @@ jobs:
         run: node scripts/build-event-previews.mjs
 
       - name: Validate generated catalog
-        run: node scripts/build-event-catalog.mjs --validate-only
+        run: |
+          node scripts/build-event-catalog.mjs --validate-only
+          FLOODLENS_REQUIRE_EVENT_MANIFESTS=1 npm run check:data
 
       - name: Upload generated assets
         shell: bash

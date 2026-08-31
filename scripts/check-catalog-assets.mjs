@@ -11,13 +11,17 @@ const catalog = JSON.parse(
   await readFile(resolve(dataDirectory, "catalog.json"), "utf8"),
 );
 const errors = validateCatalog(catalog);
+const requireEventManifests =
+  process.env.FLOODLENS_REQUIRE_EVENT_MANIFESTS === "1";
 let relativeLayers = 0;
 
 for (const event of catalog.events) {
   try {
     await access(resolve(dataDirectory, "events", event.id, "manifest.json"));
   } catch {
-    errors.push(`${event.id}: per-event manifest is missing`);
+    if (requireEventManifests) {
+      errors.push(`${event.id}: per-event manifest is missing`);
+    }
   }
   for (const entry of event.dates) {
     for (const observation of Object.values(entry.observations)) {
