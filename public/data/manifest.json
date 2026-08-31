@@ -1,0 +1,118 @@
+{
+  "generatedAt": "2026-08-31T01:22:48.008Z",
+  "area": {
+    "name": "Seattle and western Washington",
+    "center": [
+      47.6062,
+      -122.3321
+    ],
+    "bounds": [
+      -123.5,
+      46.5,
+      -121,
+      49
+    ]
+  },
+  "dates": [
+    {
+      "date": "2025-12-14",
+      "eventLabel": "Early event",
+      "siena": {
+        "product": "SIENA Sentinel-1 SAR",
+        "resolutionMeters": 30,
+        "filename": "SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20251214T141324_20251214T141349_062312_07CD9C_C253_sigma0_vv_30m_cog.tif",
+        "url": "https://floodtrace-cogs.s3.us-east-2.amazonaws.com/2025-12-14/SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20251214T141324_20251214T141349_062312_07CD9C_C253_sigma0_vv_30m_cog.tif",
+        "bounds": [
+          -122.55449038685873,
+          46.886065730103496,
+          -118.78653619412236,
+          48.92828402432376
+        ],
+        "acquiredAt": "2025-12-14T14:13:24Z"
+      },
+      "viirs": {
+        "product": "NOAA/JPSS VIIRS 1-day composite",
+        "resolutionMeters": 375,
+        "url": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2025/12/14/VIIRS-Flood-1day-GLB011_v2r1_blend_s202512141821320_e202512142303116_c202512150303314.tif",
+        "filename": "VIIRS-Flood-1day-GLB011_v2r1_blend_s202512141821320_e202512142303116_c202512150303314.tif",
+        "bounds": [
+          -135,
+          45,
+          -120,
+          60
+        ],
+        "width": 4448,
+        "height": 4448,
+        "acquiredAt": "2025-12-14T18:21:32Z"
+      }
+    },
+    {
+      "date": "2025-12-17",
+      "eventLabel": "Later event",
+      "siena": {
+        "product": "SIENA Sentinel-1 SAR",
+        "resolutionMeters": 30,
+        "filename": "SIENA_2classes_RGB_S1C_IW_GRDH_1SDV_20251217T015314_20251217T015339_005485_00AECC_1AE3_sigma0_vv_30m_cog.tif",
+        "url": "https://floodtrace-cogs.s3.us-east-2.amazonaws.com/2025-12-17/SIENA_2classes_RGB_S1C_IW_GRDH_1SDV_20251217T015314_20251217T015339_005485_00AECC_1AE3_sigma0_vv_30m_cog.tif",
+        "bounds": [
+          -122.70486468031191,
+          47.08152680216246,
+          -118.85807309363571,
+          49.12493397976767
+        ],
+        "acquiredAt": "2025-12-17T01:53:14Z"
+      },
+      "viirs": {
+        "product": "NOAA/JPSS VIIRS 1-day composite",
+        "resolutionMeters": 375,
+        "url": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2025/12/17/VIIRS-Flood-1day-GLB011_v2r1_blend_s202512171844257_e202512172229098_c202512180303427.tif",
+        "filename": "VIIRS-Flood-1day-GLB011_v2r1_blend_s202512171844257_e202512172229098_c202512180303427.tif",
+        "bounds": [
+          -135,
+          45,
+          -120,
+          60
+        ],
+        "width": 4448,
+        "height": 4448,
+        "acquiredAt": "2025-12-17T18:44:25Z"
+      }
+    }
+  ],
+  "legends": {
+    "siena": [
+      {
+        "label": "Pre-event water",
+        "color": "#2251ff",
+        "value": "1"
+      },
+      {
+        "label": "Flood inundation",
+        "color": "#ff334f",
+        "value": "3"
+      }
+    ],
+    "viirs": [
+      {
+        "label": "Normal open water",
+        "color": "#2463eb",
+        "value": "99"
+      },
+      {
+        "label": "Lower flood fraction",
+        "color": "#60dff5",
+        "value": "101–149"
+      },
+      {
+        "label": "Higher flood fraction",
+        "color": "#ff493d",
+        "value": "150–200"
+      },
+      {
+        "label": "Cloud / no observation",
+        "color": "#a7adb8",
+        "value": "30"
+      }
+    ]
+  }
+}
