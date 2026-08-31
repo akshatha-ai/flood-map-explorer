@@ -11,6 +11,8 @@ node_modules
 dist
 dist-ssr
 *.local
+test-results/
+playwright-report/
 
 # Editor directories and files
 .vscode/*
@@ -22,3 +24,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Scheduled FloodLens ingestion output is published to R2, not Git.
+public/data/.preview-sources.json
+public/data/events/

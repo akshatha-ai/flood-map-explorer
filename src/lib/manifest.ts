@@ -1,4 +1,10 @@
-import type { Bounds, FloodManifest } from '../types'
+import type {
+  Bounds,
+  FloodCatalog,
+  FloodEvent,
+  Observation,
+  ProductKey,
+} from '../types'
 
 function isBounds(value: unknown): value is Bounds {
   return (
@@ -8,49 +14,133 @@ function isBounds(value: unknown): value is Bounds {
   )
 }
 
-export function parseManifest(value: unknown): FloodManifest {
-  if (!value || typeof value !== 'object') {
-    throw new Error('The flood-map manifest is not an object.')
-  }
-
-  const manifest = value as Partial<FloodManifest>
-  if (
-    !manifest.area ||
-    !isBounds(manifest.area.bounds) ||
-    !Array.isArray(manifest.area.center) ||
-    manifest.area.center.length !== 2
-  ) {
-    throw new Error('The manifest is missing a valid map area.')
-  }
-  if (!Array.isArray(manifest.dates) || manifest.dates.length === 0) {
-    throw new Error('The manifest does not contain any flood-map dates.')
-  }
-  if (!manifest.legends?.siena || !manifest.legends.viirs) {
-    throw new Error('The manifest is missing product legends.')
-  }
-
-  for (const entry of manifest.dates) {
-    if (
-      typeof entry.date !== 'string' ||
-      !entry.siena?.url ||
-      !entry.viirs?.url ||
-      !entry.siena.previewUrl ||
-      !entry.viirs.previewUrl ||
-      !isBounds(entry.siena.bounds) ||
-      !isBounds(entry.viirs.bounds)
-    ) {
-      throw new Error(`Invalid data entry for ${entry.date || 'unknown date'}.`)
-    }
-  }
-
-  return manifest as FloodManifest
+function isCenter(value: unknown): value is [number, number] {
+  return (
+    Array.isArray(value) &&
+    value.length === 2 &&
+    value.every((coordinate) => typeof coordinate === 'number')
+  )
 }
 
-export async function loadManifest(signal?: AbortSignal): Promise<FloodManifest> {
-  const url = new URL('data/manifest.json', document.baseURI)
-  const response = await fetch(url, { signal, cache: 'no-store' })
-  if (!response.ok) {
-    throw new Error(`Could not load map data (HTTP ${response.status}).`)
+function isSafeUrl(value: unknown) {
+  if (typeof value !== 'string' || value.length === 0) return false
+  if (value.startsWith('data/')) return true
+  try {
+    const url = new URL(value)
+    return url.protocol === 'https:'
+  } catch {
+    return false
   }
-  return parseManifest(await response.json())
+}
+
+function isObservation(value: unknown, product: ProductKey): value is Observation {
+  if (!value || typeof value !== 'object') return false
+  const observation = value as Partial<Observation>
+  return (
+    observation.product === product &&
+    typeof observation.id === 'string' &&
+    typeof observation.label === 'string' &&
+    typeof observation.resolutionMeters === 'number' &&
+    isBounds(observation.bounds) &&
+    isSafeUrl(observation.sourceUrl) &&
+    Array.isArray(observation.layers) &&
+    observation.layers.every(
+      (layer) =>
+        (layer.kind === 'image' || layer.kind === 'tilejson') &&
+        isSafeUrl(layer.url) &&
+        (!layer.bounds || isBounds(layer.bounds)),
+    ) &&
+    Array.isArray(observation.legend)
+  )
+}
+
+function isEvent(value: unknown): value is FloodEvent {
+  if (!value || typeof value !== 'object') return false
+  const event = value as Partial<FloodEvent>
+  if (
+    typeof event.id !== 'string' ||
+    typeof event.name !== 'string' ||
+    typeof event.country !== 'string' ||
+    !isBounds(event.bounds) ||
+    !isCenter(event.center) ||
+    !Array.isArray(event.zones) ||
+    !Array.isArray(event.dates) ||
+    !Array.isArray(event.news) ||
+    !isSafeUrl(event.sourceUrl)
+  ) {
+    return false
+  }
+  if (
+    !event.zones.every(
+      (zone) =>
+        typeof zone.id === 'string' &&
+        typeof zone.name === 'string' &&
+        isCenter(zone.center),
+    ) ||
+    !event.news.every(
+      (item) =>
+        typeof item.id === 'string' &&
+        typeof item.title === 'string' &&
+        isSafeUrl(item.url),
+    )
+  ) {
+    return false
+  }
+  return event.dates.every((entry) => {
+    if (typeof entry.date !== 'string' || !entry.observations) return false
+    return (['sar', 'viirs'] as ProductKey[]).every((product) => {
+      const observation = entry.observations[product]
+      return !observation || isObservation(observation, product)
+    })
+  })
+}
+
+export function parseCatalog(value: unknown): FloodCatalog {
+  if (!value || typeof value !== 'object') {
+    throw new Error('The flood catalog is not an object.')
+  }
+
+  const catalog = value as Partial<FloodCatalog>
+  if (
+    catalog.schemaVersion !== 1 ||
+    typeof catalog.generatedAt !== 'string' ||
+    !catalog.health ||
+    typeof catalog.health.checkedAt !== 'string'
+  ) {
+    throw new Error('The flood catalog metadata is invalid.')
+  }
+  if (!Array.isArray(catalog.events) || catalog.events.length === 0) {
+    throw new Error('The catalog does not contain any flood events.')
+  }
+  const eventIds = new Set<string>()
+  for (const event of catalog.events) {
+    if (!isEvent(event) || eventIds.has(event.id)) {
+      throw new Error('The catalog contains an invalid or duplicate event.')
+    }
+    eventIds.add(event.id)
+  }
+  return catalog as FloodCatalog
+}
+
+export async function loadCatalog(signal?: AbortSignal): Promise<FloodCatalog> {
+  const localUrl = new URL('data/catalog.json', document.baseURI).href
+  const remoteUrl =
+    import.meta.env.VITE_CATALOG_URL ||
+    'https://pub-f93f7d9aa0c645bdaff6605e5c450bdd.r2.dev/derived/catalog.json'
+  let remoteError = ''
+  try {
+    const response = await fetch(remoteUrl, { signal, cache: 'no-store' })
+    if (response.ok) return parseCatalog(await response.json())
+    remoteError = `HTTP ${response.status}`
+  } catch (reason) {
+    if (signal?.aborted) throw reason
+    remoteError = reason instanceof Error ? reason.message : 'network error'
+  }
+  const fallback = await fetch(localUrl, { signal, cache: 'no-store' })
+  if (!fallback.ok) {
+    throw new Error(
+      `Could not load flood data (remote: ${remoteError}; local: HTTP ${fallback.status}).`,
+    )
+  }
+  return parseCatalog(await fallback.json())
 }

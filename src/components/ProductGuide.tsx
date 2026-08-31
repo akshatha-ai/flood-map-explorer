@@ -1,8 +1,13 @@
-import type { FloodDate, FloodManifest, ProductKey } from '../types'
+import type {
+  EventDate,
+  FloodEvent,
+  Observation,
+  ProductKey,
+} from '../types'
 
 interface ProductGuideProps {
-  entry: FloodDate
-  legends: FloodManifest['legends']
+  event: FloodEvent
+  entry: EventDate
   onOpenGuide: () => void
 }
 
@@ -16,96 +21,124 @@ const dateTimeFormatter = new Intl.DateTimeFormat('en-US', {
   timeZoneName: 'short',
 })
 
-function ProductLegend({
-  product,
-  legends,
-}: {
-  product: ProductKey
-  legends: FloodManifest['legends']
-}) {
-  return (
-    <div className="legend-list">
-      {legends[product].map((item) => (
-        <div className="legend-item" key={`${product}-${item.value}`}>
-          <span className="legend-swatch" style={{ background: item.color }} />
-          <span>{item.label}</span>
-        </div>
-      ))}
-    </div>
-  )
-}
-
-function formatAcquisition(value: string | null) {
+function formatAcquisition(value: string | null | undefined) {
   return value ? dateTimeFormatter.format(new Date(value)) : 'Time unavailable'
 }
 
+function providerDescription(observation: Observation) {
+  if (observation.provider === 'gfm') {
+    return 'Copernicus GFM combines three flood-mapping algorithms over near-real-time Sentinel-1 radar scenes. Radar works through clouds and at night.'
+  }
+  if (observation.provider === 'siena') {
+    return 'SIENA classifies fine Sentinel-1 radar pixels from one satellite pass. Radar works through clouds and at night.'
+  }
+  return 'VIIRS estimates water-covered fractions from visible and infrared observations composited over a day. Clouds and shadows can limit the view.'
+}
+
+function ProductCard({
+  product,
+  observation,
+}: {
+  product: ProductKey
+  observation?: Observation
+}) {
+  if (!observation) {
+    return (
+      <article className={`product-card ${product}-card unavailable-card`}>
+        <div className="product-title">
+          <span className="product-mark">{product === 'sar' ? 'SAR' : 'V'}</span>
+          <div>
+            <h3>{product === 'sar' ? 'Radar observation' : 'NOAA/JPSS VIIRS'}</h3>
+            <span>Coverage pending or unavailable</span>
+          </div>
+        </div>
+        <p>
+          The event can appear before both satellite products are ready. No
+          observation from another date is substituted.
+        </p>
+      </article>
+    )
+  }
+
+  return (
+    <article className={`product-card ${product}-card`}>
+      <div className="product-title">
+        <span className="product-mark">{product === 'sar' ? 'SAR' : 'V'}</span>
+        <div>
+          <h3>{observation.label}</h3>
+          <span>
+            {observation.resolutionMeters} m pixels · {observation.status}
+          </span>
+        </div>
+      </div>
+      <p>{providerDescription(observation)}</p>
+      <div className="legend-list">
+        {observation.legend.map((item) => (
+          <div className="legend-item" key={`${item.value}-${item.label}`}>
+            <span className="legend-swatch" style={{ background: item.color }} />
+            <span>{item.label}</span>
+          </div>
+        ))}
+      </div>
+      {observation.qualityNote && (
+        <p className="quality-note">{observation.qualityNote}</p>
+      )}
+      <div className="source-meta">
+        <span>{formatAcquisition(observation.acquiredAt)}</span>
+        <a href={observation.sourceUrl} target="_blank" rel="noreferrer">
+          Open provider source ↗
+        </a>
+        <span>
+          {observation.sourceOwned
+            ? 'Archived in project-owned storage'
+            : 'Served by the official provider'}
+        </span>
+      </div>
+    </article>
+  )
+}
+
 export function ProductGuide({
+  event,
   entry,
-  legends,
   onOpenGuide,
 }: ProductGuideProps) {
+  const sar = entry.observations.sar
+  const viirs = entry.observations.viirs
+  const acquisitionGap =
+    sar?.acquiredAt && viirs?.acquiredAt
+      ? Math.abs(
+          new Date(sar.acquiredAt).getTime() -
+            new Date(viirs.acquiredAt).getTime(),
+        ) /
+        (1000 * 60 * 60)
+      : null
+
   return (
     <aside className="guide" aria-label="Product guide and map legend">
       <div className="guide-heading">
-        <span className="eyebrow">Reading the map</span>
-        <h2>Two sensors, two views of water</h2>
+        <span className="eyebrow">Reading {event.region}</span>
+        <h2>Two sensors, one event area</h2>
         <p>
-          Pan or zoom either map; its partner follows. Hover to place a matching
-          location marker on both maps.
+          Pan or zoom either map; its partner follows. Observation times and
+          availability can differ.
         </p>
+        {acquisitionGap !== null && (
+          <span className="time-gap">
+            Observations are {acquisitionGap.toFixed(1)} hours apart
+          </span>
+        )}
       </div>
 
-      <article className="product-card siena-card">
-        <div className="product-title">
-          <span className="product-mark">S1</span>
-          <div>
-            <h3>SIENA Sentinel-1 SAR</h3>
-            <span>Sharper detail · 30 m pixels</span>
-          </div>
-        </div>
-        <p>
-          Radar sends microwave pulses to the ground, so it can observe through
-          clouds and at night. It captures one satellite pass rather than a
-          daily composite.
-        </p>
-        <ProductLegend product="siena" legends={legends} />
-        <div className="source-meta">
-          <span>{formatAcquisition(entry.siena.acquiredAt)}</span>
-          <a href={entry.siena.url} target="_blank" rel="noreferrer">
-            SIENA source archive ↗
-          </a>
-        </div>
-      </article>
-
-      <article className="product-card viirs-card">
-        <div className="product-title">
-          <span className="product-mark">V</span>
-          <div>
-            <h3>NOAA/JPSS VIIRS</h3>
-            <span>Daily overview · 375 m pixels</span>
-          </div>
-        </div>
-        <p>
-          VIIRS uses visible and infrared light. Its daily composite covers a
-          wider area, but clouds and winter shadows can obscure the surface.
-        </p>
-        <ProductLegend product="viirs" legends={legends} />
-        <div className="source-meta">
-          <span>Composite starts {formatAcquisition(entry.viirs.acquiredAt)}</span>
-          <a href={entry.viirs.url} target="_blank" rel="noreferrer">
-            Archived VIIRS GeoTIFF ↗
-          </a>
-        </div>
-      </article>
+      <ProductCard product="sar" observation={sar} />
+      <ProductCard product="viirs" observation={viirs} />
 
       <details className="interpretation-note">
         <summary>Why don’t the flood shapes match exactly?</summary>
         <p>
-          A single VIIRS pixel is about 156 times the area of a 30 m SIENA
-          pixel. VIIRS reports the estimated flooded fraction inside that larger
-          cell, while SIENA classifies finer radar pixels during a specific
-          overpass. Timing, clouds, vegetation, terrain, and each algorithm’s
-          water baseline also affect the result.
+          Pixel size, acquisition timing, clouds, vegetation, terrain, and each
+          provider’s algorithm affect the result. Agreement raises confidence;
+          disagreement is a reason to seek another source.
         </p>
       </details>
       <button type="button" className="learn-more-button" onClick={onOpenGuide}>

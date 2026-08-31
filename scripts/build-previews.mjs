@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 
 import { createWriteStream } from "node:fs";
-import { mkdir, rm, stat, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm, stat, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Readable } from "node:stream";
 import { finished } from "node:stream/promises";
+import { parseArgs } from "node:util";
 import { fromFile } from "geotiff";
 import { PNG } from "pngjs";
 import proj4 from "proj4";
@@ -13,20 +15,21 @@ import unzipper from "unzipper";
 
 const R2_BASE =
   "https://pub-f93f7d9aa0c645bdaff6605e5c450bdd.r2.dev";
-const AREA_BOUNDS = [-123.5, 46.5, -121, 49];
-const WIDTH = 1000;
-const HEIGHT = 1400;
+const WESTERN_WASHINGTON = [-123.5, 46.5, -121, 49];
+const NEPAL_CORRIDOR = [84.5, 26.8, 85.9, 28.6];
 const OUTLINE_RADIUS = 3;
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, "..");
 const temporaryDirectory = "/tmp/flood-map-previews";
 
-const PRODUCTS = [
+const DEFAULT_PRODUCTS = [
   {
     date: "2025-12-14",
     product: "siena",
     source: `${R2_BASE}/source/siena/2025-12-14.zip`,
     signature: "20251214T141324_20251214T141349_062312_07CD9C_C253",
+    displayBounds: WESTERN_WASHINGTON,
+    output: "public/data/previews/2025-12-14-siena.png",
     geographicBounds: [
       -122.55449038685873, 46.886065730103496, -118.78653619412236,
       48.92828402432376,
@@ -37,6 +40,8 @@ const PRODUCTS = [
     product: "siena",
     source: `${R2_BASE}/source/siena/2025-12-17.zip`,
     signature: "20251217T015314_20251217T015339_005485_00AECC_1AE3",
+    displayBounds: WESTERN_WASHINGTON,
+    output: "public/data/previews/2025-12-17-siena.png",
     geographicBounds: [
       -122.70486468031191, 47.08152680216246, -118.85807309363571,
       49.12493397976767,
@@ -47,12 +52,25 @@ const PRODUCTS = [
     product: "viirs",
     source: `${R2_BASE}/source/viirs/2025-12-14/VIIRS-Flood-1day-GLB011_v2r1_blend_s202512141821320_e202512142303116_c202512150303314.tif`,
     geographicBounds: [-135, 45, -120, 60],
+    displayBounds: WESTERN_WASHINGTON,
+    output: "public/data/previews/2025-12-14-viirs.png",
   },
   {
     date: "2025-12-17",
     product: "viirs",
     source: `${R2_BASE}/source/viirs/2025-12-17/VIIRS-Flood-1day-GLB011_v2r1_blend_s202512171844257_e202512172229098_c202512180303427.tif`,
     geographicBounds: [-135, 45, -120, 60],
+    displayBounds: WESTERN_WASHINGTON,
+    output: "public/data/previews/2025-12-17-viirs.png",
+  },
+  {
+    date: "2026-08-26",
+    product: "viirs",
+    source:
+      "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/08/26/VIIRS-Flood-1day-GLB089_v2r1_blend_s202608260623038_e202608260910545_c202608270323124.tif",
+    geographicBounds: [75, 15, 90, 30],
+    displayBounds: NEPAL_CORRIDOR,
+    output: "public/data/previews/nepal-2026-08-26-viirs.png",
   },
 ];
 
@@ -176,13 +194,13 @@ function isFlood(product, value) {
     : value > 100 && value <= 200;
 }
 
-function applyFloodOutline(png, mask, product) {
+function applyFloodOutline(png, mask, product, width, height) {
   const outline =
     product === "siena" ? [116, 6, 27, 255] : [130, 45, 5, 255];
   const outlined = new Uint8Array(mask.length);
-  for (let y = 0; y < HEIGHT; y += 1) {
-    for (let x = 0; x < WIDTH; x += 1) {
-      if (!mask[y * WIDTH + x]) continue;
+  for (let y = 0; y < height; y += 1) {
+    for (let x = 0; x < width; x += 1) {
+      if (!mask[y * width + x]) continue;
       for (let offsetY = -OUTLINE_RADIUS; offsetY <= OUTLINE_RADIUS; offsetY += 1) {
         for (let offsetX = -OUTLINE_RADIUS; offsetX <= OUTLINE_RADIUS; offsetX += 1) {
           if (offsetX * offsetX + offsetY * offsetY > OUTLINE_RADIUS ** 2) continue;
@@ -190,11 +208,11 @@ function applyFloodOutline(png, mask, product) {
           const targetY = y + offsetY;
           if (
             targetX >= 0 &&
-            targetX < WIDTH &&
+            targetX < width &&
             targetY >= 0 &&
-            targetY < HEIGHT
+            targetY < height
           ) {
-            outlined[targetY * WIDTH + targetX] = 1;
+            outlined[targetY * width + targetX] = 1;
           }
         }
       }
@@ -213,11 +231,14 @@ function applyFloodOutline(png, mask, product) {
 async function render(product) {
   const { tiff, cleanup } = await openProduct(product);
   try {
+    const width = product.width ?? 1000;
+    const height = product.height ?? 1400;
+    const areaBounds = product.displayBounds;
     const image = await tiff.getImage();
     const project = sourceProjection(image.getGeoKeys());
     const [originX, originY] = image.getOrigin();
     const [resolutionX, resolutionY] = image.getResolution();
-    const sampleBounds = overlap(AREA_BOUNDS, product.geographicBounds);
+    const sampleBounds = overlap(areaBounds, product.geographicBounds);
     const sourcePoints = geographicGrid(sampleBounds).map(project);
     const pixelPoints = sourcePoints.map(([x, y]) => [
       (x - originX) / resolutionX,
@@ -233,25 +254,25 @@ async function render(product) {
     ];
     const values = await image.readRasters({
       window,
-      width: WIDTH,
-      height: HEIGHT,
+      width,
+      height,
       interleave: true,
     });
-    const png = new PNG({ width: WIDTH, height: HEIGHT });
-    const floodMask = new Uint8Array(WIDTH * HEIGHT);
-    const north = latitudeToMercator(AREA_BOUNDS[3]);
-    const south = latitudeToMercator(AREA_BOUNDS[1]);
+    const png = new PNG({ width, height });
+    const floodMask = new Uint8Array(width * height);
+    const north = latitudeToMercator(areaBounds[3]);
+    const south = latitudeToMercator(areaBounds[1]);
     let floodPixels = 0;
 
-    for (let outputY = 0; outputY < HEIGHT; outputY += 1) {
+    for (let outputY = 0; outputY < height; outputY += 1) {
       const latitude = mercatorToLatitude(
-        north + (south - north) * ((outputY + 0.5) / HEIGHT),
+        north + (south - north) * ((outputY + 0.5) / height),
       );
-      for (let outputX = 0; outputX < WIDTH; outputX += 1) {
+      for (let outputX = 0; outputX < width; outputX += 1) {
         const longitude =
-          AREA_BOUNDS[0] +
-          (AREA_BOUNDS[2] - AREA_BOUNDS[0]) * ((outputX + 0.5) / WIDTH);
-        const outputIndex = outputY * WIDTH + outputX;
+          areaBounds[0] +
+          (areaBounds[2] - areaBounds[0]) * ((outputX + 0.5) / width);
+        const outputIndex = outputY * width + outputX;
         if (!intersects([longitude, latitude], product.geographicBounds)) continue;
         const [x, y] = project([longitude, latitude]);
         const pixelX = (x - originX) / resolutionX;
@@ -259,22 +280,22 @@ async function render(product) {
         const readX = Math.max(
           0,
           Math.min(
-            WIDTH - 1,
+            width - 1,
             Math.round(
-              ((pixelX - window[0]) / (window[2] - window[0])) * (WIDTH - 1),
+              ((pixelX - window[0]) / (window[2] - window[0])) * (width - 1),
             ),
           ),
         );
         const readY = Math.max(
           0,
           Math.min(
-            HEIGHT - 1,
+            height - 1,
             Math.round(
-              ((pixelY - window[1]) / (window[3] - window[1])) * (HEIGHT - 1),
+              ((pixelY - window[1]) / (window[3] - window[1])) * (height - 1),
             ),
           ),
         );
-        const value = values[readY * WIDTH + readX];
+        const value = values[readY * width + readX];
         const style = pixelStyle(product.product, value);
         const pngIndex = outputIndex * 4;
         png.data[pngIndex] = style[0];
@@ -288,26 +309,56 @@ async function render(product) {
       }
     }
 
-    applyFloodOutline(png, floodMask, product.product);
+    applyFloodOutline(png, floodMask, product.product, width, height);
 
     const outputPath = resolve(
       root,
-      `public/data/previews/${product.date}-${product.product}.png`,
+      product.output,
     );
     await mkdir(dirname(outputPath), { recursive: true });
-    await writeFile(
-      outputPath,
-      PNG.sync.write(png, { colorType: 6, deflateLevel: 9 }),
-    );
+    const contents = PNG.sync.write(png, { colorType: 6, deflateLevel: 9 });
+    await writeFile(outputPath, contents);
     console.log(
       `${product.date} ${product.product}: ${floodPixels} flood pixels -> ${outputPath}`,
     );
+    return {
+      date: product.date,
+      product: product.product,
+      source: product.source,
+      output: product.output.replace(/^public\//, ""),
+      bounds: areaBounds,
+      floodPixels,
+      bytes: contents.byteLength,
+      sha256: createHash("sha256").update(contents).digest("hex"),
+    };
   } finally {
     await tiff.close();
     await cleanup();
   }
 }
 
+const { values } = parseArgs({
+  options: {
+    config: { type: "string" },
+  },
+});
+const products = values.config
+  ? JSON.parse(await readFile(resolve(process.cwd(), values.config), "utf8"))
+  : DEFAULT_PRODUCTS;
+if (!Array.isArray(products) || products.length === 0) {
+  throw new Error("Preview configuration must contain at least one product.");
+}
 await mkdir(temporaryDirectory, { recursive: true });
-for (const product of PRODUCTS) await render(product);
+const generated = [];
+for (const product of products) generated.push(await render(product));
+const indexPath = resolve(root, "public/data/previews/index.json");
+await mkdir(dirname(indexPath), { recursive: true });
+await writeFile(
+  indexPath,
+  `${JSON.stringify(
+    { generatedAt: new Date().toISOString(), previews: generated },
+    null,
+    2,
+  )}\n`,
+);
 await rm(temporaryDirectory, { recursive: true, force: true });

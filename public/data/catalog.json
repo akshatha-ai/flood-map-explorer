@@ -1,0 +1,3410 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-08-31T05:37:48.359Z",
+  "health": {
+    "status": "healthy",
+    "checkedAt": "2026-08-31T05:37:48.359Z",
+    "lastSuccessfulUpdate": "2026-08-31T05:37:48.359Z",
+    "message": "GDACS, NOAA VFM, and EODC GFM ingestion completed."
+  },
+  "events": [
+    {
+      "id": "gdacs-fl-1104124",
+      "name": "Nepal floods",
+      "country": "Nepal",
+      "region": "Bagmati Province",
+      "status": "active",
+      "severity": "orange",
+      "source": "GDACS",
+      "sourceUrl": "https://www.gdacs.org/report.aspx?eventid=1104124&episodeid=1&eventtype=FL",
+      "updatedAt": "2026-08-31T01:10:56.000Z",
+      "startDate": "2026-08-26",
+      "endDate": "2026-08-28",
+      "bounds": [
+        84.85,
+        27.15,
+        85.85,
+        28.45
+      ],
+      "center": [
+        27.9,
+        85.3
+      ],
+      "zoom": 8,
+      "summary": "GDACS-reported flood event in Nepal with satellite coverage along the Bhote Koshi–Trishuli corridor and downstream context.",
+      "caveat": "A fast, debris-heavy mountain flood can peak and recede between overpasses. VIIRS pixels are coarse, and these maps do not show casualties, damage, trapped people, road safety, or peak water height.",
+      "zones": [
+        {
+          "id": "rasuwa",
+          "name": "Rasuwa",
+          "description": "Upper Trishuli and mountain corridor",
+          "center": [
+            28.12,
+            85.28
+          ],
+          "zoom": 10,
+          "keywords": [
+            "Trishuli",
+            "Bhote Koshi",
+            "Syabrubesi"
+          ]
+        },
+        {
+          "id": "nuwakot",
+          "name": "Nuwakot",
+          "description": "Downstream Trishuli context",
+          "center": [
+            27.91,
+            85.16
+          ],
+          "zoom": 10,
+          "keywords": [
+            "Bidur",
+            "Trishuli River"
+          ]
+        }
+      ],
+      "dates": [
+        {
+          "date": "2026-08-26",
+          "label": "First available VIIRS composite",
+          "observations": {
+            "viirs": {
+              "id": "nepal-2026-viirs-2026-08-26",
+              "product": "viirs",
+              "provider": "viirs",
+              "label": "NOAA/JPSS VIIRS 1-day composite",
+              "resolutionMeters": 375,
+              "status": "available",
+              "bounds": [
+                84.5,
+                26.8,
+                85.9,
+                28.6
+              ],
+              "acquiredAt": "2026-08-26T06:23:03Z",
+              "periodEnd": "2026-08-26T09:10:54Z",
+              "sourceUrl": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/08/26/VIIRS-Flood-1day-GLB089_v2r1_blend_s202608260623038_e202608260910545_c202608270323124.tif",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "image",
+                  "url": "data/previews/nepal-2026-08-26-viirs.png",
+                  "bounds": [
+                    84.5,
+                    26.8,
+                    85.9,
+                    28.6
+                  ],
+                  "attribution": "NOAA/JPSS VIIRS"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Normal open water",
+                  "color": "#2463eb",
+                  "value": "99"
+                },
+                {
+                  "label": "Lower flood fraction",
+                  "color": "#60dff5",
+                  "value": "101–149"
+                },
+                {
+                  "label": "Higher flood fraction",
+                  "color": "#ff493d",
+                  "value": "150–200"
+                },
+                {
+                  "label": "Cloud / no observation",
+                  "color": "#a7adb8",
+                  "value": "30"
+                }
+              ],
+              "qualityNote": "Cloud and no-observation classes dominate much of this mountain view. Orange pixels are detections, while blank or gray pixels must not be interpreted as dry."
+            }
+          }
+        },
+        {
+          "date": "2026-08-27",
+          "label": "NOAA VIIRS daily composite",
+          "observations": {
+            "viirs": {
+              "id": "gdacs-fl-1104124-viirs-2026-08-27",
+              "product": "viirs",
+              "provider": "viirs",
+              "label": "NOAA/JPSS VIIRS 1-day composite",
+              "resolutionMeters": 375,
+              "status": "available",
+              "bounds": [
+                84.85,
+                27.15,
+                85.85,
+                28.45
+              ],
+              "acquiredAt": "2026-08-27T06:22:38Z",
+              "periodEnd": "2026-08-27T08:54:49Z",
+              "sourceUrl": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/08/27/VIIRS-Flood-1day-GLB089_v2r1_blend_s202608270622388_e202608270854491_c202608280326159.tif",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "image",
+                  "url": "https://pub-f93f7d9aa0c645bdaff6605e5c450bdd.r2.dev/derived/events/gdacs-fl-1104124/2026-08-27-viirs-1.png",
+                  "bounds": [
+                    84.85,
+                    27.15,
+                    85.85,
+                    28.45
+                  ],
+                  "attribution": "NOAA/JPSS VIIRS"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Normal open water",
+                  "color": "#2463eb",
+                  "value": "99"
+                },
+                {
+                  "label": "Lower flood fraction",
+                  "color": "#60dff5",
+                  "value": "101–149"
+                },
+                {
+                  "label": "Higher flood fraction",
+                  "color": "#ff493d",
+                  "value": "150–200"
+                },
+                {
+                  "label": "Cloud / no observation",
+                  "color": "#a7adb8",
+                  "value": "30"
+                }
+              ],
+              "qualityNote": "1 NOAA VIIRS source tile rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
+            }
+          }
+        },
+        {
+          "date": "2026-08-28",
+          "label": "Copernicus GFM SAR observation",
+          "observations": {
+            "sar": {
+              "id": "gdacs-fl-1104124-gfm-2026-08-28",
+              "product": "sar",
+              "provider": "gfm",
+              "label": "Copernicus GFM ensemble SAR",
+              "resolutionMeters": 20,
+              "status": "available",
+              "bounds": [
+                84.85,
+                27.15,
+                85.85,
+                28.45
+              ],
+              "acquiredAt": "2026-08-28T12:22:06.000Z",
+              "sourceUrl": "https://stac.eodc.eu/api/v1/collections/GFM/items/ENSEMBLE_FLOOD_20260828T122206_VV_AS020M_E033N027T3",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F28%2FENSEMBLE_FLOOD_20260828T122051_VV_AS020M_E033N024T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F28%2FENSEMBLE_FLOOD_20260828T122116_VV_AS020M_E033N024T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F28%2FENSEMBLE_FLOOD_20260828T122116_VV_AS020M_E033N027T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F28%2FENSEMBLE_FLOOD_20260828T122141_VV_AS020M_E033N027T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F28%2FENSEMBLE_FLOOD_20260828T122206_VV_AS020M_E033N027T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Observed flood extent",
+                  "color": "#169eb0",
+                  "value": "1–254"
+                }
+              ],
+              "qualityNote": "5 intersecting GFM products; 5 include advisory flags and 5 include reference-water assets."
+            },
+            "viirs": {
+              "id": "gdacs-fl-1104124-viirs-2026-08-28",
+              "product": "viirs",
+              "provider": "viirs",
+              "label": "NOAA/JPSS VIIRS 1-day composite",
+              "resolutionMeters": 375,
+              "status": "available",
+              "bounds": [
+                84.85,
+                27.15,
+                85.85,
+                28.45
+              ],
+              "acquiredAt": "2026-08-28T06:07:59Z",
+              "periodEnd": "2026-08-28T09:11:27Z",
+              "sourceUrl": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/08/28/VIIRS-Flood-1day-GLB089_v2r1_blend_s202608280607592_e202608280911279_c202608290319551.tif",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "image",
+                  "url": "https://pub-f93f7d9aa0c645bdaff6605e5c450bdd.r2.dev/derived/events/gdacs-fl-1104124/2026-08-28-viirs-1.png",
+                  "bounds": [
+                    84.85,
+                    27.15,
+                    85.85,
+                    28.45
+                  ],
+                  "attribution": "NOAA/JPSS VIIRS"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Normal open water",
+                  "color": "#2463eb",
+                  "value": "99"
+                },
+                {
+                  "label": "Lower flood fraction",
+                  "color": "#60dff5",
+                  "value": "101–149"
+                },
+                {
+                  "label": "Higher flood fraction",
+                  "color": "#ff493d",
+                  "value": "150–200"
+                },
+                {
+                  "label": "Cloud / no observation",
+                  "color": "#a7adb8",
+                  "value": "30"
+                }
+              ],
+              "qualityNote": "1 NOAA VIIRS source tile rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
+            }
+          }
+        },
+        {
+          "date": "2026-08-29",
+          "label": "Copernicus GFM SAR observation",
+          "observations": {
+            "sar": {
+              "id": "gdacs-fl-1104124-gfm-2026-08-29",
+              "product": "sar",
+              "provider": "gfm",
+              "label": "Copernicus GFM ensemble SAR",
+              "resolutionMeters": 20,
+              "status": "available",
+              "bounds": [
+                84.85,
+                27.15,
+                85.85,
+                28.45
+              ],
+              "acquiredAt": "2026-08-29T00:27:16.000Z",
+              "sourceUrl": "https://stac.eodc.eu/api/v1/collections/GFM/items/ENSEMBLE_FLOOD_20260829T002716_VV_AS020M_E033N027T3",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F29%2FENSEMBLE_FLOOD_20260829T002626_VV_AS020M_E033N027T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F29%2FENSEMBLE_FLOOD_20260829T002651_VV_AS020M_E033N027T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F29%2FENSEMBLE_FLOOD_20260829T002716_VV_AS020M_E033N024T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F29%2FENSEMBLE_FLOOD_20260829T002716_VV_AS020M_E033N027T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Observed flood extent",
+                  "color": "#169eb0",
+                  "value": "1–254"
+                }
+              ],
+              "qualityNote": "4 intersecting GFM products; 4 include advisory flags and 4 include reference-water assets."
+            },
+            "viirs": {
+              "id": "nepal-2026-viirs-2026-08-26",
+              "product": "viirs",
+              "provider": "viirs",
+              "label": "NOAA/JPSS VIIRS 1-day composite",
+              "resolutionMeters": 375,
+              "status": "available",
+              "bounds": [
+                84.5,
+                26.8,
+                85.9,
+                28.6
+              ],
+              "acquiredAt": "2026-08-26T06:23:03Z",
+              "periodEnd": "2026-08-26T09:10:54Z",
+              "sourceUrl": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/08/26/VIIRS-Flood-1day-GLB089_v2r1_blend_s202608260623038_e202608260910545_c202608270323124.tif",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "image",
+                  "url": "data/previews/nepal-2026-08-26-viirs.png",
+                  "bounds": [
+                    84.5,
+                    26.8,
+                    85.9,
+                    28.6
+                  ],
+                  "attribution": "NOAA/JPSS VIIRS"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Normal open water",
+                  "color": "#2463eb",
+                  "value": "99"
+                },
+                {
+                  "label": "Lower flood fraction",
+                  "color": "#60dff5",
+                  "value": "101–149"
+                },
+                {
+                  "label": "Higher flood fraction",
+                  "color": "#ff493d",
+                  "value": "150–200"
+                },
+                {
+                  "label": "Cloud / no observation",
+                  "color": "#a7adb8",
+                  "value": "30"
+                }
+              ],
+              "qualityNote": "Cloud and no-observation classes dominate much of this mountain view. Orange pixels are detections, while blank or gray pixels must not be interpreted as dry."
+            }
+          }
+        },
+        {
+          "date": "2026-08-30",
+          "label": "NOAA VIIRS daily composite",
+          "observations": {
+            "viirs": {
+              "id": "gdacs-fl-1104124-viirs-2026-08-30",
+              "product": "viirs",
+              "provider": "viirs",
+              "label": "NOAA/JPSS VIIRS 1-day composite",
+              "resolutionMeters": 375,
+              "status": "available",
+              "bounds": [
+                84.85,
+                27.15,
+                85.85,
+                28.45
+              ],
+              "acquiredAt": "2026-08-30T06:12:48Z",
+              "periodEnd": "2026-08-30T08:53:32Z",
+              "sourceUrl": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/08/30/VIIRS-Flood-1day-GLB089_v2r1_blend_s202608300612481_e202608300853320_c202608310323383.tif",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "image",
+                  "url": "https://pub-f93f7d9aa0c645bdaff6605e5c450bdd.r2.dev/derived/events/gdacs-fl-1104124/2026-08-30-viirs-1.png",
+                  "bounds": [
+                    84.85,
+                    27.15,
+                    85.85,
+                    28.45
+                  ],
+                  "attribution": "NOAA/JPSS VIIRS"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Normal open water",
+                  "color": "#2463eb",
+                  "value": "99"
+                },
+                {
+                  "label": "Lower flood fraction",
+                  "color": "#60dff5",
+                  "value": "101–149"
+                },
+                {
+                  "label": "Higher flood fraction",
+                  "color": "#ff493d",
+                  "value": "150–200"
+                },
+                {
+                  "label": "Cloud / no observation",
+                  "color": "#a7adb8",
+                  "value": "30"
+                }
+              ],
+              "qualityNote": "1 NOAA VIIRS source tile rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
+            }
+          }
+        },
+        {
+          "date": "2026-08-31",
+          "label": "Copernicus GFM SAR observation",
+          "observations": {
+            "sar": {
+              "id": "gdacs-fl-1104124-gfm-2026-08-31",
+              "product": "sar",
+              "provider": "gfm",
+              "label": "Copernicus GFM ensemble SAR",
+              "resolutionMeters": 20,
+              "status": "available",
+              "bounds": [
+                84.85,
+                27.15,
+                85.85,
+                28.45
+              ],
+              "acquiredAt": "2026-08-31T00:11:27.000Z",
+              "sourceUrl": "https://stac.eodc.eu/api/v1/collections/GFM/items/ENSEMBLE_FLOOD_20260831T001127_VV_AS020M_E033N024T3",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F31%2FENSEMBLE_FLOOD_20260831T001012_VV_AS020M_E033N027T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F31%2FENSEMBLE_FLOOD_20260831T001037_VV_AS020M_E033N024T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F31%2FENSEMBLE_FLOOD_20260831T001037_VV_AS020M_E033N027T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F31%2FENSEMBLE_FLOOD_20260831T001102_VV_AS020M_E033N024T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F31%2FENSEMBLE_FLOOD_20260831T001127_VV_AS020M_E033N024T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Observed flood extent",
+                  "color": "#169eb0",
+                  "value": "1–254"
+                }
+              ],
+              "qualityNote": "5 intersecting GFM products; 5 include advisory flags and 5 include reference-water assets."
+            }
+          }
+        }
+      ],
+      "news": [
+        {
+          "id": "gdacs-fl-1104124-report",
+          "title": "GDACS flood report for Nepal",
+          "source": "GDACS",
+          "url": "https://www.gdacs.org/report.aspx?eventid=1104124&episodeid=1&eventtype=FL",
+          "publishedAt": "2026-08-31T01:10:56Z",
+          "kind": "official"
+        }
+      ]
+    },
+    {
+      "id": "gdacs-fl-1104126",
+      "name": "Flood in New Zealand",
+      "country": "New Zealand",
+      "region": "New Zealand",
+      "status": "active",
+      "severity": "green",
+      "source": "GDACS",
+      "sourceUrl": "https://www.gdacs.org/report.aspx?eventid=1104126&episodeid=1&eventtype=FL",
+      "updatedAt": "2026-08-29T05:59:01.000Z",
+      "startDate": "2026-08-27",
+      "endDate": "2026-08-29",
+      "bounds": [
+        168.1164,
+        -46.8394,
+        171.4181,
+        -43.9554
+      ],
+      "center": [
+        -45.0322,
+        168.661
+      ],
+      "zoom": 6,
+      "summary": "Flood in New Zealand",
+      "caveat": "Satellite flood classifications are not emergency warnings and can miss short-lived flooding or produce false detections. Follow local authorities for safety decisions.",
+      "zones": [
+        {
+          "id": "reported-area",
+          "name": "Centroid",
+          "description": "GDACS event area for New Zealand",
+          "center": [
+            -45.0322,
+            168.661
+          ],
+          "zoom": 8,
+          "keywords": [
+            "NZL"
+          ]
+        }
+      ],
+      "dates": [
+        {
+          "date": "2026-08-27",
+          "label": "Copernicus GFM SAR observation",
+          "observations": {
+            "sar": {
+              "id": "gdacs-fl-1104126-gfm-2026-08-27",
+              "product": "sar",
+              "provider": "gfm",
+              "label": "Copernicus GFM ensemble SAR",
+              "resolutionMeters": 20,
+              "status": "available",
+              "bounds": [
+                168.1164,
+                -46.8394,
+                171.4181,
+                -43.9554
+              ],
+              "acquiredAt": "2026-08-27T17:31:21.000Z",
+              "sourceUrl": "https://stac.eodc.eu/api/v1/collections/GFM/items/ENSEMBLE_FLOOD_20260827T173121_VV_OC020M_E099N042T3",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FOC020M%2F2026%2F08%2F27%2FENSEMBLE_FLOOD_20260827T071340_VV_OC020M_E102N042T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FOC020M%2F2026%2F08%2F27%2FENSEMBLE_FLOOD_20260827T173031_VV_OC020M_E102N042T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FOC020M%2F2026%2F08%2F27%2FENSEMBLE_FLOOD_20260827T173056_VV_OC020M_E099N042T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FOC020M%2F2026%2F08%2F27%2FENSEMBLE_FLOOD_20260827T173056_VV_OC020M_E102N042T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FOC020M%2F2026%2F08%2F27%2FENSEMBLE_FLOOD_20260827T173121_VV_OC020M_E099N039T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FOC020M%2F2026%2F08%2F27%2FENSEMBLE_FLOOD_20260827T173121_VV_OC020M_E099N042T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Observed flood extent",
+                  "color": "#169eb0",
+                  "value": "1–254"
+                }
+              ],
+              "qualityNote": "6 intersecting GFM products; 6 include advisory flags and 6 include reference-water assets."
+            },
+            "viirs": {
+              "id": "gdacs-fl-1104126-viirs-2026-08-27",
+              "product": "viirs",
+              "provider": "viirs",
+              "label": "NOAA/JPSS VIIRS 1-day composite",
+              "resolutionMeters": 375,
+              "status": "available",
+              "bounds": [
+                168.1164,
+                -46.8394,
+                171.4181,
+                -43.9554
+              ],
+              "acquiredAt": "2026-08-27T00:56:53Z",
+              "periodEnd": "2026-08-27T05:05:47Z",
+              "sourceUrl": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/08/27/VIIRS-Flood-1day-GLB128_v2r1_blend_s202608270056536_e202608270505475_c202608280333365.tif",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "image",
+                  "url": "https://pub-f93f7d9aa0c645bdaff6605e5c450bdd.r2.dev/derived/events/gdacs-fl-1104126/2026-08-27-viirs-1.png",
+                  "bounds": [
+                    168.1164,
+                    -46.8394,
+                    171.4181,
+                    -43.9554
+                  ],
+                  "attribution": "NOAA/JPSS VIIRS"
+                },
+                {
+                  "kind": "image",
+                  "url": "https://pub-f93f7d9aa0c645bdaff6605e5c450bdd.r2.dev/derived/events/gdacs-fl-1104126/2026-08-27-viirs-2.png",
+                  "bounds": [
+                    168.1164,
+                    -46.8394,
+                    171.4181,
+                    -43.9554
+                  ],
+                  "attribution": "NOAA/JPSS VIIRS"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Normal open water",
+                  "color": "#2463eb",
+                  "value": "99"
+                },
+                {
+                  "label": "Lower flood fraction",
+                  "color": "#60dff5",
+                  "value": "101–149"
+                },
+                {
+                  "label": "Higher flood fraction",
+                  "color": "#ff493d",
+                  "value": "150–200"
+                },
+                {
+                  "label": "Cloud / no observation",
+                  "color": "#a7adb8",
+                  "value": "30"
+                }
+              ],
+              "qualityNote": "2 NOAA VIIRS source tiles rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
+            }
+          }
+        },
+        {
+          "date": "2026-08-28",
+          "label": "Copernicus GFM SAR observation",
+          "observations": {
+            "sar": {
+              "id": "gdacs-fl-1104126-gfm-2026-08-28",
+              "product": "sar",
+              "provider": "gfm",
+              "label": "Copernicus GFM ensemble SAR",
+              "resolutionMeters": 20,
+              "status": "available",
+              "bounds": [
+                168.1164,
+                -46.8394,
+                171.4181,
+                -43.9554
+              ],
+              "acquiredAt": "2026-08-28T07:53:58.000Z",
+              "sourceUrl": "https://stac.eodc.eu/api/v1/collections/GFM/items/ENSEMBLE_FLOOD_20260828T075358_VV_OC020M_E096N042T3",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FOC020M%2F2026%2F08%2F28%2FENSEMBLE_FLOOD_20260828T075329_VV_OC020M_E096N039T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FOC020M%2F2026%2F08%2F28%2FENSEMBLE_FLOOD_20260828T075329_VV_OC020M_E096N042T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FOC020M%2F2026%2F08%2F28%2FENSEMBLE_FLOOD_20260828T075358_VV_OC020M_E096N042T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Observed flood extent",
+                  "color": "#169eb0",
+                  "value": "1–254"
+                }
+              ],
+              "qualityNote": "3 intersecting GFM products; 3 include advisory flags and 3 include reference-water assets."
+            },
+            "viirs": {
+              "id": "gdacs-fl-1104126-viirs-2026-08-28",
+              "product": "viirs",
+              "provider": "viirs",
+              "label": "NOAA/JPSS VIIRS 1-day composite",
+              "resolutionMeters": 375,
+              "status": "available",
+              "bounds": [
+                168.1164,
+                -46.8394,
+                171.4181,
+                -43.9554
+              ],
+              "acquiredAt": "2026-08-28T01:23:29Z",
+              "periodEnd": "2026-08-28T05:22:26Z",
+              "sourceUrl": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/08/28/VIIRS-Flood-1day-GLB128_v2r1_blend_s202608280123292_e202608280522266_c202608290326585.tif",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "image",
+                  "url": "https://pub-f93f7d9aa0c645bdaff6605e5c450bdd.r2.dev/derived/events/gdacs-fl-1104126/2026-08-28-viirs-1.png",
+                  "bounds": [
+                    168.1164,
+                    -46.8394,
+                    171.4181,
+                    -43.9554
+                  ],
+                  "attribution": "NOAA/JPSS VIIRS"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Normal open water",
+                  "color": "#2463eb",
+                  "value": "99"
+                },
+                {
+                  "label": "Lower flood fraction",
+                  "color": "#60dff5",
+                  "value": "101–149"
+                },
+                {
+                  "label": "Higher flood fraction",
+                  "color": "#ff493d",
+                  "value": "150–200"
+                },
+                {
+                  "label": "Cloud / no observation",
+                  "color": "#a7adb8",
+                  "value": "30"
+                }
+              ],
+              "qualityNote": "1 NOAA VIIRS source tile rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
+            }
+          }
+        },
+        {
+          "date": "2026-08-29",
+          "label": "NOAA VIIRS daily composite",
+          "observations": {
+            "viirs": {
+              "id": "gdacs-fl-1104126-viirs-2026-08-29",
+              "product": "viirs",
+              "provider": "viirs",
+              "label": "NOAA/JPSS VIIRS 1-day composite",
+              "resolutionMeters": 375,
+              "status": "available",
+              "bounds": [
+                168.1164,
+                -46.8394,
+                171.4181,
+                -43.9554
+              ],
+              "acquiredAt": "2026-08-29T01:03:07Z",
+              "periodEnd": "2026-08-29T05:22:00Z",
+              "sourceUrl": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/08/29/VIIRS-Flood-1day-GLB128_v2r1_blend_s202608290103078_e202608290522007_c202608300333345.tif",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "image",
+                  "url": "https://pub-f93f7d9aa0c645bdaff6605e5c450bdd.r2.dev/derived/events/gdacs-fl-1104126/2026-08-29-viirs-1.png",
+                  "bounds": [
+                    168.1164,
+                    -46.8394,
+                    171.4181,
+                    -43.9554
+                  ],
+                  "attribution": "NOAA/JPSS VIIRS"
+                },
+                {
+                  "kind": "image",
+                  "url": "https://pub-f93f7d9aa0c645bdaff6605e5c450bdd.r2.dev/derived/events/gdacs-fl-1104126/2026-08-29-viirs-2.png",
+                  "bounds": [
+                    168.1164,
+                    -46.8394,
+                    171.4181,
+                    -43.9554
+                  ],
+                  "attribution": "NOAA/JPSS VIIRS"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Normal open water",
+                  "color": "#2463eb",
+                  "value": "99"
+                },
+                {
+                  "label": "Lower flood fraction",
+                  "color": "#60dff5",
+                  "value": "101–149"
+                },
+                {
+                  "label": "Higher flood fraction",
+                  "color": "#ff493d",
+                  "value": "150–200"
+                },
+                {
+                  "label": "Cloud / no observation",
+                  "color": "#a7adb8",
+                  "value": "30"
+                }
+              ],
+              "qualityNote": "2 NOAA VIIRS source tiles rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
+            }
+          }
+        },
+        {
+          "date": "2026-08-30",
+          "label": "Copernicus GFM SAR observation",
+          "observations": {
+            "sar": {
+              "id": "gdacs-fl-1104126-gfm-2026-08-30",
+              "product": "sar",
+              "provider": "gfm",
+              "label": "Copernicus GFM ensemble SAR",
+              "resolutionMeters": 20,
+              "status": "available",
+              "bounds": [
+                168.1164,
+                -46.8394,
+                171.4181,
+                -43.9554
+              ],
+              "acquiredAt": "2026-08-30T07:38:11.000Z",
+              "sourceUrl": "https://stac.eodc.eu/api/v1/collections/GFM/items/ENSEMBLE_FLOOD_20260830T073811_VV_OC020M_E102N042T3",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FOC020M%2F2026%2F08%2F30%2FENSEMBLE_FLOOD_20260830T073716_VV_OC020M_E099N039T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FOC020M%2F2026%2F08%2F30%2FENSEMBLE_FLOOD_20260830T073716_VV_OC020M_E099N042T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FOC020M%2F2026%2F08%2F30%2FENSEMBLE_FLOOD_20260830T073746_VV_OC020M_E099N042T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FOC020M%2F2026%2F08%2F30%2FENSEMBLE_FLOOD_20260830T073746_VV_OC020M_E102N042T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FOC020M%2F2026%2F08%2F30%2FENSEMBLE_FLOOD_20260830T073811_VV_OC020M_E099N042T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FOC020M%2F2026%2F08%2F30%2FENSEMBLE_FLOOD_20260830T073811_VV_OC020M_E102N042T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Observed flood extent",
+                  "color": "#169eb0",
+                  "value": "1–254"
+                }
+              ],
+              "qualityNote": "6 intersecting GFM products; 6 include advisory flags and 6 include reference-water assets."
+            },
+            "viirs": {
+              "id": "gdacs-fl-1104126-viirs-2026-08-30",
+              "product": "viirs",
+              "provider": "viirs",
+              "label": "NOAA/JPSS VIIRS 1-day composite",
+              "resolutionMeters": 375,
+              "status": "available",
+              "bounds": [
+                168.1164,
+                -46.8394,
+                171.4181,
+                -43.9554
+              ],
+              "acquiredAt": "2026-08-30T00:44:12Z",
+              "periodEnd": "2026-08-30T05:04:31Z",
+              "sourceUrl": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/08/30/VIIRS-Flood-1day-GLB128_v2r1_blend_s202608300044124_e202608300504313_c202608310329399.tif",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "image",
+                  "url": "https://pub-f93f7d9aa0c645bdaff6605e5c450bdd.r2.dev/derived/events/gdacs-fl-1104126/2026-08-30-viirs-1.png",
+                  "bounds": [
+                    168.1164,
+                    -46.8394,
+                    171.4181,
+                    -43.9554
+                  ],
+                  "attribution": "NOAA/JPSS VIIRS"
+                },
+                {
+                  "kind": "image",
+                  "url": "https://pub-f93f7d9aa0c645bdaff6605e5c450bdd.r2.dev/derived/events/gdacs-fl-1104126/2026-08-30-viirs-2.png",
+                  "bounds": [
+                    168.1164,
+                    -46.8394,
+                    171.4181,
+                    -43.9554
+                  ],
+                  "attribution": "NOAA/JPSS VIIRS"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Normal open water",
+                  "color": "#2463eb",
+                  "value": "99"
+                },
+                {
+                  "label": "Lower flood fraction",
+                  "color": "#60dff5",
+                  "value": "101–149"
+                },
+                {
+                  "label": "Higher flood fraction",
+                  "color": "#ff493d",
+                  "value": "150–200"
+                },
+                {
+                  "label": "Cloud / no observation",
+                  "color": "#a7adb8",
+                  "value": "30"
+                }
+              ],
+              "qualityNote": "2 NOAA VIIRS source tiles rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
+            }
+          }
+        }
+      ],
+      "news": [
+        {
+          "id": "gdacs-fl-1104126-report",
+          "title": "GDACS flood report: Flood in New Zealand",
+          "source": "GDACS",
+          "url": "https://www.gdacs.org/report.aspx?eventid=1104126&episodeid=1&eventtype=FL",
+          "publishedAt": "2026-08-29T05:59:01.000Z",
+          "kind": "official"
+        }
+      ]
+    },
+    {
+      "id": "gdacs-fl-1104127",
+      "name": "Flood in Ireland",
+      "country": "Ireland",
+      "region": "Ireland",
+      "status": "active",
+      "severity": "green",
+      "source": "GDACS",
+      "sourceUrl": "https://www.gdacs.org/report.aspx?eventid=1104127&episodeid=1&eventtype=FL",
+      "updatedAt": "2026-08-29T06:39:05.000Z",
+      "startDate": "2026-08-27",
+      "endDate": "2026-08-29",
+      "bounds": [
+        -9.5371,
+        52.0386,
+        -9.4672,
+        52.0883
+      ],
+      "center": [
+        52.0596,
+        -9.5053
+      ],
+      "zoom": 7,
+      "summary": "Flood in Ireland",
+      "caveat": "Satellite flood classifications are not emergency warnings and can miss short-lived flooding or produce false detections. Follow local authorities for safety decisions.",
+      "zones": [
+        {
+          "id": "reported-area",
+          "name": "Centroid",
+          "description": "GDACS event area for Ireland",
+          "center": [
+            52.0596,
+            -9.5053
+          ],
+          "zoom": 9,
+          "keywords": [
+            "IRL"
+          ]
+        }
+      ],
+      "dates": [
+        {
+          "date": "2026-08-27",
+          "label": "Copernicus GFM SAR observation",
+          "observations": {
+            "sar": {
+              "id": "gdacs-fl-1104127-gfm-2026-08-27",
+              "product": "sar",
+              "provider": "gfm",
+              "label": "Copernicus GFM ensemble SAR",
+              "resolutionMeters": 20,
+              "status": "available",
+              "bounds": [
+                -9.5371,
+                52.0386,
+                -9.4672,
+                52.0883
+              ],
+              "acquiredAt": "2026-08-27T18:22:41.000Z",
+              "sourceUrl": "https://stac.eodc.eu/api/v1/collections/GFM/items/ENSEMBLE_FLOOD_20260827T182241_VV_EU020M_E036N024T3",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F27%2FENSEMBLE_FLOOD_20260827T182151_VV_EU020M_E036N024T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F27%2FENSEMBLE_FLOOD_20260827T182216_VV_EU020M_E036N024T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F27%2FENSEMBLE_FLOOD_20260827T182241_VV_EU020M_E036N024T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Observed flood extent",
+                  "color": "#169eb0",
+                  "value": "1–254"
+                }
+              ],
+              "qualityNote": "3 intersecting GFM products; 3 include advisory flags and 3 include reference-water assets."
+            },
+            "viirs": {
+              "id": "gdacs-fl-1104127-viirs-2026-08-27",
+              "product": "viirs",
+              "provider": "viirs",
+              "label": "NOAA/JPSS VIIRS 1-day composite",
+              "resolutionMeters": 375,
+              "status": "available",
+              "bounds": [
+                -9.5371,
+                52.0386,
+                -9.4672,
+                52.0883
+              ],
+              "acquiredAt": "2026-08-27T10:44:22Z",
+              "periodEnd": "2026-08-27T15:03:14Z",
+              "sourceUrl": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/08/27/VIIRS-Flood-1day-GLB057_v2r1_blend_s202608271044222_e202608271503143_c202608280319088.tif",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "image",
+                  "url": "https://pub-f93f7d9aa0c645bdaff6605e5c450bdd.r2.dev/derived/events/gdacs-fl-1104127/2026-08-27-viirs-1.png",
+                  "bounds": [
+                    -9.5371,
+                    52.0386,
+                    -9.4672,
+                    52.0883
+                  ],
+                  "attribution": "NOAA/JPSS VIIRS"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Normal open water",
+                  "color": "#2463eb",
+                  "value": "99"
+                },
+                {
+                  "label": "Lower flood fraction",
+                  "color": "#60dff5",
+                  "value": "101–149"
+                },
+                {
+                  "label": "Higher flood fraction",
+                  "color": "#ff493d",
+                  "value": "150–200"
+                },
+                {
+                  "label": "Cloud / no observation",
+                  "color": "#a7adb8",
+                  "value": "30"
+                }
+              ],
+              "qualityNote": "1 NOAA VIIRS source tile rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
+            }
+          }
+        },
+        {
+          "date": "2026-08-28",
+          "label": "Copernicus GFM SAR observation",
+          "observations": {
+            "sar": {
+              "id": "gdacs-fl-1104127-gfm-2026-08-28",
+              "product": "sar",
+              "provider": "gfm",
+              "label": "Copernicus GFM ensemble SAR",
+              "resolutionMeters": 20,
+              "status": "available",
+              "bounds": [
+                -9.5371,
+                52.0386,
+                -9.4672,
+                52.0883
+              ],
+              "acquiredAt": "2026-08-28T18:14:16.000Z",
+              "sourceUrl": "https://stac.eodc.eu/api/v1/collections/GFM/items/ENSEMBLE_FLOOD_20260828T181416_VV_EU020M_E036N024T3",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F28%2FENSEMBLE_FLOOD_20260828T181326_VV_EU020M_E036N024T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F28%2FENSEMBLE_FLOOD_20260828T181351_VV_EU020M_E036N024T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F28%2FENSEMBLE_FLOOD_20260828T181416_VV_EU020M_E036N024T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Observed flood extent",
+                  "color": "#169eb0",
+                  "value": "1–254"
+                }
+              ],
+              "qualityNote": "3 intersecting GFM products; 3 include advisory flags and 3 include reference-water assets."
+            },
+            "viirs": {
+              "id": "gdacs-fl-1104127-viirs-2026-08-28",
+              "product": "viirs",
+              "provider": "viirs",
+              "label": "NOAA/JPSS VIIRS 1-day composite",
+              "resolutionMeters": 375,
+              "status": "available",
+              "bounds": [
+                -9.5371,
+                52.0386,
+                -9.4672,
+                52.0883
+              ],
+              "acquiredAt": "2026-08-28T10:25:26Z",
+              "periodEnd": "2026-08-28T14:44:19Z",
+              "sourceUrl": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/08/28/VIIRS-Flood-1day-GLB057_v2r1_blend_s202608281025268_e202608281444192_c202608290314392.tif",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "image",
+                  "url": "https://pub-f93f7d9aa0c645bdaff6605e5c450bdd.r2.dev/derived/events/gdacs-fl-1104127/2026-08-28-viirs-1.png",
+                  "bounds": [
+                    -9.5371,
+                    52.0386,
+                    -9.4672,
+                    52.0883
+                  ],
+                  "attribution": "NOAA/JPSS VIIRS"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Normal open water",
+                  "color": "#2463eb",
+                  "value": "99"
+                },
+                {
+                  "label": "Lower flood fraction",
+                  "color": "#60dff5",
+                  "value": "101–149"
+                },
+                {
+                  "label": "Higher flood fraction",
+                  "color": "#ff493d",
+                  "value": "150–200"
+                },
+                {
+                  "label": "Cloud / no observation",
+                  "color": "#a7adb8",
+                  "value": "30"
+                }
+              ],
+              "qualityNote": "1 NOAA VIIRS source tile rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
+            }
+          }
+        },
+        {
+          "date": "2026-08-29",
+          "label": "Copernicus GFM SAR observation",
+          "observations": {
+            "sar": {
+              "id": "gdacs-fl-1104127-gfm-2026-08-29",
+              "product": "sar",
+              "provider": "gfm",
+              "label": "Copernicus GFM ensemble SAR",
+              "resolutionMeters": 20,
+              "status": "available",
+              "bounds": [
+                -9.5371,
+                52.0386,
+                -9.4672,
+                52.0883
+              ],
+              "acquiredAt": "2026-08-29T18:06:22.000Z",
+              "sourceUrl": "https://stac.eodc.eu/api/v1/collections/GFM/items/ENSEMBLE_FLOOD_20260829T180622_VV_EU020M_E036N024T3",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F29%2FENSEMBLE_FLOOD_20260829T065445_VV_EU020M_E036N024T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F29%2FENSEMBLE_FLOOD_20260829T065510_VV_EU020M_E036N024T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F29%2FENSEMBLE_FLOOD_20260829T065535_VV_EU020M_E036N024T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F29%2FENSEMBLE_FLOOD_20260829T180532_VV_EU020M_E036N024T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F29%2FENSEMBLE_FLOOD_20260829T180557_VV_EU020M_E036N024T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F29%2FENSEMBLE_FLOOD_20260829T180622_VV_EU020M_E036N024T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Observed flood extent",
+                  "color": "#169eb0",
+                  "value": "1–254"
+                }
+              ],
+              "qualityNote": "6 intersecting GFM products; 5 include advisory flags and 6 include reference-water assets."
+            },
+            "viirs": {
+              "id": "gdacs-fl-1104127-viirs-2026-08-29",
+              "product": "viirs",
+              "provider": "viirs",
+              "label": "NOAA/JPSS VIIRS 1-day composite",
+              "resolutionMeters": 375,
+              "status": "available",
+              "bounds": [
+                -9.5371,
+                52.0386,
+                -9.4672,
+                52.0883
+              ],
+              "acquiredAt": "2026-08-29T10:43:31Z",
+              "periodEnd": "2026-08-29T15:10:56Z",
+              "sourceUrl": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/08/29/VIIRS-Flood-1day-GLB057_v2r1_blend_s202608291043315_e202608291510561_c202608300318197.tif",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "image",
+                  "url": "https://pub-f93f7d9aa0c645bdaff6605e5c450bdd.r2.dev/derived/events/gdacs-fl-1104127/2026-08-29-viirs-1.png",
+                  "bounds": [
+                    -9.5371,
+                    52.0386,
+                    -9.4672,
+                    52.0883
+                  ],
+                  "attribution": "NOAA/JPSS VIIRS"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Normal open water",
+                  "color": "#2463eb",
+                  "value": "99"
+                },
+                {
+                  "label": "Lower flood fraction",
+                  "color": "#60dff5",
+                  "value": "101–149"
+                },
+                {
+                  "label": "Higher flood fraction",
+                  "color": "#ff493d",
+                  "value": "150–200"
+                },
+                {
+                  "label": "Cloud / no observation",
+                  "color": "#a7adb8",
+                  "value": "30"
+                }
+              ],
+              "qualityNote": "1 NOAA VIIRS source tile rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
+            }
+          }
+        },
+        {
+          "date": "2026-08-30",
+          "label": "Copernicus GFM SAR observation",
+          "observations": {
+            "sar": {
+              "id": "gdacs-fl-1104127-gfm-2026-08-30",
+              "product": "sar",
+              "provider": "gfm",
+              "label": "Copernicus GFM ensemble SAR",
+              "resolutionMeters": 20,
+              "status": "available",
+              "bounds": [
+                -9.5371,
+                52.0386,
+                -9.4672,
+                52.0883
+              ],
+              "acquiredAt": "2026-08-30T06:47:00.000Z",
+              "sourceUrl": "https://stac.eodc.eu/api/v1/collections/GFM/items/ENSEMBLE_FLOOD_20260830T064700_VV_EU020M_E036N024T3",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F30%2FENSEMBLE_FLOOD_20260830T064610_VV_EU020M_E036N024T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F30%2FENSEMBLE_FLOOD_20260830T064635_VV_EU020M_E036N024T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F30%2FENSEMBLE_FLOOD_20260830T064700_VV_EU020M_E036N024T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Observed flood extent",
+                  "color": "#169eb0",
+                  "value": "1–254"
+                }
+              ],
+              "qualityNote": "3 intersecting GFM products; 3 include advisory flags and 3 include reference-water assets."
+            },
+            "viirs": {
+              "id": "gdacs-fl-1104127-viirs-2026-08-30",
+              "product": "viirs",
+              "provider": "viirs",
+              "label": "NOAA/JPSS VIIRS 1-day composite",
+              "resolutionMeters": 375,
+              "status": "available",
+              "bounds": [
+                -9.5371,
+                52.0386,
+                -9.4672,
+                52.0883
+              ],
+              "acquiredAt": "2026-08-30T10:24:35Z",
+              "periodEnd": "2026-08-30T14:52:00Z",
+              "sourceUrl": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/08/30/VIIRS-Flood-1day-GLB057_v2r1_blend_s202608301024359_e202608301452007_c202608310317161.tif",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "image",
+                  "url": "https://pub-f93f7d9aa0c645bdaff6605e5c450bdd.r2.dev/derived/events/gdacs-fl-1104127/2026-08-30-viirs-1.png",
+                  "bounds": [
+                    -9.5371,
+                    52.0386,
+                    -9.4672,
+                    52.0883
+                  ],
+                  "attribution": "NOAA/JPSS VIIRS"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Normal open water",
+                  "color": "#2463eb",
+                  "value": "99"
+                },
+                {
+                  "label": "Lower flood fraction",
+                  "color": "#60dff5",
+                  "value": "101–149"
+                },
+                {
+                  "label": "Higher flood fraction",
+                  "color": "#ff493d",
+                  "value": "150–200"
+                },
+                {
+                  "label": "Cloud / no observation",
+                  "color": "#a7adb8",
+                  "value": "30"
+                }
+              ],
+              "qualityNote": "1 NOAA VIIRS source tile rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
+            }
+          }
+        }
+      ],
+      "news": [
+        {
+          "id": "gdacs-fl-1104127-report",
+          "title": "GDACS flood report: Flood in Ireland",
+          "source": "GDACS",
+          "url": "https://www.gdacs.org/report.aspx?eventid=1104127&episodeid=1&eventtype=FL",
+          "publishedAt": "2026-08-29T06:39:05.000Z",
+          "kind": "official"
+        }
+      ]
+    },
+    {
+      "id": "gdacs-fl-1104084",
+      "name": "Flood in France",
+      "country": "France",
+      "region": "France",
+      "status": "active",
+      "severity": "green",
+      "source": "GDACS",
+      "sourceUrl": "https://www.gdacs.org/report.aspx?eventid=1104084&episodeid=7&eventtype=FL",
+      "updatedAt": "2026-08-29T06:38:55.000Z",
+      "startDate": "2026-08-08",
+      "endDate": "2026-08-28",
+      "bounds": [
+        -3.7351,
+        42.6847,
+        7.1147,
+        48.2108
+      ],
+      "center": [
+        47.272,
+        5.9821
+      ],
+      "zoom": 5,
+      "summary": "Flood in France",
+      "caveat": "Satellite flood classifications are not emergency warnings and can miss short-lived flooding or produce false detections. Follow local authorities for safety decisions.",
+      "zones": [
+        {
+          "id": "reported-area",
+          "name": "Centroid",
+          "description": "GDACS event area for France",
+          "center": [
+            47.272,
+            5.9821
+          ],
+          "zoom": 7,
+          "keywords": [
+            "FRA"
+          ]
+        }
+      ],
+      "dates": [
+        {
+          "date": "2026-08-27",
+          "label": "NOAA VIIRS daily composite",
+          "observations": {
+            "viirs": {
+              "id": "gdacs-fl-1104084-viirs-2026-08-27",
+              "product": "viirs",
+              "provider": "viirs",
+              "label": "NOAA/JPSS VIIRS 1-day composite",
+              "resolutionMeters": 375,
+              "status": "available",
+              "bounds": [
+                -3.7351,
+                42.6847,
+                7.1147,
+                48.2108
+              ],
+              "acquiredAt": "2026-08-27T09:40:20Z",
+              "periodEnd": "2026-08-27T15:03:14Z",
+              "sourceUrl": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/08/27/VIIRS-Flood-1day-GLB058_v2r1_blend_s202608270940208_e202608271407469_c202608280319252.tif",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "image",
+                  "url": "https://pub-f93f7d9aa0c645bdaff6605e5c450bdd.r2.dev/derived/events/gdacs-fl-1104084/2026-08-27-viirs-1.png",
+                  "bounds": [
+                    -3.7351,
+                    42.6847,
+                    7.1147,
+                    48.2108
+                  ],
+                  "attribution": "NOAA/JPSS VIIRS"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Normal open water",
+                  "color": "#2463eb",
+                  "value": "99"
+                },
+                {
+                  "label": "Lower flood fraction",
+                  "color": "#60dff5",
+                  "value": "101–149"
+                },
+                {
+                  "label": "Higher flood fraction",
+                  "color": "#ff493d",
+                  "value": "150–200"
+                },
+                {
+                  "label": "Cloud / no observation",
+                  "color": "#a7adb8",
+                  "value": "30"
+                }
+              ],
+              "qualityNote": "1 NOAA VIIRS source tile rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
+            }
+          }
+        },
+        {
+          "date": "2026-08-28",
+          "label": "Copernicus GFM SAR observation",
+          "observations": {
+            "sar": {
+              "id": "gdacs-fl-1104084-gfm-2026-08-28",
+              "product": "sar",
+              "provider": "gfm",
+              "label": "Copernicus GFM ensemble SAR",
+              "resolutionMeters": 20,
+              "status": "available",
+              "bounds": [
+                -3.7351,
+                42.6847,
+                7.1147,
+                48.2108
+              ],
+              "acquiredAt": "2026-08-28T18:11:21.000Z",
+              "sourceUrl": "https://stac.eodc.eu/api/v1/collections/GFM/items/ENSEMBLE_FLOOD_20260828T181121_VV_EU020M_E036N012T3",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F28%2FENSEMBLE_FLOOD_20260828T172246_VV_EU020M_E045N012T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F28%2FENSEMBLE_FLOOD_20260828T172246_VV_EU020M_E045N015T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F28%2FENSEMBLE_FLOOD_20260828T172311_VV_EU020M_E042N015T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F28%2FENSEMBLE_FLOOD_20260828T172311_VV_EU020M_E045N015T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F28%2FENSEMBLE_FLOOD_20260828T172336_VV_EU020M_E042N015T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F28%2FENSEMBLE_FLOOD_20260828T172336_VV_EU020M_E042N018T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F28%2FENSEMBLE_FLOOD_20260828T172336_VV_EU020M_E045N015T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F28%2FENSEMBLE_FLOOD_20260828T172401_VV_EU020M_E042N018T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F28%2FENSEMBLE_FLOOD_20260828T172426_VV_EU020M_E042N018T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F28%2FENSEMBLE_FLOOD_20260828T181031_VV_EU020M_E036N012T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F28%2FENSEMBLE_FLOOD_20260828T181056_VV_EU020M_E036N012T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F28%2FENSEMBLE_FLOOD_20260828T181121_VV_EU020M_E036N012T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Observed flood extent",
+                  "color": "#169eb0",
+                  "value": "1–254"
+                }
+              ],
+              "qualityNote": "12 intersecting GFM products; 11 include advisory flags and 12 include reference-water assets."
+            },
+            "viirs": {
+              "id": "gdacs-fl-1104084-viirs-2026-08-28",
+              "product": "viirs",
+              "provider": "viirs",
+              "label": "NOAA/JPSS VIIRS 1-day composite",
+              "resolutionMeters": 375,
+              "status": "available",
+              "bounds": [
+                -3.7351,
+                42.6847,
+                7.1147,
+                48.2108
+              ],
+              "acquiredAt": "2026-08-28T09:21:27Z",
+              "periodEnd": "2026-08-28T14:44:19Z",
+              "sourceUrl": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/08/28/VIIRS-Flood-1day-GLB058_v2r1_blend_s202608280921270_e202608281424245_c202608290314503.tif",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "image",
+                  "url": "https://pub-f93f7d9aa0c645bdaff6605e5c450bdd.r2.dev/derived/events/gdacs-fl-1104084/2026-08-28-viirs-1.png",
+                  "bounds": [
+                    -3.7351,
+                    42.6847,
+                    7.1147,
+                    48.2108
+                  ],
+                  "attribution": "NOAA/JPSS VIIRS"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Normal open water",
+                  "color": "#2463eb",
+                  "value": "99"
+                },
+                {
+                  "label": "Lower flood fraction",
+                  "color": "#60dff5",
+                  "value": "101–149"
+                },
+                {
+                  "label": "Higher flood fraction",
+                  "color": "#ff493d",
+                  "value": "150–200"
+                },
+                {
+                  "label": "Cloud / no observation",
+                  "color": "#a7adb8",
+                  "value": "30"
+                }
+              ],
+              "qualityNote": "1 NOAA VIIRS source tile rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
+            }
+          }
+        },
+        {
+          "date": "2026-08-29",
+          "label": "Copernicus GFM SAR observation",
+          "observations": {
+            "sar": {
+              "id": "gdacs-fl-1104084-gfm-2026-08-29",
+              "product": "sar",
+              "provider": "gfm",
+              "label": "Copernicus GFM ensemble SAR",
+              "resolutionMeters": 20,
+              "status": "available",
+              "bounds": [
+                -3.7351,
+                42.6847,
+                7.1147,
+                48.2108
+              ],
+              "acquiredAt": "2026-08-29T18:04:42.000Z",
+              "sourceUrl": "https://stac.eodc.eu/api/v1/collections/GFM/items/ENSEMBLE_FLOOD_20260829T180442_VV_EU020M_E039N018T3",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F29%2FENSEMBLE_FLOOD_20260829T180237_VV_EU020M_E036N012T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F29%2FENSEMBLE_FLOOD_20260829T180302_VV_EU020M_E036N012T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F29%2FENSEMBLE_FLOOD_20260829T180327_VV_EU020M_E036N012T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F29%2FENSEMBLE_FLOOD_20260829T180327_VV_EU020M_E036N015T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F29%2FENSEMBLE_FLOOD_20260829T180352_VV_EU020M_E036N015T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F29%2FENSEMBLE_FLOOD_20260829T180352_VV_EU020M_E039N015T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F29%2FENSEMBLE_FLOOD_20260829T180417_VV_EU020M_E036N015T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F29%2FENSEMBLE_FLOOD_20260829T180417_VV_EU020M_E036N018T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F29%2FENSEMBLE_FLOOD_20260829T180417_VV_EU020M_E039N015T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F29%2FENSEMBLE_FLOOD_20260829T180417_VV_EU020M_E039N018T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F29%2FENSEMBLE_FLOOD_20260829T180442_VV_EU020M_E036N018T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F29%2FENSEMBLE_FLOOD_20260829T180442_VV_EU020M_E039N018T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Observed flood extent",
+                  "color": "#169eb0",
+                  "value": "1–254"
+                }
+              ],
+              "qualityNote": "12 intersecting GFM products; 12 include advisory flags and 12 include reference-water assets."
+            },
+            "viirs": {
+              "id": "gdacs-fl-1104084-viirs-2026-08-29",
+              "product": "viirs",
+              "provider": "viirs",
+              "label": "NOAA/JPSS VIIRS 1-day composite",
+              "resolutionMeters": 375,
+              "status": "available",
+              "bounds": [
+                -3.7351,
+                42.6847,
+                7.1147,
+                48.2108
+              ],
+              "acquiredAt": "2026-08-29T09:22:25Z",
+              "periodEnd": "2026-08-29T15:10:56Z",
+              "sourceUrl": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/08/29/VIIRS-Flood-1day-GLB058_v2r1_blend_s202608290922250_e202608291405289_c202608300318349.tif",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "image",
+                  "url": "https://pub-f93f7d9aa0c645bdaff6605e5c450bdd.r2.dev/derived/events/gdacs-fl-1104084/2026-08-29-viirs-1.png",
+                  "bounds": [
+                    -3.7351,
+                    42.6847,
+                    7.1147,
+                    48.2108
+                  ],
+                  "attribution": "NOAA/JPSS VIIRS"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Normal open water",
+                  "color": "#2463eb",
+                  "value": "99"
+                },
+                {
+                  "label": "Lower flood fraction",
+                  "color": "#60dff5",
+                  "value": "101–149"
+                },
+                {
+                  "label": "Higher flood fraction",
+                  "color": "#ff493d",
+                  "value": "150–200"
+                },
+                {
+                  "label": "Cloud / no observation",
+                  "color": "#a7adb8",
+                  "value": "30"
+                }
+              ],
+              "qualityNote": "1 NOAA VIIRS source tile rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
+            }
+          }
+        },
+        {
+          "date": "2026-08-30",
+          "label": "Copernicus GFM SAR observation",
+          "observations": {
+            "sar": {
+              "id": "gdacs-fl-1104084-gfm-2026-08-30",
+              "product": "sar",
+              "provider": "gfm",
+              "label": "Copernicus GFM ensemble SAR",
+              "resolutionMeters": 20,
+              "status": "available",
+              "bounds": [
+                -3.7351,
+                42.6847,
+                7.1147,
+                48.2108
+              ],
+              "acquiredAt": "2026-08-30T17:56:25.000Z",
+              "sourceUrl": "https://stac.eodc.eu/api/v1/collections/GFM/items/ENSEMBLE_FLOOD_20260830T175625_VV_EU020M_E039N018T3",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F30%2FENSEMBLE_FLOOD_20260830T175510_VV_EU020M_E036N015T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F30%2FENSEMBLE_FLOOD_20260830T175510_VV_EU020M_E039N012T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F30%2FENSEMBLE_FLOOD_20260830T175510_VV_EU020M_E039N015T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F30%2FENSEMBLE_FLOOD_20260830T175535_VV_EU020M_E036N015T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F30%2FENSEMBLE_FLOOD_20260830T175535_VV_EU020M_E036N018T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F30%2FENSEMBLE_FLOOD_20260830T175535_VV_EU020M_E039N015T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F30%2FENSEMBLE_FLOOD_20260830T175535_VV_EU020M_E039N018T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F30%2FENSEMBLE_FLOOD_20260830T175600_VV_EU020M_E036N018T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F30%2FENSEMBLE_FLOOD_20260830T175600_VV_EU020M_E039N015T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F30%2FENSEMBLE_FLOOD_20260830T175600_VV_EU020M_E039N018T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F30%2FENSEMBLE_FLOOD_20260830T175625_VV_EU020M_E036N018T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FEU020M%2F2026%2F08%2F30%2FENSEMBLE_FLOOD_20260830T175625_VV_EU020M_E039N018T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Observed flood extent",
+                  "color": "#169eb0",
+                  "value": "1–254"
+                }
+              ],
+              "qualityNote": "12 intersecting GFM products; 12 include advisory flags and 12 include reference-water assets."
+            },
+            "viirs": {
+              "id": "gdacs-fl-1104084-viirs-2026-08-30",
+              "product": "viirs",
+              "provider": "viirs",
+              "label": "NOAA/JPSS VIIRS 1-day composite",
+              "resolutionMeters": 375,
+              "status": "available",
+              "bounds": [
+                -3.7351,
+                42.6847,
+                7.1147,
+                48.2108
+              ],
+              "acquiredAt": "2026-08-30T09:46:11Z",
+              "periodEnd": "2026-08-30T15:20:26Z",
+              "sourceUrl": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/08/30/VIIRS-Flood-1day-GLB058_v2r1_blend_s202608300946118_e202608301406290_c202608310317266.tif",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "image",
+                  "url": "https://pub-f93f7d9aa0c645bdaff6605e5c450bdd.r2.dev/derived/events/gdacs-fl-1104084/2026-08-30-viirs-1.png",
+                  "bounds": [
+                    -3.7351,
+                    42.6847,
+                    7.1147,
+                    48.2108
+                  ],
+                  "attribution": "NOAA/JPSS VIIRS"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Normal open water",
+                  "color": "#2463eb",
+                  "value": "99"
+                },
+                {
+                  "label": "Lower flood fraction",
+                  "color": "#60dff5",
+                  "value": "101–149"
+                },
+                {
+                  "label": "Higher flood fraction",
+                  "color": "#ff493d",
+                  "value": "150–200"
+                },
+                {
+                  "label": "Cloud / no observation",
+                  "color": "#a7adb8",
+                  "value": "30"
+                }
+              ],
+              "qualityNote": "1 NOAA VIIRS source tile rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
+            }
+          }
+        }
+      ],
+      "news": [
+        {
+          "id": "gdacs-fl-1104084-report",
+          "title": "GDACS flood report: Flood in France",
+          "source": "GDACS",
+          "url": "https://www.gdacs.org/report.aspx?eventid=1104084&episodeid=7&eventtype=FL",
+          "publishedAt": "2026-08-29T06:38:55.000Z",
+          "kind": "official"
+        }
+      ]
+    },
+    {
+      "id": "gdacs-fl-1104011",
+      "name": "Flood in Myanmar",
+      "country": "Myanmar",
+      "region": "Myanmar",
+      "status": "active",
+      "severity": "green",
+      "source": "GDACS",
+      "sourceUrl": "https://www.gdacs.org/report.aspx?eventid=1104011&episodeid=18&eventtype=FL",
+      "updatedAt": "2026-08-30T09:59:03.000Z",
+      "startDate": "2026-07-04",
+      "endDate": "2026-08-29",
+      "bounds": [
+        92.7156,
+        9.5261,
+        99.6649,
+        26.1367
+      ],
+      "center": [
+        12.1092,
+        98.8165
+      ],
+      "zoom": 4,
+      "summary": "Flood in Myanmar",
+      "caveat": "Satellite flood classifications are not emergency warnings and can miss short-lived flooding or produce false detections. Follow local authorities for safety decisions.",
+      "zones": [
+        {
+          "id": "reported-area",
+          "name": "Centroid",
+          "description": "GDACS event area for Myanmar",
+          "center": [
+            12.1092,
+            98.8165
+          ],
+          "zoom": 6,
+          "keywords": [
+            "MMR",
+            "FL-2026-000141-MMR"
+          ]
+        }
+      ],
+      "dates": [
+        {
+          "date": "2026-08-26",
+          "label": "Copernicus GFM SAR observation",
+          "observations": {
+            "sar": {
+              "id": "gdacs-fl-1104011-gfm-2026-08-26",
+              "product": "sar",
+              "provider": "gfm",
+              "label": "Copernicus GFM ensemble SAR",
+              "resolutionMeters": 20,
+              "status": "available",
+              "bounds": [
+                92.7156,
+                9.5261,
+                99.6649,
+                26.1367
+              ],
+              "acquiredAt": "2026-08-26T23:10:20.000Z",
+              "sourceUrl": "https://stac.eodc.eu/api/v1/collections/GFM/items/ENSEMBLE_FLOOD_20260826T231020_VV_AS020M_E048N006T3",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F26%2FENSEMBLE_FLOOD_20260826T230750_VV_AS020M_E048N012T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F26%2FENSEMBLE_FLOOD_20260826T230750_VV_AS020M_E048N015T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F26%2FENSEMBLE_FLOOD_20260826T230815_VV_AS020M_E048N012T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F26%2FENSEMBLE_FLOOD_20260826T230840_VV_AS020M_E048N009T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F26%2FENSEMBLE_FLOOD_20260826T230840_VV_AS020M_E048N012T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F26%2FENSEMBLE_FLOOD_20260826T230905_VV_AS020M_E048N009T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F26%2FENSEMBLE_FLOOD_20260826T230930_VV_AS020M_E048N006T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F26%2FENSEMBLE_FLOOD_20260826T230930_VV_AS020M_E048N009T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F26%2FENSEMBLE_FLOOD_20260826T230955_VV_AS020M_E048N006T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F26%2FENSEMBLE_FLOOD_20260826T231020_VV_AS020M_E048N006T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Observed flood extent",
+                  "color": "#169eb0",
+                  "value": "1–254"
+                }
+              ],
+              "qualityNote": "10 intersecting GFM products; 10 include advisory flags and 10 include reference-water assets."
+            }
+          }
+        },
+        {
+          "date": "2026-08-27",
+          "label": "Copernicus GFM SAR observation",
+          "observations": {
+            "sar": {
+              "id": "gdacs-fl-1104011-gfm-2026-08-27",
+              "product": "sar",
+              "provider": "gfm",
+              "label": "Copernicus GFM ensemble SAR",
+              "resolutionMeters": 20,
+              "status": "available",
+              "bounds": [
+                92.7156,
+                9.5261,
+                99.6649,
+                26.1367
+              ],
+              "acquiredAt": "2026-08-27T23:47:47.000Z",
+              "sourceUrl": "https://stac.eodc.eu/api/v1/collections/GFM/items/ENSEMBLE_FLOOD_20260827T234747_VV_AS020M_E042N018T3",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F27%2FENSEMBLE_FLOOD_20260827T113934_VV_AS020M_E045N021T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F27%2FENSEMBLE_FLOOD_20260827T113934_VV_AS020M_E045N024T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F27%2FENSEMBLE_FLOOD_20260827T113959_VV_AS020M_E042N024T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F27%2FENSEMBLE_FLOOD_20260827T113959_VV_AS020M_E045N024T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F27%2FENSEMBLE_FLOOD_20260827T234542_VV_AS020M_E042N024T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F27%2FENSEMBLE_FLOOD_20260827T234607_VV_AS020M_E042N024T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F27%2FENSEMBLE_FLOOD_20260827T234632_VV_AS020M_E042N021T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F27%2FENSEMBLE_FLOOD_20260827T234632_VV_AS020M_E042N024T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F27%2FENSEMBLE_FLOOD_20260827T234657_VV_AS020M_E042N021T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F27%2FENSEMBLE_FLOOD_20260827T234722_VV_AS020M_E042N018T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F27%2FENSEMBLE_FLOOD_20260827T234722_VV_AS020M_E042N021T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F27%2FENSEMBLE_FLOOD_20260827T234747_VV_AS020M_E042N018T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Observed flood extent",
+                  "color": "#169eb0",
+                  "value": "1–254"
+                }
+              ],
+              "qualityNote": "12 intersecting GFM products; 12 include advisory flags and 12 include reference-water assets."
+            },
+            "viirs": {
+              "id": "gdacs-fl-1104011-viirs-2026-08-27",
+              "product": "viirs",
+              "provider": "viirs",
+              "label": "NOAA/JPSS VIIRS 1-day composite",
+              "resolutionMeters": 375,
+              "status": "available",
+              "bounds": [
+                92.7156,
+                9.5261,
+                99.6649,
+                26.1367
+              ],
+              "acquiredAt": "2026-08-27T05:24:18Z",
+              "periodEnd": "2026-08-27T08:09:18Z",
+              "sourceUrl": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/08/27/VIIRS-Flood-1day-GLB101_v2r1_blend_s202608270524184_e202608270805017_c202608280328505.tif",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "image",
+                  "url": "https://pub-f93f7d9aa0c645bdaff6605e5c450bdd.r2.dev/derived/events/gdacs-fl-1104011/2026-08-27-viirs-1.png",
+                  "bounds": [
+                    92.7156,
+                    9.5261,
+                    99.6649,
+                    26.1367
+                  ],
+                  "attribution": "NOAA/JPSS VIIRS"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Normal open water",
+                  "color": "#2463eb",
+                  "value": "99"
+                },
+                {
+                  "label": "Lower flood fraction",
+                  "color": "#60dff5",
+                  "value": "101–149"
+                },
+                {
+                  "label": "Higher flood fraction",
+                  "color": "#ff493d",
+                  "value": "150–200"
+                },
+                {
+                  "label": "Cloud / no observation",
+                  "color": "#a7adb8",
+                  "value": "30"
+                }
+              ],
+              "qualityNote": "1 NOAA VIIRS source tile rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
+            }
+          }
+        },
+        {
+          "date": "2026-08-28",
+          "label": "NOAA VIIRS daily composite",
+          "observations": {
+            "viirs": {
+              "id": "gdacs-fl-1104011-viirs-2026-08-28",
+              "product": "viirs",
+              "provider": "viirs",
+              "label": "NOAA/JPSS VIIRS 1-day composite",
+              "resolutionMeters": 375,
+              "status": "available",
+              "bounds": [
+                92.7156,
+                9.5261,
+                99.6649,
+                26.1367
+              ],
+              "acquiredAt": "2026-08-28T05:09:38Z",
+              "periodEnd": "2026-08-28T07:50:22Z",
+              "sourceUrl": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/08/28/VIIRS-Flood-1day-GLB101_v2r1_blend_s202608280539309_e202608280746066_c202608290322208.tif",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "image",
+                  "url": "https://pub-f93f7d9aa0c645bdaff6605e5c450bdd.r2.dev/derived/events/gdacs-fl-1104011/2026-08-28-viirs-1.png",
+                  "bounds": [
+                    92.7156,
+                    9.5261,
+                    99.6649,
+                    26.1367
+                  ],
+                  "attribution": "NOAA/JPSS VIIRS"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Normal open water",
+                  "color": "#2463eb",
+                  "value": "99"
+                },
+                {
+                  "label": "Lower flood fraction",
+                  "color": "#60dff5",
+                  "value": "101–149"
+                },
+                {
+                  "label": "Higher flood fraction",
+                  "color": "#ff493d",
+                  "value": "150–200"
+                },
+                {
+                  "label": "Cloud / no observation",
+                  "color": "#a7adb8",
+                  "value": "30"
+                }
+              ],
+              "qualityNote": "1 NOAA VIIRS source tile rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
+            }
+          }
+        },
+        {
+          "date": "2026-08-29",
+          "label": "Copernicus GFM SAR observation",
+          "observations": {
+            "sar": {
+              "id": "gdacs-fl-1104011-gfm-2026-08-29",
+              "product": "sar",
+              "provider": "gfm",
+              "label": "Copernicus GFM ensemble SAR",
+              "resolutionMeters": 20,
+              "status": "available",
+              "bounds": [
+                92.7156,
+                9.5261,
+                99.6649,
+                26.1367
+              ],
+              "acquiredAt": "2026-08-29T23:32:46.000Z",
+              "sourceUrl": "https://stac.eodc.eu/api/v1/collections/GFM/items/ENSEMBLE_FLOOD_20260829T233246_VV_AS020M_E045N012T3",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F29%2FENSEMBLE_FLOOD_20260829T233131_VV_AS020M_E045N015T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F29%2FENSEMBLE_FLOOD_20260829T233131_VV_AS020M_E045N018T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F29%2FENSEMBLE_FLOOD_20260829T233156_VV_AS020M_E042N015T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F29%2FENSEMBLE_FLOOD_20260829T233156_VV_AS020M_E042N018T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F29%2FENSEMBLE_FLOOD_20260829T233156_VV_AS020M_E045N015T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F29%2FENSEMBLE_FLOOD_20260829T233156_VV_AS020M_E045N018T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F29%2FENSEMBLE_FLOOD_20260829T233221_VV_AS020M_E042N012T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F29%2FENSEMBLE_FLOOD_20260829T233221_VV_AS020M_E042N015T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F29%2FENSEMBLE_FLOOD_20260829T233221_VV_AS020M_E045N012T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F29%2FENSEMBLE_FLOOD_20260829T233221_VV_AS020M_E045N015T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F29%2FENSEMBLE_FLOOD_20260829T233246_VV_AS020M_E042N012T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F29%2FENSEMBLE_FLOOD_20260829T233246_VV_AS020M_E045N012T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Observed flood extent",
+                  "color": "#169eb0",
+                  "value": "1–254"
+                }
+              ],
+              "qualityNote": "12 intersecting GFM products; 12 include advisory flags and 12 include reference-water assets."
+            },
+            "viirs": {
+              "id": "gdacs-fl-1104011-viirs-2026-08-29",
+              "product": "viirs",
+              "provider": "viirs",
+              "label": "NOAA/JPSS VIIRS 1-day composite",
+              "resolutionMeters": 375,
+              "status": "available",
+              "bounds": [
+                92.7156,
+                9.5261,
+                99.6649,
+                26.1367
+              ],
+              "acquiredAt": "2026-08-29T05:26:18Z",
+              "periodEnd": "2026-08-29T08:12:42Z",
+              "sourceUrl": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/08/29/VIIRS-Flood-1day-GLB101_v2r1_blend_s202608290540314_e202608290811164_c202608300327372.tif",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "image",
+                  "url": "https://pub-f93f7d9aa0c645bdaff6605e5c450bdd.r2.dev/derived/events/gdacs-fl-1104011/2026-08-29-viirs-1.png",
+                  "bounds": [
+                    92.7156,
+                    9.5261,
+                    99.6649,
+                    26.1367
+                  ],
+                  "attribution": "NOAA/JPSS VIIRS"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Normal open water",
+                  "color": "#2463eb",
+                  "value": "99"
+                },
+                {
+                  "label": "Lower flood fraction",
+                  "color": "#60dff5",
+                  "value": "101–149"
+                },
+                {
+                  "label": "Higher flood fraction",
+                  "color": "#ff493d",
+                  "value": "150–200"
+                },
+                {
+                  "label": "Cloud / no observation",
+                  "color": "#a7adb8",
+                  "value": "30"
+                }
+              ],
+              "qualityNote": "1 NOAA VIIRS source tile rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
+            }
+          }
+        },
+        {
+          "date": "2026-08-30",
+          "label": "Copernicus GFM SAR observation",
+          "observations": {
+            "sar": {
+              "id": "gdacs-fl-1104011-gfm-2026-08-30",
+              "product": "sar",
+              "provider": "gfm",
+              "label": "Copernicus GFM ensemble SAR",
+              "resolutionMeters": 20,
+              "status": "available",
+              "bounds": [
+                92.7156,
+                9.5261,
+                99.6649,
+                26.1367
+              ],
+              "acquiredAt": "2026-08-30T12:01:06.000Z",
+              "sourceUrl": "https://stac.eodc.eu/api/v1/collections/GFM/items/ENSEMBLE_FLOOD_20260830T120106_VV_AS020M_E042N009T3",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F30%2FENSEMBLE_FLOOD_20260830T120016_VV_AS020M_E039N006T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F30%2FENSEMBLE_FLOOD_20260830T120016_VV_AS020M_E042N006T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F30%2FENSEMBLE_FLOOD_20260830T120041_VV_AS020M_E039N006T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F30%2FENSEMBLE_FLOOD_20260830T120041_VV_AS020M_E039N009T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F30%2FENSEMBLE_FLOOD_20260830T120041_VV_AS020M_E042N009T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F30%2FENSEMBLE_FLOOD_20260830T120106_VV_AS020M_E039N009T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FAS020M%2F2026%2F08%2F30%2FENSEMBLE_FLOOD_20260830T120106_VV_AS020M_E042N009T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Observed flood extent",
+                  "color": "#169eb0",
+                  "value": "1–254"
+                }
+              ],
+              "qualityNote": "7 intersecting GFM products; 7 include advisory flags and 7 include reference-water assets."
+            },
+            "viirs": {
+              "id": "gdacs-fl-1104011-viirs-2026-08-30",
+              "product": "viirs",
+              "provider": "viirs",
+              "label": "NOAA/JPSS VIIRS 1-day composite",
+              "resolutionMeters": 375,
+              "status": "available",
+              "bounds": [
+                92.7156,
+                9.5261,
+                99.6649,
+                26.1367
+              ],
+              "acquiredAt": "2026-08-30T05:10:13Z",
+              "periodEnd": "2026-08-30T08:27:55Z",
+              "sourceUrl": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/08/30/VIIRS-Flood-1day-GLB101_v2r1_blend_s202608300524260_e202608300827550_c202608310325380.tif",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "image",
+                  "url": "https://pub-f93f7d9aa0c645bdaff6605e5c450bdd.r2.dev/derived/events/gdacs-fl-1104011/2026-08-30-viirs-1.png",
+                  "bounds": [
+                    92.7156,
+                    9.5261,
+                    99.6649,
+                    26.1367
+                  ],
+                  "attribution": "NOAA/JPSS VIIRS"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Normal open water",
+                  "color": "#2463eb",
+                  "value": "99"
+                },
+                {
+                  "label": "Lower flood fraction",
+                  "color": "#60dff5",
+                  "value": "101–149"
+                },
+                {
+                  "label": "Higher flood fraction",
+                  "color": "#ff493d",
+                  "value": "150–200"
+                },
+                {
+                  "label": "Cloud / no observation",
+                  "color": "#a7adb8",
+                  "value": "30"
+                }
+              ],
+              "qualityNote": "1 NOAA VIIRS source tile rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
+            }
+          }
+        }
+      ],
+      "news": [
+        {
+          "id": "gdacs-fl-1104011-report",
+          "title": "GDACS flood report: Flood in Myanmar",
+          "source": "GDACS",
+          "url": "https://www.gdacs.org/report.aspx?eventid=1104011&episodeid=18&eventtype=FL",
+          "publishedAt": "2026-08-30T09:59:03.000Z",
+          "kind": "official"
+        }
+      ]
+    },
+    {
+      "id": "gdacs-fl-1103888",
+      "name": "Flood in United States",
+      "country": "United States",
+      "region": "United States",
+      "status": "active",
+      "severity": "green",
+      "source": "GDACS",
+      "sourceUrl": "https://www.gdacs.org/report.aspx?eventid=1103888&episodeid=81&eventtype=FL",
+      "updatedAt": "2026-08-30T10:47:56.000Z",
+      "startDate": "2026-05-19",
+      "endDate": "2026-08-31",
+      "bounds": [
+        -155.6019,
+        19.0569,
+        -71.7913,
+        48.5612
+      ],
+      "center": [
+        36.098,
+        -112.0963
+      ],
+      "zoom": 3,
+      "summary": "Flood in United States",
+      "caveat": "Satellite flood classifications are not emergency warnings and can miss short-lived flooding or produce false detections. Follow local authorities for safety decisions.",
+      "zones": [
+        {
+          "id": "reported-area",
+          "name": "Centroid",
+          "description": "GDACS event area for United States",
+          "center": [
+            36.098,
+            -112.0963
+          ],
+          "zoom": 5,
+          "keywords": [
+            "USA"
+          ]
+        }
+      ],
+      "dates": [
+        {
+          "date": "2026-08-27",
+          "label": "NOAA VIIRS daily composite",
+          "observations": {
+            "viirs": {
+              "id": "gdacs-fl-1103888-viirs-2026-08-27",
+              "product": "viirs",
+              "provider": "viirs",
+              "label": "NOAA/JPSS VIIRS 1-day composite",
+              "resolutionMeters": 375,
+              "status": "available",
+              "bounds": [
+                -155.6019,
+                19.0569,
+                -71.7913,
+                48.5612
+              ],
+              "acquiredAt": "2026-08-27T17:59:40Z",
+              "periodEnd": "2026-08-27T23:06:53Z",
+              "sourceUrl": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/08/27/VIIRS-Flood-1day-GLB018_v2r1_blend_s202608271903405_e202608272144232_c202608280308513.tif",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "image",
+                  "url": "https://pub-f93f7d9aa0c645bdaff6605e5c450bdd.r2.dev/derived/events/gdacs-fl-1103888/2026-08-27-viirs-1.png",
+                  "bounds": [
+                    -155.6019,
+                    19.0569,
+                    -71.7913,
+                    48.5612
+                  ],
+                  "attribution": "NOAA/JPSS VIIRS"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Normal open water",
+                  "color": "#2463eb",
+                  "value": "99"
+                },
+                {
+                  "label": "Lower flood fraction",
+                  "color": "#60dff5",
+                  "value": "101–149"
+                },
+                {
+                  "label": "Higher flood fraction",
+                  "color": "#ff493d",
+                  "value": "150–200"
+                },
+                {
+                  "label": "Cloud / no observation",
+                  "color": "#a7adb8",
+                  "value": "30"
+                }
+              ],
+              "qualityNote": "1 NOAA VIIRS source tile rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
+            }
+          }
+        },
+        {
+          "date": "2026-08-28",
+          "label": "NOAA VIIRS daily composite",
+          "observations": {
+            "viirs": {
+              "id": "gdacs-fl-1103888-viirs-2026-08-28",
+              "product": "viirs",
+              "provider": "viirs",
+              "label": "NOAA/JPSS VIIRS 1-day composite",
+              "resolutionMeters": 375,
+              "status": "available",
+              "bounds": [
+                -155.6019,
+                19.0569,
+                -71.7913,
+                48.5612
+              ],
+              "acquiredAt": "2026-08-28T17:43:35Z",
+              "periodEnd": "2026-08-28T23:07:54Z",
+              "sourceUrl": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/08/28/VIIRS-Flood-1day-GLB018_v2r1_blend_s202608281846110_e202608282208080_c202608290307003.tif",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "image",
+                  "url": "https://pub-f93f7d9aa0c645bdaff6605e5c450bdd.r2.dev/derived/events/gdacs-fl-1103888/2026-08-28-viirs-1.png",
+                  "bounds": [
+                    -155.6019,
+                    19.0569,
+                    -71.7913,
+                    48.5612
+                  ],
+                  "attribution": "NOAA/JPSS VIIRS"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Normal open water",
+                  "color": "#2463eb",
+                  "value": "99"
+                },
+                {
+                  "label": "Lower flood fraction",
+                  "color": "#60dff5",
+                  "value": "101–149"
+                },
+                {
+                  "label": "Higher flood fraction",
+                  "color": "#ff493d",
+                  "value": "150–200"
+                },
+                {
+                  "label": "Cloud / no observation",
+                  "color": "#a7adb8",
+                  "value": "30"
+                }
+              ],
+              "qualityNote": "1 NOAA VIIRS source tile rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
+            }
+          }
+        },
+        {
+          "date": "2026-08-29",
+          "label": "NOAA VIIRS daily composite",
+          "observations": {
+            "viirs": {
+              "id": "gdacs-fl-1103888-viirs-2026-08-29",
+              "product": "viirs",
+              "provider": "viirs",
+              "label": "NOAA/JPSS VIIRS 1-day composite",
+              "resolutionMeters": 375,
+              "status": "available",
+              "bounds": [
+                -155.6019,
+                19.0569,
+                -71.7913,
+                48.5612
+              ],
+              "acquiredAt": "2026-08-29T17:43:08Z",
+              "periodEnd": "2026-08-29T22:48:58Z",
+              "sourceUrl": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/08/29/VIIRS-Flood-1day-GLB018_v2r1_blend_s202608291830056_e202608292152044_c202608300308145.tif",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "image",
+                  "url": "https://pub-f93f7d9aa0c645bdaff6605e5c450bdd.r2.dev/derived/events/gdacs-fl-1103888/2026-08-29-viirs-1.png",
+                  "bounds": [
+                    -155.6019,
+                    19.0569,
+                    -71.7913,
+                    48.5612
+                  ],
+                  "attribution": "NOAA/JPSS VIIRS"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Normal open water",
+                  "color": "#2463eb",
+                  "value": "99"
+                },
+                {
+                  "label": "Lower flood fraction",
+                  "color": "#60dff5",
+                  "value": "101–149"
+                },
+                {
+                  "label": "Higher flood fraction",
+                  "color": "#ff493d",
+                  "value": "150–200"
+                },
+                {
+                  "label": "Cloud / no observation",
+                  "color": "#a7adb8",
+                  "value": "30"
+                }
+              ],
+              "qualityNote": "1 NOAA VIIRS source tile rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
+            }
+          }
+        },
+        {
+          "date": "2026-08-30",
+          "label": "Copernicus GFM SAR observation",
+          "observations": {
+            "sar": {
+              "id": "gdacs-fl-1103888-gfm-2026-08-30",
+              "product": "sar",
+              "provider": "gfm",
+              "label": "Copernicus GFM ensemble SAR",
+              "resolutionMeters": 20,
+              "status": "available",
+              "bounds": [
+                -155.6019,
+                19.0569,
+                -71.7913,
+                48.5612
+              ],
+              "acquiredAt": "2026-08-30T22:51:19.000Z",
+              "sourceUrl": "https://stac.eodc.eu/api/v1/collections/GFM/items/ENSEMBLE_FLOOD_20260830T225119_VV_NA020M_E099N045T3",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FNA020M%2F2026%2F08%2F30%2FENSEMBLE_FLOOD_20260830T141411_VV_NA020M_E063N042T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FNA020M%2F2026%2F08%2F30%2FENSEMBLE_FLOOD_20260830T141436_VV_NA020M_E060N036T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FNA020M%2F2026%2F08%2F30%2FENSEMBLE_FLOOD_20260830T141436_VV_NA020M_E060N039T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FNA020M%2F2026%2F08%2F30%2FENSEMBLE_FLOOD_20260830T141436_VV_NA020M_E063N039T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FNA020M%2F2026%2F08%2F30%2FENSEMBLE_FLOOD_20260830T141501_VV_NA020M_E060N036T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FNA020M%2F2026%2F08%2F30%2FENSEMBLE_FLOOD_20260830T141501_VV_NA020M_E060N039T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FNA020M%2F2026%2F08%2F30%2FENSEMBLE_FLOOD_20260830T141526_VV_NA020M_E060N033T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FNA020M%2F2026%2F08%2F30%2FENSEMBLE_FLOOD_20260830T141526_VV_NA020M_E060N036T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FNA020M%2F2026%2F08%2F30%2FENSEMBLE_FLOOD_20260830T225119_VV_NA020M_E096N042T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FNA020M%2F2026%2F08%2F30%2FENSEMBLE_FLOOD_20260830T225119_VV_NA020M_E099N039T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FNA020M%2F2026%2F08%2F30%2FENSEMBLE_FLOOD_20260830T225119_VV_NA020M_E099N042T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FNA020M%2F2026%2F08%2F30%2FENSEMBLE_FLOOD_20260830T225119_VV_NA020M_E099N045T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Observed flood extent",
+                  "color": "#169eb0",
+                  "value": "1–254"
+                }
+              ],
+              "qualityNote": "12 intersecting GFM products; 12 include advisory flags and 12 include reference-water assets."
+            },
+            "viirs": {
+              "id": "gdacs-fl-1103888-viirs-2026-08-30",
+              "product": "viirs",
+              "provider": "viirs",
+              "label": "NOAA/JPSS VIIRS 1-day composite",
+              "resolutionMeters": 375,
+              "status": "available",
+              "bounds": [
+                -155.6019,
+                19.0569,
+                -71.7913,
+                48.5612
+              ],
+              "acquiredAt": "2026-08-30T18:05:28Z",
+              "periodEnd": "2026-08-30T22:30:02Z",
+              "sourceUrl": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/08/30/VIIRS-Flood-1day-GLB018_v2r1_blend_s202608301846443_e202608302210071_c202608310306296.tif",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "image",
+                  "url": "https://pub-f93f7d9aa0c645bdaff6605e5c450bdd.r2.dev/derived/events/gdacs-fl-1103888/2026-08-30-viirs-1.png",
+                  "bounds": [
+                    -155.6019,
+                    19.0569,
+                    -71.7913,
+                    48.5612
+                  ],
+                  "attribution": "NOAA/JPSS VIIRS"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Normal open water",
+                  "color": "#2463eb",
+                  "value": "99"
+                },
+                {
+                  "label": "Lower flood fraction",
+                  "color": "#60dff5",
+                  "value": "101–149"
+                },
+                {
+                  "label": "Higher flood fraction",
+                  "color": "#ff493d",
+                  "value": "150–200"
+                },
+                {
+                  "label": "Cloud / no observation",
+                  "color": "#a7adb8",
+                  "value": "30"
+                }
+              ],
+              "qualityNote": "1 NOAA VIIRS source tile rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
+            }
+          }
+        },
+        {
+          "date": "2026-08-31",
+          "label": "Copernicus GFM SAR observation",
+          "observations": {
+            "sar": {
+              "id": "gdacs-fl-1103888-gfm-2026-08-31",
+              "product": "sar",
+              "provider": "gfm",
+              "label": "Copernicus GFM ensemble SAR",
+              "resolutionMeters": 20,
+              "status": "available",
+              "bounds": [
+                -155.6019,
+                19.0569,
+                -71.7913,
+                48.5612
+              ],
+              "acquiredAt": "2026-08-31T01:14:00.000Z",
+              "sourceUrl": "https://stac.eodc.eu/api/v1/collections/GFM/items/ENSEMBLE_FLOOD_20260831T011400_VV_NA020M_E072N018T3",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FNA020M%2F2026%2F08%2F31%2FENSEMBLE_FLOOD_20260831T003047_VV_NA020M_E081N042T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FNA020M%2F2026%2F08%2F31%2FENSEMBLE_FLOOD_20260831T003112_VV_NA020M_E078N042T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FNA020M%2F2026%2F08%2F31%2FENSEMBLE_FLOOD_20260831T003112_VV_NA020M_E078N045T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FNA020M%2F2026%2F08%2F31%2FENSEMBLE_FLOOD_20260831T003112_VV_NA020M_E081N042T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FNA020M%2F2026%2F08%2F31%2FENSEMBLE_FLOOD_20260831T003137_VV_NA020M_E078N045T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FNA020M%2F2026%2F08%2F31%2FENSEMBLE_FLOOD_20260831T003202_VV_NA020M_E078N045T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FNA020M%2F2026%2F08%2F31%2FENSEMBLE_FLOOD_20260831T011245_VV_NA020M_E072N012T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FNA020M%2F2026%2F08%2F31%2FENSEMBLE_FLOOD_20260831T011310_VV_NA020M_E072N012T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FNA020M%2F2026%2F08%2F31%2FENSEMBLE_FLOOD_20260831T011310_VV_NA020M_E072N015T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FNA020M%2F2026%2F08%2F31%2FENSEMBLE_FLOOD_20260831T011335_VV_NA020M_E072N015T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FNA020M%2F2026%2F08%2F31%2FENSEMBLE_FLOOD_20260831T011400_VV_NA020M_E072N015T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                },
+                {
+                  "kind": "tilejson",
+                  "url": "https://titiler.services.eodc.eu/cog/tilejson.json?url=https%3A%2F%2Fdata.eodc.eu%2Fcollections%2FGFM_LAYERS%2Fflood_extent%2FNA020M%2F2026%2F08%2F31%2FENSEMBLE_FLOOD_20260831T011400_VV_NA020M_E072N018T3.tif&return_mask=True&colormap=%5B%5B%5B1%2C254%5D%2C%5B22%2C158%2C176%5D%5D%5D",
+                  "attribution": "Copernicus EMS Global Flood Monitoring / EODC"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Observed flood extent",
+                  "color": "#169eb0",
+                  "value": "1–254"
+                }
+              ],
+              "qualityNote": "12 intersecting GFM products; 12 include advisory flags and 12 include reference-water assets."
+            }
+          }
+        }
+      ],
+      "news": [
+        {
+          "id": "gdacs-fl-1103888-report",
+          "title": "GDACS flood report: Flood in United States",
+          "source": "GDACS",
+          "url": "https://www.gdacs.org/report.aspx?eventid=1103888&episodeid=81&eventtype=FL",
+          "publishedAt": "2026-08-30T10:47:56.000Z",
+          "kind": "official"
+        }
+      ]
+    },
+    {
+      "id": "seattle-2025",
+      "name": "Seattle and western Washington floods",
+      "country": "United States",
+      "region": "Washington",
+      "status": "archive",
+      "severity": "unknown",
+      "source": "FloodLens archive",
+      "sourceUrl": "https://pub-f93f7d9aa0c645bdaff6605e5c450bdd.r2.dev/source/siena/2025-12-14.zip",
+      "updatedAt": "2025-12-18T03:03:42Z",
+      "startDate": "2025-12-14",
+      "endDate": "2025-12-17",
+      "bounds": [
+        -123.5,
+        46.5,
+        -121,
+        49
+      ],
+      "center": [
+        47.6062,
+        -122.3321
+      ],
+      "zoom": 7,
+      "summary": "Archived paired SIENA Sentinel-1 and NOAA VIIRS observations for Seattle and western Washington.",
+      "caveat": "These satellite classifications are not emergency warnings. Sensor timing, clouds, terrain, vegetation, and reference water can cause omissions or false detections.",
+      "zones": [
+        {
+          "id": "seattle",
+          "name": "Seattle",
+          "description": "Seattle metropolitan area",
+          "center": [
+            47.6062,
+            -122.3321
+          ],
+          "zoom": 10,
+          "keywords": [
+            "King County",
+            "Puget Sound"
+          ]
+        },
+        {
+          "id": "snoqualmie",
+          "name": "Snoqualmie Valley",
+          "description": "Snoqualmie River floodplain",
+          "center": [
+            47.53,
+            -121.83
+          ],
+          "zoom": 10,
+          "keywords": [
+            "Carnation",
+            "Duvall"
+          ]
+        }
+      ],
+      "dates": [
+        {
+          "date": "2025-12-14",
+          "label": "Early event",
+          "observations": {
+            "sar": {
+              "id": "seattle-2025-siena-2025-12-14",
+              "product": "sar",
+              "provider": "siena",
+              "label": "SIENA Sentinel-1 SAR",
+              "resolutionMeters": 30,
+              "status": "available",
+              "bounds": [
+                -123.5,
+                46.5,
+                -121,
+                49
+              ],
+              "acquiredAt": "2025-12-14T14:13:24Z",
+              "sourceUrl": "https://pub-f93f7d9aa0c645bdaff6605e5c450bdd.r2.dev/source/siena/2025-12-14.zip",
+              "sourceOwned": true,
+              "layers": [
+                {
+                  "kind": "image",
+                  "url": "data/previews/2025-12-14-siena.png",
+                  "bounds": [
+                    -123.5,
+                    46.5,
+                    -121,
+                    49
+                  ],
+                  "attribution": "SIENA / Copernicus Sentinel-1"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Reference water",
+                  "color": "#2251ff",
+                  "value": "reference"
+                },
+                {
+                  "label": "Observed flood extent",
+                  "color": "#ff334f",
+                  "value": "flood"
+                }
+              ],
+              "qualityNote": "Archived classification: SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20251214T141324_20251214T141349_062312_07CD9C_C253_sigma0_vv_30m.tif"
+            },
+            "viirs": {
+              "id": "seattle-2025-viirs-2025-12-14",
+              "product": "viirs",
+              "provider": "viirs",
+              "label": "NOAA/JPSS VIIRS 1-day composite",
+              "resolutionMeters": 375,
+              "status": "available",
+              "bounds": [
+                -123.5,
+                46.5,
+                -121,
+                49
+              ],
+              "acquiredAt": "2025-12-14T18:21:32Z",
+              "periodEnd": "2025-12-14T23:03:11Z",
+              "sourceUrl": "https://pub-f93f7d9aa0c645bdaff6605e5c450bdd.r2.dev/source/viirs/2025-12-14/VIIRS-Flood-1day-GLB011_v2r1_blend_s202512141821320_e202512142303116_c202512150303314.tif",
+              "sourceOwned": true,
+              "layers": [
+                {
+                  "kind": "image",
+                  "url": "data/previews/2025-12-14-viirs.png",
+                  "bounds": [
+                    -123.5,
+                    46.5,
+                    -121,
+                    49
+                  ],
+                  "attribution": "NOAA/JPSS VIIRS"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Normal open water",
+                  "color": "#2463eb",
+                  "value": "99"
+                },
+                {
+                  "label": "Lower flood fraction",
+                  "color": "#60dff5",
+                  "value": "101–149"
+                },
+                {
+                  "label": "Higher flood fraction",
+                  "color": "#ff493d",
+                  "value": "150–200"
+                },
+                {
+                  "label": "Cloud / no observation",
+                  "color": "#a7adb8",
+                  "value": "30"
+                }
+              ],
+              "qualityNote": "Daily optical composite; clouds, snow, terrain shadow, and mixed pixels can obscure or mimic flooding."
+            }
+          }
+        },
+        {
+          "date": "2025-12-17",
+          "label": "Later event",
+          "observations": {
+            "sar": {
+              "id": "seattle-2025-siena-2025-12-17",
+              "product": "sar",
+              "provider": "siena",
+              "label": "SIENA Sentinel-1 SAR",
+              "resolutionMeters": 30,
+              "status": "available",
+              "bounds": [
+                -123.5,
+                46.5,
+                -121,
+                49
+              ],
+              "acquiredAt": "2025-12-17T01:53:14Z",
+              "sourceUrl": "https://pub-f93f7d9aa0c645bdaff6605e5c450bdd.r2.dev/source/siena/2025-12-17.zip",
+              "sourceOwned": true,
+              "layers": [
+                {
+                  "kind": "image",
+                  "url": "data/previews/2025-12-17-siena.png",
+                  "bounds": [
+                    -123.5,
+                    46.5,
+                    -121,
+                    49
+                  ],
+                  "attribution": "SIENA / Copernicus Sentinel-1"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Reference water",
+                  "color": "#2251ff",
+                  "value": "reference"
+                },
+                {
+                  "label": "Observed flood extent",
+                  "color": "#ff334f",
+                  "value": "flood"
+                }
+              ],
+              "qualityNote": "Archived classification: SIENA_2classes_RGB_S1C_IW_GRDH_1SDV_20251217T015314_20251217T015339_005485_00AECC_1AE3_sigma0_vv_30m.tif"
+            },
+            "viirs": {
+              "id": "seattle-2025-viirs-2025-12-17",
+              "product": "viirs",
+              "provider": "viirs",
+              "label": "NOAA/JPSS VIIRS 1-day composite",
+              "resolutionMeters": 375,
+              "status": "available",
+              "bounds": [
+                -123.5,
+                46.5,
+                -121,
+                49
+              ],
+              "acquiredAt": "2025-12-17T18:44:25Z",
+              "periodEnd": "2025-12-17T22:29:09Z",
+              "sourceUrl": "https://pub-f93f7d9aa0c645bdaff6605e5c450bdd.r2.dev/source/viirs/2025-12-17/VIIRS-Flood-1day-GLB011_v2r1_blend_s202512171844257_e202512172229098_c202512180303427.tif",
+              "sourceOwned": true,
+              "layers": [
+                {
+                  "kind": "image",
+                  "url": "data/previews/2025-12-17-viirs.png",
+                  "bounds": [
+                    -123.5,
+                    46.5,
+                    -121,
+                    49
+                  ],
+                  "attribution": "NOAA/JPSS VIIRS"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Normal open water",
+                  "color": "#2463eb",
+                  "value": "99"
+                },
+                {
+                  "label": "Lower flood fraction",
+                  "color": "#60dff5",
+                  "value": "101–149"
+                },
+                {
+                  "label": "Higher flood fraction",
+                  "color": "#ff493d",
+                  "value": "150–200"
+                },
+                {
+                  "label": "Cloud / no observation",
+                  "color": "#a7adb8",
+                  "value": "30"
+                }
+              ],
+              "qualityNote": "Daily optical composite; clouds, snow, terrain shadow, and mixed pixels can obscure or mimic flooding."
+            }
+          }
+        }
+      ],
+      "news": [
+        {
+          "id": "seattle-noaa-archive",
+          "title": "NOAA JPSS VIIRS flood product archive",
+          "source": "NOAA",
+          "url": "https://www.ssec.wisc.edu/flood-map-demo/archive-and-training-links/",
+          "publishedAt": "2025-12-18T00:00:00Z",
+          "kind": "official"
+        }
+      ]
+    }
+  ]
+}

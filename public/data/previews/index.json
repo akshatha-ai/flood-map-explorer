@@ -1,0 +1,215 @@
+{
+  "generatedAt": "2026-08-31T05:37:28.086Z",
+  "previews": [
+    {
+      "date": "2026-08-29",
+      "product": "viirs",
+      "source": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/08/29/VIIRS-Flood-1day-GLB057_v2r1_blend_s202608291043315_e202608291510561_c202608300318197.tif",
+      "output": "data/events/gdacs-fl-1104127/2026-08-29-viirs-1.png",
+      "bounds": [
+        -9.5371,
+        52.0386,
+        -9.4672,
+        52.0883
+      ],
+      "floodPixels": 6644,
+      "bytes": 6268,
+      "sha256": "f2778d3439eeb623e1eda7b9c0fa623d3f7d76dc223fa3b10725165b24edd3d2"
+    },
+    {
+      "date": "2026-08-30",
+      "product": "viirs",
+      "source": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/08/30/VIIRS-Flood-1day-GLB057_v2r1_blend_s202608301024359_e202608301452007_c202608310317161.tif",
+      "output": "data/events/gdacs-fl-1104127/2026-08-30-viirs-1.png",
+      "bounds": [
+        -9.5371,
+        52.0386,
+        -9.4672,
+        52.0883
+      ],
+      "floodPixels": 0,
+      "bytes": 5909,
+      "sha256": "2eaadcb8cb0d1b7c4a1b723d45174862e88cae2d27967283a7264810c4c10a3f"
+    },
+    {
+      "date": "2026-08-27",
+      "product": "viirs",
+      "source": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/08/27/VIIRS-Flood-1day-GLB058_v2r1_blend_s202608270940208_e202608271407469_c202608280319252.tif",
+      "output": "data/events/gdacs-fl-1104084/2026-08-27-viirs-1.png",
+      "bounds": [
+        -3.7351,
+        42.6847,
+        7.1147,
+        48.2108
+      ],
+      "floodPixels": 81,
+      "bytes": 64496,
+      "sha256": "6cab5c29e62dd80c3b29a7c2de1a7a465b5ede112b1103d9bd847e3df388d9c7"
+    },
+    {
+      "date": "2026-08-28",
+      "product": "viirs",
+      "source": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/08/28/VIIRS-Flood-1day-GLB058_v2r1_blend_s202608280921270_e202608281424245_c202608290314503.tif",
+      "output": "data/events/gdacs-fl-1104084/2026-08-28-viirs-1.png",
+      "bounds": [
+        -3.7351,
+        42.6847,
+        7.1147,
+        48.2108
+      ],
+      "floodPixels": 274,
+      "bytes": 148050,
+      "sha256": "be63ff801690c1020ad9722cccf9d411c6d3aa54bbdc3bb29da89ea61854139b"
+    },
+    {
+      "date": "2026-08-29",
+      "product": "viirs",
+      "source": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/08/29/VIIRS-Flood-1day-GLB058_v2r1_blend_s202608290922250_e202608291405289_c202608300318349.tif",
+      "output": "data/events/gdacs-fl-1104084/2026-08-29-viirs-1.png",
+      "bounds": [
+        -3.7351,
+        42.6847,
+        7.1147,
+        48.2108
+      ],
+      "floodPixels": 229,
+      "bytes": 111443,
+      "sha256": "94c19e147f02c05202cdd9e89e273a1b6563816de62e62e3a7c8d45fe739d42d"
+    },
+    {
+      "date": "2026-08-30",
+      "product": "viirs",
+      "source": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/08/30/VIIRS-Flood-1day-GLB058_v2r1_blend_s202608300946118_e202608301406290_c202608310317266.tif",
+      "output": "data/events/gdacs-fl-1104084/2026-08-30-viirs-1.png",
+      "bounds": [
+        -3.7351,
+        42.6847,
+        7.1147,
+        48.2108
+      ],
+      "floodPixels": 548,
+      "bytes": 131920,
+      "sha256": "6d12783df6d7aed800829755f64b10983bb2c56de0a3c4f718adab757b2c7af1"
+    },
+    {
+      "date": "2026-08-27",
+      "product": "viirs",
+      "source": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/08/27/VIIRS-Flood-1day-GLB101_v2r1_blend_s202608270524184_e202608270805017_c202608280328505.tif",
+      "output": "data/events/gdacs-fl-1104011/2026-08-27-viirs-1.png",
+      "bounds": [
+        92.7156,
+        9.5261,
+        99.6649,
+        26.1367
+      ],
+      "floodPixels": 14,
+      "bytes": 22364,
+      "sha256": "8a1ce7d1b2376f57186e0b9a7250a258b6017a3f36552a370fb77811e87d9409"
+    },
+    {
+      "date": "2026-08-28",
+      "product": "viirs",
+      "source": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/08/28/VIIRS-Flood-1day-GLB101_v2r1_blend_s202608280539309_e202608280746066_c202608290322208.tif",
+      "output": "data/events/gdacs-fl-1104011/2026-08-28-viirs-1.png",
+      "bounds": [
+        92.7156,
+        9.5261,
+        99.6649,
+        26.1367
+      ],
+      "floodPixels": 16,
+      "bytes": 15329,
+      "sha256": "a336ca4d4500a01b95a6468c472b994668dd8f8525ac3f1960d343a845a536ef"
+    },
+    {
+      "date": "2026-08-29",
+      "product": "viirs",
+      "source": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/08/29/VIIRS-Flood-1day-GLB101_v2r1_blend_s202608290540314_e202608290811164_c202608300327372.tif",
+      "output": "data/events/gdacs-fl-1104011/2026-08-29-viirs-1.png",
+      "bounds": [
+        92.7156,
+        9.5261,
+        99.6649,
+        26.1367
+      ],
+      "floodPixels": 6,
+      "bytes": 20963,
+      "sha256": "2ea7bfe90f753d7c4cf63b2812d05401f2278c5a6ff39d4916e9ab98e3f32634"
+    },
+    {
+      "date": "2026-08-30",
+      "product": "viirs",
+      "source": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/08/30/VIIRS-Flood-1day-GLB101_v2r1_blend_s202608300524260_e202608300827550_c202608310325380.tif",
+      "output": "data/events/gdacs-fl-1104011/2026-08-30-viirs-1.png",
+      "bounds": [
+        92.7156,
+        9.5261,
+        99.6649,
+        26.1367
+      ],
+      "floodPixels": 133,
+      "bytes": 33020,
+      "sha256": "c7887765049ed7a639c9e85fa51f90a44e429c961418d9b64e982d827d10058a"
+    },
+    {
+      "date": "2026-08-27",
+      "product": "viirs",
+      "source": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/08/27/VIIRS-Flood-1day-GLB018_v2r1_blend_s202608271903405_e202608272144232_c202608280308513.tif",
+      "output": "data/events/gdacs-fl-1103888/2026-08-27-viirs-1.png",
+      "bounds": [
+        -155.6019,
+        19.0569,
+        -71.7913,
+        48.5612
+      ],
+      "floodPixels": 122,
+      "bytes": 48635,
+      "sha256": "73f74a52578aa754be1a24d1a518ba1d0f8b48270cb224c9510acef6c79dd889"
+    },
+    {
+      "date": "2026-08-28",
+      "product": "viirs",
+      "source": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/08/28/VIIRS-Flood-1day-GLB018_v2r1_blend_s202608281846110_e202608282208080_c202608290307003.tif",
+      "output": "data/events/gdacs-fl-1103888/2026-08-28-viirs-1.png",
+      "bounds": [
+        -155.6019,
+        19.0569,
+        -71.7913,
+        48.5612
+      ],
+      "floodPixels": 54,
+      "bytes": 46794,
+      "sha256": "bfb450b482b0f454c599b4dfe6332cd26a09d5eed196dd218c57f21805675618"
+    },
+    {
+      "date": "2026-08-29",
+      "product": "viirs",
+      "source": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/08/29/VIIRS-Flood-1day-GLB018_v2r1_blend_s202608291830056_e202608292152044_c202608300308145.tif",
+      "output": "data/events/gdacs-fl-1103888/2026-08-29-viirs-1.png",
+      "bounds": [
+        -155.6019,
+        19.0569,
+        -71.7913,
+        48.5612
+      ],
+      "floodPixels": 175,
+      "bytes": 51774,
+      "sha256": "004f88eb368a58008823feb175f815cc5d88bd4b697a11cdf242396547c10cd9"
+    },
+    {
+      "date": "2026-08-30",
+      "product": "viirs",
+      "source": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/08/30/VIIRS-Flood-1day-GLB018_v2r1_blend_s202608301846443_e202608302210071_c202608310306296.tif",
+      "output": "data/events/gdacs-fl-1103888/2026-08-30-viirs-1.png",
+      "bounds": [
+        -155.6019,
+        19.0569,
+        -71.7913,
+        48.5612
+      ],
+      "floodPixels": 201,
+      "bytes": 44675,
+      "sha256": "87616dc3e4b127a758d0e265033c533a582d6d74de04aaa261d62c4356d26a74"
+    }
+  ]
+}

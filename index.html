@@ -4,12 +4,17 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://titiler.services.eodc.eu https://data.eodc.eu; connect-src 'self' https://pub-f93f7d9aa0c645bdaff6605e5c450bdd.r2.dev https://geocoding-api.open-meteo.com https://titiler.services.eodc.eu; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
+    />
     <meta
       name="description"
-      content="Compare SIENA Sentinel-1 SAR and NOAA VIIRS flood maps for the December 2025 Seattle-area flood event."
+      content="Explore current and archived flood events worldwide with synchronized Sentinel-1 SAR and NOAA VIIRS satellite maps."
     />
     <meta name="theme-color" content="#164f48" />
-    <title>FloodLens · SIENA and VIIRS comparison</title>
+    <title>FloodLens · Global satellite flood explorer</title>
   </head>
   <body>
     <div id="root"></div>

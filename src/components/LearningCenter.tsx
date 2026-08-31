@@ -16,6 +16,8 @@ const GLOSSARY = [
   ['Floodplain', 'Land near a river or coast that can be covered by water during high-flow or high-water events.'],
   ['Floodwater fraction', 'The estimated percentage of a coarse VIIRS pixel covered by water. A value of 60% does not mean the water is 60% deep.'],
   ['GeoTIFF', 'A raster image file that stores pixel values together with geographic location and map projection information.'],
+  ['GDACS', 'The Global Disaster Alert and Coordination System. FloodLens uses its source-linked event feed to discover current floods; a GDACS alert is not a local evacuation order.'],
+  ['GFM', 'Copernicus Global Flood Monitoring, a near-real-time worldwide flood product derived from Sentinel-1 radar using an ensemble of three algorithms.'],
   ['Inundation', 'Water covering land that is normally dry. In this app, “flood” and “inundation” describe mapped surface water, not its depth or damage.'],
   ['JPSS', 'Joint Polar Satellite System, the U.S. polar-orbiting satellite program that carries VIIRS instruments.'],
   ['No data', 'A pixel for which the product does not provide a usable classification. It should not be interpreted as dry land.'],
@@ -40,7 +42,7 @@ const FAQS = [
   ['Why are clouds shown on the VIIRS map?', 'VIIRS needs a usable optical or infrared view. Cloud and shadow classes explain where the algorithm had limited evidence. A cloudy pixel is unknown—not automatically dry.'],
   ['What does floodwater fraction mean?', 'VIIRS estimates how much of each 375-meter pixel is water. A mixed pixel may include water, land, roads, and buildings. The fraction describes surface coverage, not depth.'],
   ['Why is permanent water shown?', 'Normal water provides a reference. It helps you see where mapped water is ordinary coastline, lake, or river channel and where the product suggests water expanded onto usually dry land.'],
-  ['Are the two dates exact snapshots?', 'The SIENA layer comes from a particular Sentinel-1 pass. The VIIRS layer is a daily composite that can combine observations over many hours. The maps therefore do not necessarily represent the same minute.'],
+  ['Are paired observations exact snapshots?', 'A SIENA or Copernicus GFM layer comes from a particular Sentinel-1 pass. VIIRS is a daily composite that can combine observations over many hours. The maps therefore do not necessarily represent the same minute, and FloodLens shows the acquisition gap.'],
   ['Can I use this for emergency decisions?', 'No. This is an educational comparison demo. Conditions can change rapidly, and satellite products contain errors and delays. Follow local emergency management, National Weather Service alerts, road closures, and direct observations.'],
 ]
 
@@ -107,8 +109,8 @@ export function LearningCenter({ onClose }: LearningCenterProps) {
             </ol>
             <aside className="plain-language-note">
               <strong>What this app answers:</strong> “Where did two satellite-derived
-              products indicate surface water around western Washington, and how did
-              those indications differ?”
+              products indicate surface water around a reported flood event, and how
+              did those indications differ?”
               <br />
               <strong>What it does not answer:</strong> water depth, current road
               safety, building damage, or whether a specific property is safe.
@@ -122,8 +124,8 @@ export function LearningCenter({ onClose }: LearningCenterProps) {
               <article>
                 <span className="sensor-icon radar">S1</span>
                 <div>
-                  <h3>SIENA · Sentinel-1 SAR · about 30 m</h3>
-                  <p>Synthetic Aperture Radar sends microwave signals toward Earth and measures what returns. Smooth open water often reflects energy away from the satellite and appears dark, which can help an algorithm separate water from land.</p>
+                  <h3>Sentinel-1 SAR · SIENA or Copernicus GFM · 20–30 m</h3>
+                  <p>Synthetic Aperture Radar sends microwave signals toward Earth and measures what returns. Smooth open water often reflects energy away from the satellite and appears dark, which can help an algorithm separate water from land. Archived events can use SIENA; current global events use Copernicus GFM when coverage is available.</p>
                   <p><strong>Strengths:</strong> works through clouds, works at night, and preserves narrow spatial detail.</p>
                   <p><strong>Watch for:</strong> radar shadow near mountains, complex reflections in cities, wind-roughened water, wet soil, ice or snow, and flooding hidden under vegetation.</p>
                 </div>
@@ -165,7 +167,7 @@ export function LearningCenter({ onClose }: LearningCenterProps) {
             <h2>Dates, color, and coverage</h2>
             <p>The selected date groups products for comparison. SIENA represents a named satellite scene collected during a short pass. VIIRS represents a one-day blend. Exact acquisition times appear in the product details under the map.</p>
             <p>Color is categorical evidence, not a photograph. Red, orange, or cyan flood colors indicate a classification or estimated water fraction. Blue indicates normal or pre-event water. Gray or pale areas in VIIRS can indicate cloud-related limitations. Transparent areas may be outside a scene, excluded, or classified as no data; they should not be assumed dry.</p>
-            <p>The prepared overlays are clipped to western Washington for quick viewing. Clipping changes only what is displayed—not the original source product. The source links retain provenance to the user-controlled R2 archive.</p>
+            <p>Prepared overlays are clipped to each event area for quick viewing. Clipping changes only what is displayed—not the original source product. Provider links and ownership labels preserve provenance; current GFM tiles may be served by the official Copernicus/EODC service.</p>
           </section>
 
           <section id="faq" className="learning-section">
@@ -210,7 +212,7 @@ export function LearningCenter({ onClose }: LearningCenterProps) {
           <section className="learning-section safety-section">
             <span className="section-number">07</span>
             <h2>Data sources and responsible use</h2>
-            <p>The demo compares a SIENA classification derived from Copernicus Sentinel-1 SAR with the NOAA/JPSS VIIRS one-day Flood Inundation Map. Original files are preserved in this project’s user-controlled Cloudflare R2 archive; small display previews are generated ahead of time and deployed with the website.</p>
+            <p>FloodLens compares Sentinel-1 SAR flood classifications—SIENA for supplied archives or Copernicus GFM for current global events—with the NOAA/JPSS VIIRS one-day Flood Inundation Map. Owned source files and generated event previews are stored in the project’s Cloudflare R2 archive when available; every observation retains a direct provider link.</p>
             <p>Satellite flood maps are valuable for regional awareness but must be checked against gauges, forecasts, local reports, aerial imagery, and field observations. They are not property surveys or emergency routing tools.</p>
             <div className="safety-callout"><strong>Safety:</strong> Never drive or walk into floodwater. For an active event, follow local officials and the National Weather Service. Call emergency services when life or safety is at risk.</div>
           </section>

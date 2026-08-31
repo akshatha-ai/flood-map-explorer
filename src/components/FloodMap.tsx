@@ -1,61 +1,27 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import L from 'leaflet'
-import type { Bounds, FloodDate, ProductKey } from '../types'
+import type {
+  Bounds,
+  EventDate,
+  FloodEvent,
+  Observation,
+  ProductKey,
+} from '../types'
+
+interface MapFocus {
+  center: [latitude: number, longitude: number]
+  zoom: number
+  label: string
+  hasCoverage: boolean
+}
 
 interface FloodMapProps {
-  entry: FloodDate
-  areaBounds: Bounds
+  event: FloodEvent
+  entry: EventDate
+  focus?: MapFocus | null
 }
 
-interface Place {
-  label: string
-  description: string
-  center: L.LatLngExpression
-  zoom: number
-}
-
-const PLACES: Place[] = [
-  {
-    label: 'Seattle',
-    description: 'Urban shoreline',
-    center: [47.6062, -122.3321],
-    zoom: 10,
-  },
-  {
-    label: 'Everett',
-    description: 'Snohomish River',
-    center: [47.9788, -122.2021],
-    zoom: 10,
-  },
-  {
-    label: 'Skagit Valley',
-    description: 'Low-lying farmland',
-    center: [48.42, -122.33],
-    zoom: 10,
-  },
-  {
-    label: 'Snoqualmie Valley',
-    description: 'River floodplain',
-    center: [47.55, -121.86],
-    zoom: 10,
-  },
-]
-
-const MAP_LABELS: Record<
-  ProductKey,
-  { title: string; subtitle: string; badge: string }
-> = {
-  siena: {
-    title: 'SIENA radar map',
-    subtitle: 'Fine detail from one Sentinel-1 pass',
-    badge: '30 m',
-  },
-  viirs: {
-    title: 'VIIRS daily map',
-    subtitle: 'Broad optical view composited over one day',
-    badge: '375 m',
-  },
-}
+const PRODUCTS: ProductKey[] = ['sar', 'viirs']
 
 function leafletBounds(bounds: Bounds): L.LatLngBoundsExpression {
   return [
@@ -64,60 +30,119 @@ function leafletBounds(bounds: Bounds): L.LatLngBoundsExpression {
   ]
 }
 
-function ProductMiniLegend({ product }: { product: ProductKey }) {
-  const items =
-    product === 'siena'
-      ? [
-          ['#ff3a4e', 'Detected flood'],
-          ['#255df5', 'Earlier water'],
-        ]
-      : [
-          ['#ff5339', 'Higher flood fraction'],
-          ['#4cdaef', 'Lower flood fraction'],
-          ['#2563eb', 'Normal water'],
-        ]
+function providerName(observation?: Observation) {
+  if (!observation) return 'No observation'
+  if (observation.provider === 'gfm') return 'Copernicus GFM SAR'
+  if (observation.provider === 'siena') return 'SIENA radar map'
+  return 'NOAA/JPSS VIIRS'
+}
+
+function productSubtitle(product: ProductKey, observation?: Observation) {
+  if (!observation) return `No ${product === 'sar' ? 'radar' : 'optical'} coverage`
+  if (observation.provider === 'gfm')
+    return 'Near-real-time Sentinel-1 ensemble flood extent'
+  if (observation.provider === 'siena')
+    return 'Fine detail from a selected Sentinel-1 pass'
+  return 'Broad optical floodwater fraction composited daily'
+}
+
+function ProductMiniLegend({ observation }: { observation?: Observation }) {
+  if (!observation) return null
   return (
-    <div className="map-mini-legend" aria-label={`${MAP_LABELS[product].title} legend`}>
-      {items.map(([color, label]) => (
-        <span key={label}>
-          <i style={{ background: color }} />
-          {label}
+    <div className="map-mini-legend" aria-label={`${observation.label} legend`}>
+      {observation.legend.slice(0, 4).map((item) => (
+        <span key={`${item.label}-${item.value}`}>
+          <i style={{ background: item.color }} />
+          {item.label}
         </span>
       ))}
     </div>
   )
 }
 
-export function FloodMap({ entry, areaBounds }: FloodMapProps) {
-  const sienaContainerRef = useRef<HTMLDivElement>(null)
+async function addObservationLayers(
+  map: L.Map,
+  observation: Observation,
+  opacity: number,
+  signal: AbortSignal,
+) {
+  const layers: L.Layer[] = []
+  for (const source of observation.layers) {
+    if (signal.aborted) break
+    if (source.kind === 'image') {
+      const bounds = source.bounds ?? observation.bounds
+      const image = L.imageOverlay(
+        new URL(source.url, document.baseURI).href,
+        leafletBounds(bounds),
+        { opacity, interactive: false },
+      ).addTo(map)
+      layers.push(image)
+      continue
+    }
+    const response = await fetch(source.url, { signal })
+    if (!response.ok) {
+      throw new Error(`Tile metadata returned HTTP ${response.status}`)
+    }
+    const tileJson = (await response.json()) as {
+      tiles?: string[]
+      attribution?: string
+      minzoom?: number
+      maxzoom?: number
+    }
+    if (!tileJson.tiles?.[0]) throw new Error('Tile metadata has no tile URL')
+    const tiles = L.tileLayer(tileJson.tiles[0], {
+      opacity,
+      minZoom: tileJson.minzoom,
+      maxZoom: tileJson.maxzoom ?? 18,
+      attribution: source.attribution ?? tileJson.attribution ?? '',
+      crossOrigin: true,
+    }).addTo(map)
+    layers.push(tiles)
+  }
+  return layers
+}
+
+export function FloodMap({ event, entry, focus }: FloodMapProps) {
+  const sarContainerRef = useRef<HTMLDivElement>(null)
   const viirsContainerRef = useRef<HTMLDivElement>(null)
   const mapsRef = useRef<Partial<Record<ProductKey, L.Map>>>({})
-  const overlaysRef = useRef<Partial<Record<ProductKey, L.ImageOverlay>>>({})
+  const layersRef = useRef<Partial<Record<ProductKey, L.Layer[]>>>({})
   const crosshairsRef = useRef<Partial<Record<ProductKey, L.CircleMarker>>>({})
   const [mapsReady, setMapsReady] = useState(false)
-  const [mobileProduct, setMobileProduct] = useState<ProductKey>('siena')
-  const [loadedPreview, setLoadedPreview] = useState<Record<ProductKey, string>>({
-    siena: '',
-    viirs: '',
+  const [mobileProduct, setMobileProduct] = useState<ProductKey>('sar')
+  const [loadedObservation, setLoadedObservation] = useState<
+    Record<ProductKey, string>
+  >({ sar: '', viirs: '' })
+  const [opacity, setOpacity] = useState<Record<ProductKey, number>>({
+    sar: 0.9,
+    viirs: 0.9,
   })
 
-  useEffect(() => {
-    if (!sienaContainerRef.current || !viirsContainerRef.current) return
+  const observations = entry.observations
+  const observationKey = useMemo(
+    () =>
+      PRODUCTS.map((product) => observations[product]?.id ?? 'missing').join(
+        '|',
+      ),
+    [observations],
+  )
 
-    const limits: L.LatLngBoundsExpression = [
-      [45.5, -125.5],
-      [50.2, -116.5],
-    ]
+  useEffect(() => {
+    if (!sarContainerRef.current || !viirsContainerRef.current) return
     const makeMap = (
       container: HTMLDivElement,
       product: ProductKey,
     ): L.Map => {
       const map = L.map(container, {
-        zoomControl: product === 'siena',
-        minZoom: 6,
-        maxZoom: 14,
-        maxBounds: limits,
-        maxBoundsViscosity: 1,
+        zoomControl: product === 'sar',
+        minZoom: 2,
+        maxZoom: 16,
+        worldCopyJump: true,
+        maxBounds: [
+          [-85, -180],
+          [85, 180],
+        ],
+        maxBoundsViscosity: 0.5,
       })
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
@@ -128,15 +153,15 @@ export function FloodMap({ entry, areaBounds }: FloodMapProps) {
       }
       L.control.scale({
         imperial: false,
-        position: product === 'siena' ? 'bottomleft' : 'bottomright',
+        position: product === 'sar' ? 'bottomleft' : 'bottomright',
       }).addTo(map)
-      map.fitBounds(leafletBounds(areaBounds), { padding: [12, 12] })
+      map.fitBounds(leafletBounds(event.bounds), { padding: [12, 12] })
       return map
     }
 
-    const siena = makeMap(sienaContainerRef.current, 'siena')
+    const sar = makeMap(sarContainerRef.current, 'sar')
     const viirs = makeMap(viirsContainerRef.current, 'viirs')
-    mapsRef.current = { siena, viirs }
+    mapsRef.current = { sar, viirs }
 
     let syncing = false
     const sync = (source: L.Map, target: L.Map) => {
@@ -145,18 +170,18 @@ export function FloodMap({ entry, areaBounds }: FloodMapProps) {
       target.setView(source.getCenter(), source.getZoom(), { animate: false })
       syncing = false
     }
-    const syncFromSiena = () => sync(siena, viirs)
-    const syncFromViirs = () => sync(viirs, siena)
-    siena.on('move zoom', syncFromSiena)
+    const syncFromSar = () => sync(sar, viirs)
+    const syncFromViirs = () => sync(viirs, sar)
+    sar.on('move zoom', syncFromSar)
     viirs.on('move zoom', syncFromViirs)
 
-    const showLinkedPosition = (event: L.LeafletMouseEvent) => {
-      ;(['siena', 'viirs'] as ProductKey[]).forEach((product) => {
+    const showLinkedPosition = (mapEvent: L.LeafletMouseEvent) => {
+      PRODUCTS.forEach((product) => {
         const map = mapsRef.current[product]
         if (!map) return
         let marker = crosshairsRef.current[product]
         if (!marker) {
-          marker = L.circleMarker(event.latlng, {
+          marker = L.circleMarker(mapEvent.latlng, {
             radius: 7,
             weight: 2,
             color: '#ffffff',
@@ -166,59 +191,87 @@ export function FloodMap({ entry, areaBounds }: FloodMapProps) {
           }).addTo(map)
           crosshairsRef.current[product] = marker
         } else {
-          marker.setLatLng(event.latlng)
+          marker.setLatLng(mapEvent.latlng)
         }
       })
     }
-    siena.on('mousemove', showLinkedPosition)
+    sar.on('mousemove', showLinkedPosition)
     viirs.on('mousemove', showLinkedPosition)
     const readyFrame = window.requestAnimationFrame(() => setMapsReady(true))
 
     return () => {
       window.cancelAnimationFrame(readyFrame)
-      siena.off('move zoom', syncFromSiena)
+      sar.off('move zoom', syncFromSar)
       viirs.off('move zoom', syncFromViirs)
-      siena.off('mousemove', showLinkedPosition)
+      sar.off('mousemove', showLinkedPosition)
       viirs.off('mousemove', showLinkedPosition)
-      siena.remove()
+      sar.remove()
       viirs.remove()
       mapsRef.current = {}
-      overlaysRef.current = {}
+      layersRef.current = {}
       crosshairsRef.current = {}
     }
-  }, [areaBounds])
+    // Maps are initialized once. Event navigation is handled below.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   useEffect(() => {
     if (!mapsReady) return
-    ;(['siena', 'viirs'] as ProductKey[]).forEach((product) => {
-      overlaysRef.current[product]?.remove()
-      const map = mapsRef.current[product]
-      if (!map) return
-      const previewUrl = new URL(entry[product].previewUrl, document.baseURI).href
-      const overlay = L.imageOverlay(
-        previewUrl,
-        leafletBounds(entry[product].bounds),
-        {
-          opacity: 0.9,
-          interactive: false,
-        },
-      )
-      overlay.on('load', () =>
-        setLoadedPreview((current) => ({
-          ...current,
-          [product]: entry[product].previewUrl,
-        })),
-      )
-      overlay.on('error', () =>
-        setLoadedPreview((current) => ({
-          ...current,
-          [product]: `error:${entry[product].previewUrl}`,
-        })),
-      )
-      overlay.addTo(map)
-      overlaysRef.current[product] = overlay
+    PRODUCTS.forEach((product) => {
+      mapsRef.current[product]?.fitBounds(leafletBounds(event.bounds), {
+        padding: [12, 12],
+      })
     })
-  }, [entry, mapsReady])
+  }, [event.id, event.bounds, mapsReady])
+
+  useEffect(() => {
+    if (!mapsReady || !focus) return
+    PRODUCTS.forEach((product) => {
+      mapsRef.current[product]?.setView(focus.center, focus.zoom, {
+        animate: true,
+      })
+    })
+  }, [focus, mapsReady])
+
+  useEffect(() => {
+    if (!mapsReady) return
+    const controller = new AbortController()
+    PRODUCTS.forEach((product) => {
+      layersRef.current[product]?.forEach((layer) => layer.remove())
+      layersRef.current[product] = []
+      const map = mapsRef.current[product]
+      const observation = observations[product]
+      if (!map || !observation || observation.status === 'unavailable') return
+      addObservationLayers(
+        map,
+        observation,
+        opacity[product],
+        controller.signal,
+      )
+        .then((layers) => {
+          if (controller.signal.aborted) return
+          layersRef.current[product] = layers
+          setLoadedObservation((current) => ({
+            ...current,
+            [product]: observation.id,
+          }))
+        })
+        .catch(() => {
+          if (controller.signal.aborted) return
+          setLoadedObservation((current) => ({
+            ...current,
+            [product]: `error:${observation.id}`,
+          }))
+        })
+    })
+    return () => {
+      controller.abort()
+      PRODUCTS.forEach((product) => {
+        layersRef.current[product]?.forEach((layer) => layer.remove())
+        layersRef.current[product] = []
+      })
+    }
+  }, [mapsReady, observationKey, observations, opacity])
 
   useEffect(() => {
     const timeout = window.setTimeout(() => {
@@ -227,22 +280,25 @@ export function FloodMap({ entry, areaBounds }: FloodMapProps) {
     return () => window.clearTimeout(timeout)
   }, [mobileProduct])
 
-  const goToPlace = (place: Place) => {
-    Object.values(mapsRef.current).forEach((map) =>
-      map.setView(place.center, place.zoom, { animate: true }),
+  const goToZone = (center: [number, number], zoom: number) => {
+    PRODUCTS.forEach((product) =>
+      mapsRef.current[product]?.setView(center, zoom, { animate: true }),
     )
   }
 
   const resetMaps = () => {
-    Object.values(mapsRef.current).forEach((map) =>
-      map.fitBounds(leafletBounds(areaBounds), { padding: [12, 12] }),
+    PRODUCTS.forEach((product) =>
+      mapsRef.current[product]?.fitBounds(leafletBounds(event.bounds), {
+        padding: [12, 12],
+      }),
     )
   }
 
   const productLoadState = (product: ProductKey) => {
-    if (loadedPreview[product] === entry[product].previewUrl) return 'ready'
-    if (loadedPreview[product] === `error:${entry[product].previewUrl}`)
-      return 'error'
+    const observation = observations[product]
+    if (!observation || observation.status === 'unavailable') return 'missing'
+    if (loadedObservation[product] === observation.id) return 'ready'
+    if (loadedObservation[product] === `error:${observation.id}`) return 'error'
     return 'loading'
   }
 
@@ -257,27 +313,34 @@ export function FloodMap({ entry, areaBounds }: FloodMapProps) {
           <p>Move or zoom either map—the other follows the same place.</p>
         </div>
         <button type="button" className="reset-button" onClick={resetMaps}>
-          Reset to Washington
+          Reset to {event.region}
         </button>
       </div>
 
-      <div className="place-shortcuts" aria-label="Explore featured locations">
-        <span>Jump to</span>
-        {PLACES.map((place) => (
+      {focus && !focus.hasCoverage && (
+        <div className="no-coverage-banner" role="status">
+          <strong>{focus.label}</strong> is outside this event package. Both maps
+          moved there, but no flood observations are being substituted.
+        </div>
+      )}
+
+      <div className="place-shortcuts" aria-label="Explore event locations">
+        <span>Event zones</span>
+        {event.zones.map((zone) => (
           <button
             type="button"
-            key={place.label}
-            onClick={() => goToPlace(place)}
-            title={place.description}
+            key={zone.id}
+            onClick={() => goToZone(zone.center, zone.zoom)}
+            title={zone.description}
           >
-            <strong>{place.label}</strong>
-            <small>{place.description}</small>
+            <strong>{zone.name}</strong>
+            <small>{zone.description}</small>
           </button>
         ))}
       </div>
 
       <div className="mobile-product-tabs" aria-label="Choose map product">
-        {(['siena', 'viirs'] as ProductKey[]).map((product) => (
+        {PRODUCTS.map((product) => (
           <button
             type="button"
             key={product}
@@ -285,47 +348,86 @@ export function FloodMap({ entry, areaBounds }: FloodMapProps) {
             onClick={() => setMobileProduct(product)}
             aria-pressed={mobileProduct === product}
           >
-            {MAP_LABELS[product].title}
+            {providerName(observations[product])}
           </button>
         ))}
       </div>
 
       <div className="linked-maps">
-        {(['siena', 'viirs'] as ProductKey[]).map((product) => (
-          <article
-            className={`map-panel map-panel-${product} ${
-              mobileProduct === product ? 'mobile-active' : ''
-            }`}
-            key={product}
-          >
-            <header>
-              <span className={`product-mark ${product}`}>{product === 'siena' ? 'S1' : 'V'}</span>
-              <div>
-                <h2>{MAP_LABELS[product].title}</h2>
-                <p>{MAP_LABELS[product].subtitle}</p>
+        {PRODUCTS.map((product) => {
+          const observation = observations[product]
+          const state = productLoadState(product)
+          return (
+            <article
+              className={`map-panel map-panel-${product} ${
+                mobileProduct === product ? 'mobile-active' : ''
+              }`}
+              key={product}
+            >
+              <header>
+                <span className={`product-mark ${product}`}>
+                  {product === 'sar' ? 'SAR' : 'V'}
+                </span>
+                <div>
+                  <h2>{providerName(observation)}</h2>
+                  <p>{productSubtitle(product, observation)}</p>
+                </div>
+                <span className="resolution-badge">
+                  {observation ? `${observation.resolutionMeters} m` : '—'}
+                </span>
+              </header>
+              <div className="opacity-control">
+                <label htmlFor={`${product}-opacity`}>Overlay</label>
+                <input
+                  id={`${product}-opacity`}
+                  type="range"
+                  min="0"
+                  max="1"
+                  step="0.1"
+                  value={opacity[product]}
+                  onChange={(changeEvent) =>
+                    setOpacity((current) => ({
+                      ...current,
+                      [product]: Number(changeEvent.target.value),
+                    }))
+                  }
+                />
+                <span>{Math.round(opacity[product] * 100)}%</span>
               </div>
-              <span className="resolution-badge">{MAP_LABELS[product].badge}</span>
-            </header>
-            <div className="single-map-stage">
-              <div
-                ref={product === 'siena' ? sienaContainerRef : viirsContainerRef}
-                className="single-map"
-                aria-label={`${MAP_LABELS[product].title} interactive map`}
-              />
-              <ProductMiniLegend product={product} />
-              {productLoadState(product) === 'loading' && (
-                <span className="map-status" role="status">
-                  Loading map overlay…
-                </span>
-              )}
-              {productLoadState(product) === 'error' && (
-                <span className="map-status error" role="alert">
-                  Overlay unavailable
-                </span>
-              )}
-            </div>
-          </article>
-        ))}
+              <div className="single-map-stage">
+                <div
+                  ref={
+                    product === 'sar'
+                      ? sarContainerRef
+                      : viirsContainerRef
+                  }
+                  className="single-map"
+                  aria-label={`${providerName(observation)} interactive map`}
+                />
+                <ProductMiniLegend observation={observation} />
+                {state === 'loading' && (
+                  <span className="map-status" role="status">
+                    Loading observation…
+                  </span>
+                )}
+                {state === 'error' && (
+                  <span className="map-status error" role="alert">
+                    Observation could not be loaded
+                  </span>
+                )}
+                {state === 'missing' && (
+                  <div className="map-empty-state" role="status">
+                    <strong>No {product === 'sar' ? 'SAR' : 'VIIRS'} coverage</strong>
+                    <span>
+                      This event is published, but this observation is not yet
+                      available.
+                    </span>
+                  </div>
+                )}
+              </div>
+            </article>
+          )
+        })}
       </div>
     </section>
   )

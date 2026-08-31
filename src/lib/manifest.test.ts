@@ -1,59 +1,98 @@
-import { parseManifest } from './manifest'
+import { parseCatalog } from './manifest'
 
-const validManifest = {
-  generatedAt: '2026-08-31T00:00:00Z',
-  area: {
-    name: 'Seattle',
-    center: [47.6, -122.3],
-    bounds: [-123.5, 46.5, -121, 49],
-  },
-  dates: [
+const observation = {
+  id: 'event-1-sar-2026-08-29',
+  product: 'sar',
+  provider: 'gfm',
+  label: 'Copernicus GFM',
+  resolutionMeters: 20,
+  status: 'available',
+  bounds: [84.5, 26.8, 85.9, 28.6],
+  acquiredAt: '2026-08-29T00:27:16Z',
+  sourceUrl: 'https://example.com/source.tif',
+  sourceOwned: false,
+  layers: [
     {
-      date: '2025-12-14',
-      eventLabel: 'Early event',
-      siena: {
-        product: 'SIENA',
-        resolutionMeters: 30,
-        filename: 'siena.tif',
-        url: 'https://example.com/siena.tif',
-        previewUrl: 'data/previews/siena.png',
-        bounds: [-123, 47, -121, 49],
-        acquiredAt: '2025-12-14T14:13:24Z',
-      },
-      viirs: {
-        product: 'VIIRS',
-        resolutionMeters: 375,
-        filename: 'viirs.tif',
-        url: 'https://example.com/viirs.tif',
-        previewUrl: 'data/previews/viirs.png',
-        bounds: [-135, 45, -120, 60],
-        acquiredAt: '2025-12-14T18:21:32Z',
-      },
+      kind: 'tilejson',
+      url: 'https://example.com/tilejson.json',
     },
   ],
-  legends: {
-    siena: [{ label: 'Flood', color: '#f00', value: '3' }],
-    viirs: [{ label: 'Flood', color: '#f00', value: '100–200' }],
-  },
+  legend: [{ label: 'Flood', color: '#f00', value: '1' }],
 }
 
-describe('parseManifest', () => {
-  it('accepts a complete manifest', () => {
-    expect(parseManifest(validManifest).dates[0].date).toBe('2025-12-14')
+const validCatalog = {
+  schemaVersion: 1,
+  generatedAt: '2026-08-31T00:00:00Z',
+  health: {
+    status: 'healthy',
+    checkedAt: '2026-08-31T00:00:00Z',
+    lastSuccessfulUpdate: '2026-08-31T00:00:00Z',
+  },
+  events: [
+    {
+      id: 'event-1',
+      name: 'Example flood',
+      country: 'Nepal',
+      region: 'Rasuwa',
+      status: 'active',
+      severity: 'orange',
+      source: 'GDACS',
+      sourceUrl: 'https://example.com/event',
+      updatedAt: '2026-08-31T00:00:00Z',
+      startDate: '2026-08-26',
+      bounds: [84.5, 26.8, 85.9, 28.6],
+      center: [27.9, 85.3],
+      zoom: 8,
+      summary: 'Example summary',
+      caveat: 'Example caveat',
+      zones: [
+        {
+          id: 'zone-1',
+          name: 'Rasuwa',
+          description: 'Example zone',
+          center: [28.1, 85.3],
+          zoom: 10,
+        },
+      ],
+      dates: [
+        {
+          date: '2026-08-29',
+          label: 'Latest radar',
+          observations: { sar: observation },
+        },
+      ],
+      news: [
+        {
+          id: 'news-1',
+          title: 'Official update',
+          source: 'GDACS',
+          url: 'https://example.com/report',
+          publishedAt: '2026-08-31T00:00:00Z',
+          kind: 'official',
+        },
+      ],
+    },
+  ],
+}
+
+describe('parseCatalog', () => {
+  it('accepts a complete global event catalog', () => {
+    expect(parseCatalog(validCatalog).events[0].country).toBe('Nepal')
   })
 
-  it('rejects invalid geographic bounds', () => {
+  it('rejects duplicate event identifiers', () => {
     expect(() =>
-      parseManifest({
-        ...validManifest,
-        area: { ...validManifest.area, bounds: [-123, 47] },
+      parseCatalog({
+        ...validCatalog,
+        events: [...validCatalog.events, validCatalog.events[0]],
       }),
-    ).toThrow('valid map area')
+    ).toThrow('invalid or duplicate event')
   })
 
-  it('rejects entries without both source URLs', () => {
-    const invalid = structuredClone(validManifest)
-    invalid.dates[0].viirs.url = ''
-    expect(() => parseManifest(invalid)).toThrow('Invalid data entry')
+  it('rejects unsafe provider URLs', () => {
+    const invalid = structuredClone(validCatalog)
+    invalid.events[0].dates[0].observations.sar.sourceUrl =
+      'javascript:alert(1)'
+    expect(() => parseCatalog(invalid)).toThrow('invalid or duplicate event')
   })
 })

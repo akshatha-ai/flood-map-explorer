@@ -1,13 +1,19 @@
-# FloodLens: SIENA–VIIRS Flood Map Explorer
+# FloodLens: Global Satellite Flood Explorer
 
-A static, non-GIS-focused comparison of SIENA Sentinel-1 SAR flood maps
-(30 m) and NOAA/JPSS VIIRS one-day flood composites (375 m) for the
-December 2025 Seattle-area flood event.
+FloodLens is a novice-friendly global flood-event explorer. It discovers
+reported floods, connects them to available Sentinel-1 radar and NOAA/JPSS
+VIIRS observations, and keeps two maps synchronized so users can compare the
+same place without GIS software.
 
-The app uses two clearly labeled Leaflet maps that synchronize their position
-and zoom. On mobile, SIENA and VIIRS are shown as tabs. Small transparent
-preview overlays are bundled with the GitHub Pages artifact, while the original
-source files remain archived in project-owned Cloudflare R2 storage.
+The production catalog launches with:
+
+- the active August 2026 Nepal flood, using GDACS, NOAA VIIRS, and Copernicus
+  Global Flood Monitoring (GFM);
+- the archived December 2025 Seattle-area event, using supplied SIENA
+  Sentinel-1 and NOAA VIIRS products.
+
+FloodLens is educational evidence, not an emergency warning, damage estimate,
+property survey, or routing tool.
 
 ## Run locally
 
@@ -15,6 +21,8 @@ Requires Node.js 24 or newer.
 
 ```bash
 npm install
+npm run data:refresh
+npm run previews:build
 npm run dev
 ```
 
@@ -27,70 +35,106 @@ npm test
 npm run build
 ```
 
-## Data
+## Product behavior
 
-`public/data/manifest.json` contains two paired dates:
+- Search flood events, event zones, worldwide places, or `latitude, longitude`.
+- Select current, monitored, or archived events.
+- Compare provider-aware SAR (Copernicus GFM or SIENA) with NOAA VIIRS.
+- Move, zoom, or hover either linked map and inspect the same location.
+- Follow an observation timeline without silently substituting another date.
+- See explicit available, processing, stale, unavailable, and feed-health
+  states.
+- Read source-linked reports with provider and publication timestamps.
+- Share a URL that preserves event, date, and searched map location.
 
-- December 14, 2025 (early event)
-- December 17, 2025 (later event)
+## Catalog and storage
 
-The selected SIENA COGs cover Seattle and western Washington. The NOAA source
-for both dates is global AOI tile `GLB011`, whose bounds are 135°W–120°W and
-45°N–60°N.
+`public/data/catalog.json` is the bundled last-good fallback. Production builds
+first request the stable catalog at:
 
-Refresh the manifest with:
-
-```bash
-npm run data:refresh
+```text
+https://pub-f93f7d9aa0c645bdaff6605e5c450bdd.r2.dev/derived/catalog.json
 ```
 
-Regenerate the fast, western-Washington preview overlays with:
+The existing owned-R2 VIIRS inventory contains 804 global source files
+(15.9 GB) for December 14–19, 2025. It is historical coverage and does not
+imply current imagery for a new event.
 
-```bash
-npm run previews:build
+Generated event artifacts follow this layout:
+
+```text
+derived/catalog.json
+derived/health.json
+derived/events/<event-id>/...
+source/siena/<date>.zip
+source/viirs/<date>/<tile>.tif
 ```
 
-The manifest generator:
+`npm run data:refresh` builds a validated event catalog from launch records and
+available feeds. `npm run previews:build` accepts the default launch
+configuration or an event product configuration and writes optimized previews
+plus SHA-256 checksums.
 
-1. lists the public NOAA S3 prefix for each date;
-2. reads GeoTIFF metadata using HTTP range requests;
-3. selects the AOI intersecting the configured Seattle bounds; and
-4. writes project-owned R2 source URLs, preview paths, timestamps, resolutions,
-   and legends.
+## Automatic event updates
 
-The preview generator reads the original SIENA ZIPs and VIIRS GeoTIFFs from
-R2, clips and reprojects the selected data to western Washington, adds visible
-flood boundaries, and creates transparent PNGs in
-`public/data/previews/`. Browsers load those prepared images instead of parsing
-large GeoTIFFs.
+`.github/workflows/update-events.yml` runs on a schedule and can be dispatched
+manually. It:
 
-SIENA values are `1` (pre-event water), `3` (flood inundation), and `255`
-(NoData). NOAA VFM v2r1 uses `99` for normal water and `100–200` for estimated
-floodwater fraction; cloud, snow, ice, and shadow classes are retained as
-observation context.
+1. polls the GDACS flood feed;
+2. optionally retrieves ReliefWeb reports when `RELIEFWEB_APP_NAME` is set;
+3. queries NOAA VFM and Copernicus GFM availability;
+4. builds the catalog and event artifacts atomically;
+5. uploads the last-good output to the project-owned R2 bucket.
 
-## GitHub Pages
+Repository secrets required by that workflow:
 
-The workflow at `.github/workflows/deploy-pages.yml` tests and builds the app
-on pushes to `main`, then deploys `dist/` with GitHub's Pages actions. In the
-repository settings, set **Pages → Source** to **GitHub Actions**.
+- `CLOUDFLARE_API_TOKEN`
+- `CLOUDFLARE_ACCOUNT_ID`
 
-Vite uses relative asset URLs, so the same production build works at a project
-path such as `https://OWNER.github.io/flood-map-explorer/`.
+Repository variable:
 
-## Data provenance and limitations
+- `RELIEFWEB_APP_NAME` (a pre-approved ReliefWeb application name)
 
-- SIENA layer: Sentinel-1 SAR classifications archived in the project's
-  Cloudflare R2 bucket from the supplied SIENA source collection.
-- VIIRS layer: NOAA/JPSS products copied into the project's R2 archive from
-  public
-  [NOAA JPSS object storage](https://noaa-jpss.s3.amazonaws.com/?list-type=2&prefix=JPSS_Blended_Products/VFM_1day_GLB/TIF).
+If an upstream feed fails, the published last-good catalog remains available
+and `health.json` reports degraded or stale status.
+
+## Data sources and limitations
+
+- Events: [GDACS](https://www.gdacs.org/) with source-linked event IDs and
+  geometry.
+- Humanitarian reports:
+  [ReliefWeb](https://reliefweb.int/help/api), when configured.
+- Live global radar:
+  [Copernicus Emergency Management Service GFM](https://global-flood.emergency.copernicus.eu/)
+  through the EODC STAC and official tile service.
+- Archived radar: supplied SIENA Sentinel-1 classifications in owned R2
+  storage.
+- Optical flood fraction:
+  [NOAA/JPSS VIIRS VFM](https://www.star.nesdis.noaa.gov/jpss/flood.php).
 - Basemap: © OpenStreetMap contributors.
+- Place search: Open-Meteo geocoding, with local event/zone/coordinate search
+  available when the service is unreachable.
 
-The interactive app does not request Jonathan's S3 bucket or NOAA's large
-GeoTIFFs at runtime. Original files are linked for provenance; the visible map
-overlays are served directly with the site for faster and more reliable use.
+Satellite products can miss floods or report false detections. Clouds and
+shadows limit VIIRS. Mountain geometry, urban surfaces, wind, vegetation, and
+reference-water masks affect SAR. A short-lived flash flood can peak and recede
+between overpasses; the 375 m VIIRS product is especially limited in narrow
+valleys.
 
-This is an educational comparison, not an emergency warning product. Satellite
-classifications can miss flooding or produce false detections; use official
-local alerts for safety decisions.
+## Deployment and operations
+
+`.github/workflows/deploy-pages.yml` tests and deploys the React application to
+GitHub Pages. The event-update workflow publishes data independently to R2, so
+new events do not require application commits.
+
+Operational checks:
+
+- inspect `derived/health.json` for the last successful update;
+- rerun the event workflow manually after a transient source failure;
+- never replace the stable catalog until the new catalog validates;
+- retain the bundled catalog so the app can recover from R2 downtime;
+- review R2 retention and request volume monthly.
+
+The app uses a restrictive Content Security Policy and validates catalog
+records and external URL protocols before display. Feed text is rendered as
+plain React text; provider HTML is never injected.

@@ -1,0 +1,112 @@
+name: Update FloodLens events
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: floodlens-event-ingestion
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      R2_BUCKET: flood-map-data
+      FLOODLENS_ASSET_BASE: https://pub-f93f7d9aa0c645bdaff6605e5c450bdd.r2.dev/derived
+      RELIEFWEB_APP_NAME: ${{ vars.RELIEFWEB_APP_NAME }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Restore last good catalog
+        shell: bash
+        run: |
+          mkdir -p public/data
+          npx --yes wrangler@4 r2 object get \
+            "$R2_BUCKET/derived/catalog.json" \
+            --file public/data/catalog.json \
+            --remote || true
+          npx --yes wrangler@4 r2 object get \
+            "$R2_BUCKET/derived/health.json" \
+            --file public/data/health.json \
+            --remote || true
+
+      - name: Build event catalog
+        run: node scripts/build-event-catalog.mjs
+
+      - name: Build display previews
+        run: node scripts/build-event-previews.mjs
+
+      - name: Validate generated catalog
+        run: node scripts/build-event-catalog.mjs --validate-only
+
+      - name: Upload generated assets
+        shell: bash
+        run: |
+          upload_object() {
+            local file="$1"
+            local key="derived/${file#public/data/}"
+            local content_type="application/octet-stream"
+            local cache_control="public, max-age=3600"
+            case "$file" in
+              *.json) content_type="application/json; charset=utf-8" ;;
+              *.png) content_type="image/png" ;;
+              *.webp) content_type="image/webp" ;;
+            esac
+            if [[ "$file" == "public/data/health.json" ]]; then
+              cache_control="no-cache, max-age=0"
+            fi
+            npx --yes wrangler@4 r2 object put \
+              "$R2_BUCKET/$key" \
+              --file "$file" \
+              --content-type "$content_type" \
+              --cache-control "$cache_control" \
+              --remote
+          }
+
+          while IFS= read -r -d '' file; do
+            upload_object "$file"
+          done < <(
+            find public/data -type f \
+              ! -name catalog.json \
+              -print0 | sort -z
+          )
+
+      # Publish the validated catalog only after every asset upload succeeds.
+      # A failed build or upload therefore leaves the prior R2 catalog intact.
+      - name: Publish catalog atomically
+        shell: bash
+        run: |
+          npx --yes wrangler@4 r2 object put \
+            "$R2_BUCKET/derived/catalog.json" \
+            --file public/data/catalog.json \
+            --content-type "application/json; charset=utf-8" \
+            --cache-control "no-cache, max-age=0" \
+            --remote
+
+      - name: Retain generated diagnostics
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: floodlens-data-${{ github.run_id }}
+          path: public/data
+          if-no-files-found: warn
+          retention-days: 7

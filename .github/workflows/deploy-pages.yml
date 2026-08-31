@@ -36,8 +36,18 @@ jobs:
 
       - name: Test and build
         run: |
+          npm run lint
+          npm run typecheck
           npm test
+          npm run check:data
           npm run build
+          npm run check:performance
+
+      - name: Install browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Verify desktop and mobile journeys
+        run: npm run test:e2e
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
