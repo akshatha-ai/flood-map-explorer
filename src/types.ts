@@ -1,12 +1,12 @@
 export type Bounds = [west: number, south: number, east: number, north: number]
 export type ProductKey = 'siena' | 'viirs'
-export type ViewMode = 'compare' | ProductKey
 
 export interface RasterSource {
   product: string
   resolutionMeters: number
   filename: string
   url: string
+  previewUrl: string
   bounds: Bounds
   acquiredAt: string | null
   width?: number

@@ -6,6 +6,8 @@ import { fileURLToPath } from "node:url";
 import { fromUrl } from "geotiff";
 
 const NOAA_BASE = "https://noaa-jpss.s3.amazonaws.com";
+const R2_BASE =
+  "https://pub-f93f7d9aa0c645bdaff6605e5c450bdd.r2.dev";
 const NOAA_PREFIX = "JPSS_Blended_Products/VFM_1day_GLB/TIF";
 const S3_NAMESPACE = "http://s3.amazonaws.com/doc/2006-03-01/";
 const TARGET_BOUNDS = [-123.5, 46.5, -121, 49];
@@ -13,16 +15,18 @@ const TARGET_BOUNDS = [-123.5, 46.5, -121, 49];
 const SIENA_SCENES = {
   "2025-12-14": {
     filename:
-      "SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20251214T141324_20251214T141349_062312_07CD9C_C253_sigma0_vv_30m_cog.tif",
-    url: "https://floodtrace-cogs.s3.us-east-2.amazonaws.com/2025-12-14/SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20251214T141324_20251214T141349_062312_07CD9C_C253_sigma0_vv_30m_cog.tif",
-    bounds: [-122.55449038685873, 46.886065730103496, -118.78653619412236, 48.92828402432376],
+      "SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20251214T141324_20251214T141349_062312_07CD9C_C253_sigma0_vv_30m.tif",
+    url: `${R2_BASE}/source/siena/2025-12-14.zip`,
+    previewUrl: "data/previews/2025-12-14-siena.png",
+    bounds: TARGET_BOUNDS,
     acquiredAt: "2025-12-14T14:13:24Z",
   },
   "2025-12-17": {
     filename:
-      "SIENA_2classes_RGB_S1C_IW_GRDH_1SDV_20251217T015314_20251217T015339_005485_00AECC_1AE3_sigma0_vv_30m_cog.tif",
-    url: "https://floodtrace-cogs.s3.us-east-2.amazonaws.com/2025-12-17/SIENA_2classes_RGB_S1C_IW_GRDH_1SDV_20251217T015314_20251217T015339_005485_00AECC_1AE3_sigma0_vv_30m_cog.tif",
-    bounds: [-122.70486468031191, 47.08152680216246, -118.85807309363571, 49.12493397976767],
+      "SIENA_2classes_RGB_S1C_IW_GRDH_1SDV_20251217T015314_20251217T015339_005485_00AECC_1AE3_sigma0_vv_30m.tif",
+    url: `${R2_BASE}/source/siena/2025-12-17.zip`,
+    previewUrl: "data/previews/2025-12-17-siena.png",
+    bounds: TARGET_BOUNDS,
     acquiredAt: "2025-12-17T01:53:14Z",
   },
 };
@@ -124,6 +128,9 @@ async function main() {
         product: "NOAA/JPSS VIIRS 1-day composite",
         resolutionMeters: 375,
         ...viirsTiles[index],
+        url: `${R2_BASE}/source/viirs/${date}/${viirsTiles[index].filename}`,
+        previewUrl: `data/previews/${date}-viirs.png`,
+        bounds: TARGET_BOUNDS,
         acquiredAt: viirsAcquisition(viirsTiles[index].filename),
       },
     })),

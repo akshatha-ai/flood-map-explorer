@@ -34,6 +34,8 @@ export function parseManifest(value: unknown): FloodManifest {
       typeof entry.date !== 'string' ||
       !entry.siena?.url ||
       !entry.viirs?.url ||
+      !entry.siena.previewUrl ||
+      !entry.viirs.previewUrl ||
       !isBounds(entry.siena.bounds) ||
       !isBounds(entry.viirs.bounds)
     ) {

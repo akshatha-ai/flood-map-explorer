@@ -3,6 +3,7 @@ import type { FloodDate, FloodManifest, ProductKey } from '../types'
 interface ProductGuideProps {
   entry: FloodDate
   legends: FloodManifest['legends']
+  onOpenGuide: () => void
 }
 
 const dateTimeFormatter = new Intl.DateTimeFormat('en-US', {
@@ -38,15 +39,19 @@ function formatAcquisition(value: string | null) {
   return value ? dateTimeFormatter.format(new Date(value)) : 'Time unavailable'
 }
 
-export function ProductGuide({ entry, legends }: ProductGuideProps) {
+export function ProductGuide({
+  entry,
+  legends,
+  onOpenGuide,
+}: ProductGuideProps) {
   return (
     <aside className="guide" aria-label="Product guide and map legend">
       <div className="guide-heading">
         <span className="eyebrow">Reading the map</span>
         <h2>Two sensors, two views of water</h2>
         <p>
-          Use the divider to compare the products at the same place. Differences
-          are expected—the sensors observe floods in different ways.
+          Pan or zoom either map; its partner follows. Hover to place a matching
+          location marker on both maps.
         </p>
       </div>
 
@@ -67,7 +72,7 @@ export function ProductGuide({ entry, legends }: ProductGuideProps) {
         <div className="source-meta">
           <span>{formatAcquisition(entry.siena.acquiredAt)}</span>
           <a href={entry.siena.url} target="_blank" rel="noreferrer">
-            Source GeoTIFF ↗
+            SIENA source archive ↗
           </a>
         </div>
       </article>
@@ -88,7 +93,7 @@ export function ProductGuide({ entry, legends }: ProductGuideProps) {
         <div className="source-meta">
           <span>Composite starts {formatAcquisition(entry.viirs.acquiredAt)}</span>
           <a href={entry.viirs.url} target="_blank" rel="noreferrer">
-            NOAA GeoTIFF ↗
+            Archived VIIRS GeoTIFF ↗
           </a>
         </div>
       </article>
@@ -103,6 +108,10 @@ export function ProductGuide({ entry, legends }: ProductGuideProps) {
           water baseline also affect the result.
         </p>
       </details>
+      <button type="button" className="learn-more-button" onClick={onOpenGuide}>
+        <span aria-hidden="true">?</span>
+        Open the novice guide, FAQ & glossary
+      </button>
     </aside>
   )
 }

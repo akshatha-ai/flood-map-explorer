@@ -1,14 +1,17 @@
 import { useEffect, useMemo, useState } from 'react'
 import { FloodMap } from './components/FloodMap'
+import { LearningCenter } from './components/LearningCenter'
 import { ProductGuide } from './components/ProductGuide'
 import { loadManifest } from './lib/manifest'
-import type { FloodManifest, ViewMode } from './types'
+import type { FloodManifest } from './types'
 
 function App() {
   const [manifest, setManifest] = useState<FloodManifest | null>(null)
   const [selectedDate, setSelectedDate] = useState('')
-  const [mode, setMode] = useState<ViewMode>('compare')
   const [error, setError] = useState('')
+  const [showGuide, setShowGuide] = useState(
+    () => window.location.hash === '#how-to-read',
+  )
 
   useEffect(() => {
     const controller = new AbortController()
@@ -30,6 +33,20 @@ function App() {
     () => manifest?.dates.find((item) => item.date === selectedDate),
     [manifest, selectedDate],
   )
+
+  const openGuide = () => {
+    window.history.replaceState(null, '', '#how-to-read')
+    setShowGuide(true)
+  }
+
+  const closeGuide = () => {
+    window.history.replaceState(
+      null,
+      '',
+      `${window.location.pathname}${window.location.search}`,
+    )
+    setShowGuide(false)
+  }
 
   if (error) {
     return (
@@ -63,9 +80,15 @@ function App() {
             <small>Satellite map comparison</small>
           </span>
         </a>
-        <div className="event-badge">
-          <span className="event-dot" />
-          Seattle-area event · Dec 2025
+        <div className="header-actions">
+          <button type="button" className="guide-link" onClick={openGuide}>
+            <span aria-hidden="true">?</span>
+            How to read this map
+          </button>
+          <div className="event-badge">
+            <span className="event-dot" />
+            Seattle-area event · Dec 2025
+          </div>
         </div>
       </header>
 
@@ -77,8 +100,8 @@ function App() {
           </div>
           <p>
             Compare a detailed radar snapshot with a broad daily optical map.
-            Drag the divider, zoom to a community, and see where the products
-            agree—or tell different stories.
+            The maps stay on the same place as you pan and zoom, making
+            agreements—and important differences—visible.
           </p>
         </section>
 
@@ -116,13 +139,12 @@ function App() {
         </section>
 
         <div className="workspace">
-          <FloodMap
+          <FloodMap entry={entry} areaBounds={manifest.area.bounds} />
+          <ProductGuide
             entry={entry}
-            areaBounds={manifest.area.bounds}
-            mode={mode}
-            onModeChange={setMode}
+            legends={manifest.legends}
+            onOpenGuide={openGuide}
           />
-          <ProductGuide entry={entry} legends={manifest.legends} />
         </div>
 
         <section className="takeaway">
@@ -141,15 +163,11 @@ function App() {
       </main>
 
       <footer>
-        <span>Demo built from public remote-sensing products.</span>
+        <span>Educational demo · Optimized previews served with this site.</span>
         <div>
-          <a
-            href="https://jonathanqli2006.github.io/floodwarning/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            SIENA FloodTrace
-          </a>
+          <button type="button" className="footer-guide-link" onClick={openGuide}>
+            Glossary & FAQ
+          </button>
           <a
             href="https://www.star.nesdis.noaa.gov/jpss/flood.php"
             target="_blank"
@@ -159,6 +177,7 @@ function App() {
           </a>
         </div>
       </footer>
+      {showGuide && <LearningCenter onClose={closeGuide} />}
     </div>
   )
 }

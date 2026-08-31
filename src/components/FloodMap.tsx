@@ -1,20 +1,60 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import L from 'leaflet'
-import { renderRaster, type RenderedRaster } from '../lib/rasterRenderer'
-import type { Bounds, FloodDate, ProductKey, ViewMode } from '../types'
+import type { Bounds, FloodDate, ProductKey } from '../types'
 
 interface FloodMapProps {
   entry: FloodDate
   areaBounds: Bounds
-  mode: ViewMode
-  onModeChange: (mode: ViewMode) => void
 }
 
-type LoadState = Record<ProductKey, 'idle' | 'loading' | 'ready' | 'error'>
+interface Place {
+  label: string
+  description: string
+  center: L.LatLngExpression
+  zoom: number
+}
 
-const PRODUCT_LABELS: Record<ProductKey, string> = {
-  siena: 'SIENA · 30 m',
-  viirs: 'VIIRS · 375 m',
+const PLACES: Place[] = [
+  {
+    label: 'Seattle',
+    description: 'Urban shoreline',
+    center: [47.6062, -122.3321],
+    zoom: 10,
+  },
+  {
+    label: 'Everett',
+    description: 'Snohomish River',
+    center: [47.9788, -122.2021],
+    zoom: 10,
+  },
+  {
+    label: 'Skagit Valley',
+    description: 'Low-lying farmland',
+    center: [48.42, -122.33],
+    zoom: 10,
+  },
+  {
+    label: 'Snoqualmie Valley',
+    description: 'River floodplain',
+    center: [47.55, -121.86],
+    zoom: 10,
+  },
+]
+
+const MAP_LABELS: Record<
+  ProductKey,
+  { title: string; subtitle: string; badge: string }
+> = {
+  siena: {
+    title: 'SIENA radar map',
+    subtitle: 'Fine detail from one Sentinel-1 pass',
+    badge: '30 m',
+  },
+  viirs: {
+    title: 'VIIRS daily map',
+    subtitle: 'Broad optical view composited over one day',
+    badge: '375 m',
+  },
 }
 
 function leafletBounds(bounds: Bounds): L.LatLngBoundsExpression {
@@ -24,256 +64,268 @@ function leafletBounds(bounds: Bounds): L.LatLngBoundsExpression {
   ]
 }
 
-export function FloodMap({
-  entry,
-  areaBounds,
-  mode,
-  onModeChange,
-}: FloodMapProps) {
-  const containerRef = useRef<HTMLDivElement>(null)
-  const mapRef = useRef<L.Map | null>(null)
-  const layersRef = useRef<Partial<Record<ProductKey, L.ImageOverlay>>>({})
-  const renderedRef = useRef<Partial<Record<ProductKey, RenderedRaster>>>({})
-  const modeRef = useRef(mode)
-  const splitRef = useRef(50)
-  const [mapReady, setMapReady] = useState(false)
-  const [split, setSplit] = useState(50)
-  const [loadState, setLoadState] = useState<LoadState>({
-    siena: 'idle',
-    viirs: 'idle',
+function ProductMiniLegend({ product }: { product: ProductKey }) {
+  const items =
+    product === 'siena'
+      ? [
+          ['#ff3a4e', 'Detected flood'],
+          ['#255df5', 'Earlier water'],
+        ]
+      : [
+          ['#ff5339', 'Higher flood fraction'],
+          ['#4cdaef', 'Lower flood fraction'],
+          ['#2563eb', 'Normal water'],
+        ]
+  return (
+    <div className="map-mini-legend" aria-label={`${MAP_LABELS[product].title} legend`}>
+      {items.map(([color, label]) => (
+        <span key={label}>
+          <i style={{ background: color }} />
+          {label}
+        </span>
+      ))}
+    </div>
+  )
+}
+
+export function FloodMap({ entry, areaBounds }: FloodMapProps) {
+  const sienaContainerRef = useRef<HTMLDivElement>(null)
+  const viirsContainerRef = useRef<HTMLDivElement>(null)
+  const mapsRef = useRef<Partial<Record<ProductKey, L.Map>>>({})
+  const overlaysRef = useRef<Partial<Record<ProductKey, L.ImageOverlay>>>({})
+  const crosshairsRef = useRef<Partial<Record<ProductKey, L.CircleMarker>>>({})
+  const [mapsReady, setMapsReady] = useState(false)
+  const [mobileProduct, setMobileProduct] = useState<ProductKey>('siena')
+  const [loadedPreview, setLoadedPreview] = useState<Record<ProductKey, string>>({
+    siena: '',
+    viirs: '',
   })
-  const [errors, setErrors] = useState<Partial<Record<ProductKey, string>>>({})
 
-  const updateClips = useCallback(() => {
-    const map = mapRef.current
-    if (!map) return
-    const divider = map.containerPointToLayerPoint([
-      (map.getSize().x * splitRef.current) / 100,
-      0,
-    ]).x
+  useEffect(() => {
+    if (!sienaContainerRef.current || !viirsContainerRef.current) return
 
-    ;(['siena', 'viirs'] as ProductKey[]).forEach((product) => {
-      const layer = layersRef.current[product]
-      const image = layer?.getElement()
-      const rendered = renderedRef.current[product]
-      if (!layer || !image || !rendered) return
-
-      image.style.display =
-        modeRef.current === 'compare' || modeRef.current === product ? '' : 'none'
-      if (modeRef.current !== 'compare') {
-        image.style.clipPath = 'none'
-        return
+    const limits: L.LatLngBoundsExpression = [
+      [45.5, -125.5],
+      [50.2, -116.5],
+    ]
+    const makeMap = (
+      container: HTMLDivElement,
+      product: ProductKey,
+    ): L.Map => {
+      const map = L.map(container, {
+        zoomControl: product === 'siena',
+        minZoom: 6,
+        maxZoom: 14,
+        maxBounds: limits,
+        maxBoundsViscosity: 1,
+      })
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '© OpenStreetMap contributors',
+      }).addTo(map)
+      if (product === 'viirs') {
+        L.control.zoom({ position: 'topright' }).addTo(map)
       }
-
-      const west = map.latLngToLayerPoint([
-        rendered.bounds[3],
-        rendered.bounds[0],
-      ]).x
-      const east = map.latLngToLayerPoint([
-        rendered.bounds[3],
-        rendered.bounds[2],
-      ]).x
-      const width = Math.max(1, east - west)
-      const localDivider = Math.max(0, Math.min(width, divider - west))
-      image.style.clipPath =
-        product === 'siena'
-          ? `inset(0 ${width - localDivider}px 0 0)`
-          : `inset(0 0 0 ${localDivider}px)`
-    })
-  }, [])
-
-  useEffect(() => {
-    if (!containerRef.current || mapRef.current) return
-    const map = L.map(containerRef.current, {
-      zoomControl: true,
-      minZoom: 6,
-      maxZoom: 14,
-      maxBoundsViscosity: 0.7,
-    })
-    map.createPane('sienaPane')
-    map.createPane('viirsPane')
-    const sienaPane = map.getPane('sienaPane')
-    const viirsPane = map.getPane('viirsPane')
-    if (sienaPane) sienaPane.style.zIndex = '430'
-    if (viirsPane) viirsPane.style.zIndex = '440'
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '© OpenStreetMap contributors',
-    }).addTo(map)
-    L.control.scale({ imperial: false, position: 'bottomright' }).addTo(map)
-    map.fitBounds(leafletBounds(areaBounds), { padding: [18, 18] })
-    map.on('move zoom resize zoomend moveend', updateClips)
-    mapRef.current = map
-    setMapReady(true)
-
-    return () => {
-      map.off('move zoom resize zoomend moveend', updateClips)
-      map.remove()
-      mapRef.current = null
+      L.control.scale({
+        imperial: false,
+        position: product === 'siena' ? 'bottomleft' : 'bottomright',
+      }).addTo(map)
+      map.fitBounds(leafletBounds(areaBounds), { padding: [12, 12] })
+      return map
     }
-  }, [areaBounds, updateClips])
 
-  useEffect(() => {
-    modeRef.current = mode
-    splitRef.current = split
-    updateClips()
-  }, [mode, split, updateClips])
+    const siena = makeMap(sienaContainerRef.current, 'siena')
+    const viirs = makeMap(viirsContainerRef.current, 'viirs')
+    mapsRef.current = { siena, viirs }
 
-  useEffect(() => {
-    const map = mapRef.current
-    if (!mapReady || !map) return
-    const controller = new AbortController()
+    let syncing = false
+    const sync = (source: L.Map, target: L.Map) => {
+      if (syncing) return
+      syncing = true
+      target.setView(source.getCenter(), source.getZoom(), { animate: false })
+      syncing = false
+    }
+    const syncFromSiena = () => sync(siena, viirs)
+    const syncFromViirs = () => sync(viirs, siena)
+    siena.on('move zoom', syncFromSiena)
+    viirs.on('move zoom', syncFromViirs)
 
-    Object.values(layersRef.current).forEach((layer) => layer.remove())
-    Object.values(renderedRef.current).forEach((raster) =>
-      URL.revokeObjectURL(raster.objectUrl),
-    )
-    layersRef.current = {}
-    renderedRef.current = {}
-    setErrors({})
-    setLoadState({ siena: 'loading', viirs: 'loading' })
-
-    const loadProduct = async (product: ProductKey) => {
-      try {
-        const rendered = await renderRaster(
-          entry[product],
-          product,
-          areaBounds,
-          controller.signal,
-        )
-        if (controller.signal.aborted) {
-          URL.revokeObjectURL(rendered.objectUrl)
-          return
-        }
-        const layer = L.imageOverlay(
-          rendered.objectUrl,
-          leafletBounds(rendered.bounds),
-          {
-            pane: product === 'siena' ? 'sienaPane' : 'viirsPane',
-            opacity: 1,
+    const showLinkedPosition = (event: L.LeafletMouseEvent) => {
+      ;(['siena', 'viirs'] as ProductKey[]).forEach((product) => {
+        const map = mapsRef.current[product]
+        if (!map) return
+        let marker = crosshairsRef.current[product]
+        if (!marker) {
+          marker = L.circleMarker(event.latlng, {
+            radius: 7,
+            weight: 2,
+            color: '#ffffff',
+            fillColor: '#164f48',
+            fillOpacity: 0.9,
             interactive: false,
-          },
-        ).addTo(map)
-        renderedRef.current[product] = rendered
-        layersRef.current[product] = layer
-        setLoadState((current) => ({ ...current, [product]: 'ready' }))
-        requestAnimationFrame(updateClips)
-      } catch (error) {
-        if (controller.signal.aborted) return
-        const message =
-          error instanceof Error ? error.message : 'Unknown raster loading error'
-        setErrors((current) => ({ ...current, [product]: message }))
-        setLoadState((current) => ({ ...current, [product]: 'error' }))
-      }
+          }).addTo(map)
+          crosshairsRef.current[product] = marker
+        } else {
+          marker.setLatLng(event.latlng)
+        }
+      })
     }
-
-    void loadProduct('siena')
-    void loadProduct('viirs')
+    siena.on('mousemove', showLinkedPosition)
+    viirs.on('mousemove', showLinkedPosition)
+    const readyFrame = window.requestAnimationFrame(() => setMapsReady(true))
 
     return () => {
-      controller.abort()
-      Object.values(layersRef.current).forEach((layer) => layer.remove())
-      Object.values(renderedRef.current).forEach((raster) =>
-        URL.revokeObjectURL(raster.objectUrl),
-      )
-      layersRef.current = {}
-      renderedRef.current = {}
+      window.cancelAnimationFrame(readyFrame)
+      siena.off('move zoom', syncFromSiena)
+      viirs.off('move zoom', syncFromViirs)
+      siena.off('mousemove', showLinkedPosition)
+      viirs.off('mousemove', showLinkedPosition)
+      siena.remove()
+      viirs.remove()
+      mapsRef.current = {}
+      overlaysRef.current = {}
+      crosshairsRef.current = {}
     }
-  }, [areaBounds, entry, mapReady, updateClips])
+  }, [areaBounds])
 
-  const isLoading =
-    loadState.siena === 'loading' || loadState.viirs === 'loading'
-  const progress =
-    (Number(loadState.siena === 'ready') + Number(loadState.viirs === 'ready')) *
-    50
+  useEffect(() => {
+    if (!mapsReady) return
+    ;(['siena', 'viirs'] as ProductKey[]).forEach((product) => {
+      overlaysRef.current[product]?.remove()
+      const map = mapsRef.current[product]
+      if (!map) return
+      const previewUrl = new URL(entry[product].previewUrl, document.baseURI).href
+      const overlay = L.imageOverlay(
+        previewUrl,
+        leafletBounds(entry[product].bounds),
+        {
+          opacity: 0.9,
+          interactive: false,
+        },
+      )
+      overlay.on('load', () =>
+        setLoadedPreview((current) => ({
+          ...current,
+          [product]: entry[product].previewUrl,
+        })),
+      )
+      overlay.on('error', () =>
+        setLoadedPreview((current) => ({
+          ...current,
+          [product]: `error:${entry[product].previewUrl}`,
+        })),
+      )
+      overlay.addTo(map)
+      overlaysRef.current[product] = overlay
+    })
+  }, [entry, mapsReady])
+
+  useEffect(() => {
+    const timeout = window.setTimeout(() => {
+      Object.values(mapsRef.current).forEach((map) => map.invalidateSize())
+    }, 0)
+    return () => window.clearTimeout(timeout)
+  }, [mobileProduct])
+
+  const goToPlace = (place: Place) => {
+    Object.values(mapsRef.current).forEach((map) =>
+      map.setView(place.center, place.zoom, { animate: true }),
+    )
+  }
+
+  const resetMaps = () => {
+    Object.values(mapsRef.current).forEach((map) =>
+      map.fitBounds(leafletBounds(areaBounds), { padding: [12, 12] }),
+    )
+  }
+
+  const productLoadState = (product: ProductKey) => {
+    if (loadedPreview[product] === entry[product].previewUrl) return 'ready'
+    if (loadedPreview[product] === `error:${entry[product].previewUrl}`)
+      return 'error'
+    return 'loading'
+  }
 
   return (
-    <section className="map-card" aria-label="Interactive flood map comparison">
-      <div className="map-toolbar">
-        <div className="mode-switcher" aria-label="Map display mode">
-          {(['compare', 'siena', 'viirs'] as ViewMode[]).map((option) => (
-            <button
-              className={mode === option ? 'active' : ''}
-              key={option}
-              type="button"
-              onClick={() => onModeChange(option)}
-              aria-pressed={mode === option}
-            >
-              {option === 'compare'
-                ? 'Swipe compare'
-                : option === 'siena'
-                  ? 'SIENA only'
-                  : 'VIIRS only'}
-            </button>
-          ))}
+    <section className="comparison-card" aria-label="Linked flood map comparison">
+      <div className="comparison-toolbar">
+        <div>
+          <span className="linked-badge">
+            <i />
+            Maps are linked
+          </span>
+          <p>Move or zoom either map—the other follows the same place.</p>
         </div>
-        <button
-          className="reset-button"
-          type="button"
-          onClick={() =>
-            mapRef.current?.fitBounds(leafletBounds(areaBounds), {
-              padding: [18, 18],
-            })
-          }
-        >
-          Reset view
+        <button type="button" className="reset-button" onClick={resetMaps}>
+          Reset to Washington
         </button>
       </div>
 
-      <div className="map-stage">
-        <div ref={containerRef} className="map" />
+      <div className="place-shortcuts" aria-label="Explore featured locations">
+        <span>Jump to</span>
+        {PLACES.map((place) => (
+          <button
+            type="button"
+            key={place.label}
+            onClick={() => goToPlace(place)}
+            title={place.description}
+          >
+            <strong>{place.label}</strong>
+            <small>{place.description}</small>
+          </button>
+        ))}
+      </div>
 
-        {mode === 'compare' && (
-          <>
-            <span className="product-chip product-chip-left">
-              {PRODUCT_LABELS.siena}
-            </span>
-            <span className="product-chip product-chip-right">
-              {PRODUCT_LABELS.viirs}
-            </span>
-            <div
-              className="swipe-line"
-              style={{ left: `${split}%` }}
-              aria-hidden="true"
-            >
-              <span>↔</span>
-            </div>
-            <input
-              className="swipe-input"
-              type="range"
-              min="5"
-              max="95"
-              value={split}
-              onChange={(event) => setSplit(Number(event.target.value))}
-              aria-label="Move the SIENA and VIIRS comparison divider"
-              aria-valuetext={`${split}% SIENA, ${100 - split}% VIIRS`}
-            />
-          </>
-        )}
+      <div className="mobile-product-tabs" aria-label="Choose map product">
+        {(['siena', 'viirs'] as ProductKey[]).map((product) => (
+          <button
+            type="button"
+            key={product}
+            className={mobileProduct === product ? 'active' : ''}
+            onClick={() => setMobileProduct(product)}
+            aria-pressed={mobileProduct === product}
+          >
+            {MAP_LABELS[product].title}
+          </button>
+        ))}
+      </div>
 
-        {isLoading && (
-          <div className="map-loading" role="status">
-            <span className="spinner" aria-hidden="true" />
-            <strong>Preparing satellite layers</strong>
-            <span>
-              {progress === 0
-                ? 'Reading remote GeoTIFFs…'
-                : 'One product ready; finishing the comparison…'}
-            </span>
-          </div>
-        )}
-
-        {Object.keys(errors).length > 0 && (
-          <div className="map-error" role="alert">
-            {(['siena', 'viirs'] as ProductKey[])
-              .filter((product) => errors[product])
-              .map((product) => (
-                <span key={product}>
-                  <strong>{PRODUCT_LABELS[product]}</strong>: {errors[product]}
+      <div className="linked-maps">
+        {(['siena', 'viirs'] as ProductKey[]).map((product) => (
+          <article
+            className={`map-panel map-panel-${product} ${
+              mobileProduct === product ? 'mobile-active' : ''
+            }`}
+            key={product}
+          >
+            <header>
+              <span className={`product-mark ${product}`}>{product === 'siena' ? 'S1' : 'V'}</span>
+              <div>
+                <h2>{MAP_LABELS[product].title}</h2>
+                <p>{MAP_LABELS[product].subtitle}</p>
+              </div>
+              <span className="resolution-badge">{MAP_LABELS[product].badge}</span>
+            </header>
+            <div className="single-map-stage">
+              <div
+                ref={product === 'siena' ? sienaContainerRef : viirsContainerRef}
+                className="single-map"
+                aria-label={`${MAP_LABELS[product].title} interactive map`}
+              />
+              <ProductMiniLegend product={product} />
+              {productLoadState(product) === 'loading' && (
+                <span className="map-status" role="status">
+                  Loading map overlay…
                 </span>
-              ))}
-          </div>
-        )}
+              )}
+              {productLoadState(product) === 'error' && (
+                <span className="map-status error" role="alert">
+                  Overlay unavailable
+                </span>
+              )}
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   )
