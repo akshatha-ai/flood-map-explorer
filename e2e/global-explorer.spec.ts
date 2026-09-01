@@ -6,6 +6,10 @@ test('opens the Seattle comparison with paired product maps', async ({ page }) =
   await expect(
     page.getByRole('heading', { name: 'Explore floods anywhere they are reported.' }),
   ).toBeVisible()
+  await expect(page.locator('.catalog-health')).toContainText(
+    /^(Data updated|Feeds degraded|Data stale) · /,
+  )
+  await expect(page.getByText('Feeds current')).toHaveCount(0)
   await expect(
     page.getByRole('heading', { name: 'Seattle and western Washington floods' }),
   ).toBeVisible()
@@ -34,10 +38,24 @@ test('links Seattle metrics and gauge markers to the selected date', async ({
   await page.getByRole('button', { name: /Dec 14, 2025/ }).click()
   await expect(page).toHaveURL(/date=2025-12-14/)
   await expect(summary.getByText('6.00 km²')).toBeVisible()
+  const viirsMetric = summary
+    .locator('article')
+    .filter({ hasText: 'VIIRS · valid optical coverage' })
+  await expect(viirsMetric.locator('strong')).toHaveText('0.00 km²')
+  await expect(
+    summary.getByText(/Headline agreement withheld\. Only .*<0\.1%/),
+  ).toBeVisible()
+  await expect(summary.getByText('Different detections')).toHaveCount(0)
   await expect(
     page.getByText('Selected satellite date 2025-12-14'),
   ).toBeVisible()
   await expect(page.locator('.hydrograph__acquisition')).toHaveCount(2)
+
+  await page.getByRole('button', { name: /Dec 17, 2025/ }).click()
+  await expect(
+    summary.getByText(/Headline agreement withheld\. Only .*15\.1%/),
+  ).toBeVisible()
+  await expect(summary.getByText('Different detections')).toHaveCount(0)
 })
 
 test('shows the FEMA reference on both maps with its limitation', async ({

@@ -2326,7 +2326,7 @@ footer a {
   max-width: 760px;
   margin-bottom: 0;
   color: #4e5c57;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.6;
 }
 
@@ -2338,19 +2338,38 @@ footer a {
   padding: 8px 11px;
   color: #275b53;
   background: #edf5ef;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   text-decoration: none;
 }
 
-.research-metrics {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 20px;
+.research-section-heading {
+  margin-top: 22px;
 }
 
-.research-metrics article {
+.research-section-heading h3 {
+  margin: 0 0 5px;
+  color: #223f3a;
+  font: 700 16px/1.3 'Manrope', sans-serif;
+}
+
+.research-section-heading p {
+  max-width: 850px;
+  margin: 0;
+  color: #4e5c57;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.research-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.research-metrics article,
+.agreement-metrics article {
   min-height: 118px;
   border: 1px solid #d8e1db;
   border-radius: 13px;
@@ -2359,21 +2378,25 @@ footer a {
 }
 
 .research-metrics span,
+.agreement-metrics span,
 .research-metrics small,
+.agreement-metrics small,
 .research-context span,
 .research-context small {
   display: block;
 }
 
-.research-metrics span {
+.research-metrics span,
+.agreement-metrics span {
   color: #43534e;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
-.research-metrics strong {
+.research-metrics strong,
+.agreement-metrics strong {
   display: block;
   margin: 8px 0 5px;
   color: #183f39;
@@ -2381,10 +2404,40 @@ footer a {
 }
 
 .research-metrics small,
+.agreement-metrics small,
 .research-context small {
   color: #56635f;
-  font-size: 10px;
-  line-height: 1.4;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.comparison-assessment {
+  margin-top: 18px;
+  border: 1px solid #cbd8d1;
+  border-radius: 13px;
+  padding: 0 16px 15px;
+  background: #f8faf7;
+}
+
+.comparison-assessment.limited,
+.comparison-assessment.unavailable {
+  border-color: #d9c68a;
+  background: #fffaf0;
+}
+
+.agreement-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.comparison-rule {
+  display: block;
+  margin-top: 12px;
+  color: #56635f;
+  font-size: 12px;
+  line-height: 1.5;
 }
 
 .research-context {
@@ -2403,12 +2456,12 @@ footer a {
   display: block;
   margin-bottom: 6px;
   color: #223f3a;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .research-context span {
   color: #40504b;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.5;
 }
 
@@ -2862,7 +2915,8 @@ footer a {
 }
 
 @media (max-width: 900px) {
-  .research-metrics {
+  .research-metrics,
+  .agreement-metrics {
     grid-template-columns: 1fr 1fr;
   }
 
@@ -2900,11 +2954,13 @@ footer a {
     margin-top: 12px;
   }
 
-  .research-metrics {
+  .research-metrics,
+  .agreement-metrics {
     grid-template-columns: 1fr;
   }
 
-  .research-metrics article {
+  .research-metrics article,
+  .agreement-metrics article {
     min-height: 0;
   }
 

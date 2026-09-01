@@ -47,8 +47,9 @@ npm run build
   states.
 - Read source-linked reports with provider and publication timestamps.
 - Share a URL that preserves event, date, and searched map location.
-- For the Seattle archive, connect date-specific satellite agreement to the
-  USGS Snoqualmie River hydrograph and an optional FEMA NFHL reference.
+- For the Seattle archive, connect preliminary date-specific satellite
+  comparisons to the USGS Snoqualmie River hydrograph and an optional FEMA
+  NFHL reference.
 
 ## Seattle research package
 
@@ -58,17 +59,19 @@ npm run build
 1. downloads the owned SIENA archives and NOAA VIIRS GeoTIFFs for December 14
    and 17, 2025;
 2. clips a documented Snoqualmie Valley research window around USGS 12144500;
-3. samples both products on a 100 m EPSG:32610 grid;
+3. samples both products on a preliminary 100 m EPSG:32610 grid;
 4. counts SIENA class 3, preserves the fractional meaning of VIIRS values
    101–200, separately records VIIRS class 15 detections without a retrieved
    fraction, and excludes optical cloud, shadow, snow, ice, and no-data cells;
-5. reports detected area, shared detection, union, intersection-over-union,
-   comparable coverage, and acquisition-time gaps;
+5. separates whole-AOI SIENA area from co-observed SIENA area, reports
+   comparable area and coverage, and withholds headline agreement below a
+   predefined 50% coverage threshold;
 6. fetches December 7–19 USGS discharge, retains its approval status, and
    downsamples 15-minute observations to hourly maxima for display.
 
-The reported overlap is inter-product agreement, not accuracy or validation.
-The products differ in resolution, acquisition time, sensor physics, and
+These exploratory metrics require methodological review. When coverage permits
+reporting, overlap is inter-product agreement, not accuracy or validation. The
+products differ in resolution, acquisition time, sensor physics, and
 algorithms; no source is treated as ground truth.
 
 The optional FEMA National Flood Hazard Layer is a static regulatory reference
@@ -104,10 +107,10 @@ available feeds. `npm run previews:build` accepts the default launch
 configuration or an event product configuration and writes optimized previews
 plus SHA-256 checksums.
 
-## Automatic event updates
+## Configured event updates
 
 `.github/workflows/update-events.yml` runs on a schedule and can be dispatched
-manually. It:
+manually. When its feeds and R2 credentials are healthy, it:
 
 1. polls the GDACS flood feed;
 2. optionally retrieves ReliefWeb reports when `RELIEFWEB_APP_NAME` is set;
@@ -126,6 +129,13 @@ Repository variable:
 
 If an upstream feed fails, the published last-good catalog remains available
 and `health.json` reports degraded or stale status.
+
+Workflow configuration does not prove that publication is operating. Verify
+the latest workflow run and an explicit R2 test upload before describing event
+publication as automated or current; the token must have object read/write
+permission for the configured account and `flood-map-data` bucket.
+The application reports the age of the last successful update and overrides a
+stored `healthy` status as stale after 12 hours.
 
 ## Data sources and limitations
 
@@ -162,8 +172,9 @@ valleys.
 ## Deployment and operations
 
 `.github/workflows/deploy-pages.yml` tests and deploys the React application to
-GitHub Pages. The event-update workflow publishes data independently to R2, so
-new events do not require application commits.
+GitHub Pages. The event-update workflow is designed to publish data
+independently to R2, so successful event-data deployments do not require
+application commits.
 
 Operational checks:
 

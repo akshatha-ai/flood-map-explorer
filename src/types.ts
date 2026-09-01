@@ -102,9 +102,12 @@ export interface FloodCatalog {
 export interface ResearchMetric {
   date: string
   commonGridMeters: number
+  aoiAreaKm2: number
   sienaDetectedAreaKm2: number
+  sienaComparableDetectedAreaKm2: number
   viirsFractionalAreaKm2: number
   viirsDetectedAreaUnknownFractionKm2: number
+  coObservedAreaKm2: number
   sharedDetectedAreaKm2: number
   unionDetectedAreaKm2: number
   floodDetectionOverlapPercent: number | null
@@ -175,6 +178,7 @@ export interface SeattleResearchPackage {
     bounds: Bounds
     crs: string
     commonGridMeters: number
+    headlineComparisonMinimumCoveragePercent: number
     purpose: string
   }
   metrics: ResearchMetric[]

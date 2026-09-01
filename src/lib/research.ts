@@ -56,9 +56,12 @@ function isMetric(value: unknown): value is ResearchMetric {
   return (
     /^\d{4}-\d{2}-\d{2}$/.test(String(value.date)) &&
     isFiniteNumber(value.commonGridMeters) &&
+    isFiniteNumber(value.aoiAreaKm2) &&
     isFiniteNumber(value.sienaDetectedAreaKm2) &&
+    isFiniteNumber(value.sienaComparableDetectedAreaKm2) &&
     isFiniteNumber(value.viirsFractionalAreaKm2) &&
     isFiniteNumber(value.viirsDetectedAreaUnknownFractionKm2) &&
+    isFiniteNumber(value.coObservedAreaKm2) &&
     isFiniteNumber(value.sharedDetectedAreaKm2) &&
     isFiniteNumber(value.unionDetectedAreaKm2) &&
     (overlap === null || isFiniteNumber(overlap)) &&
@@ -126,6 +129,9 @@ export function parseResearchPackage(
     !isBounds(value.analysisArea.bounds) ||
     typeof value.analysisArea.crs !== 'string' ||
     !isFiniteNumber(value.analysisArea.commonGridMeters) ||
+    !isFiniteNumber(
+      value.analysisArea.headlineComparisonMinimumCoveragePercent,
+    ) ||
     typeof value.analysisArea.purpose !== 'string'
   ) {
     throw new Error('Research analysis area is invalid')

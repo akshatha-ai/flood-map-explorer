@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "eventId": "seattle-2025",
-  "generatedAt": "2026-09-01T00:22:05.699Z",
+  "generatedAt": "2026-09-01T05:16:52.297Z",
   "analysisArea": {
     "name": "Snoqualmie Valley research window",
     "bounds": [
@@ -12,32 +12,39 @@
     ],
     "crs": "EPSG:32610",
     "commonGridMeters": 100,
+    "headlineComparisonMinimumCoveragePercent": 50,
     "purpose": "A focused comparison window around the Snoqualmie River and USGS 12144500; it is not the full western Washington event extent."
   },
   "metrics": [
     {
       "date": "2025-12-14",
       "commonGridMeters": 100,
+      "aoiAreaKm2": 1508.62,
       "sienaDetectedAreaKm2": 6,
+      "sienaComparableDetectedAreaKm2": 0,
       "viirsFractionalAreaKm2": 0,
       "viirsDetectedAreaUnknownFractionKm2": 0,
+      "coObservedAreaKm2": 0.34,
       "sharedDetectedAreaKm2": 0,
       "unionDetectedAreaKm2": 0,
       "floodDetectionOverlapPercent": null,
-      "coObservedCoveragePercent": 0,
+      "coObservedCoveragePercent": 0.02,
       "acquisitionGapHours": 4.1,
       "interpretation": "Overlap is intersection over union of flood detections only within co-observed valid cells. It is inter-product agreement, not accuracy."
     },
     {
       "date": "2025-12-17",
       "commonGridMeters": 100,
+      "aoiAreaKm2": 1508.62,
       "sienaDetectedAreaKm2": 1.98,
+      "sienaComparableDetectedAreaKm2": 0.18,
       "viirsFractionalAreaKm2": 0,
       "viirsDetectedAreaUnknownFractionKm2": 0,
+      "coObservedAreaKm2": 227.22,
       "sharedDetectedAreaKm2": 0,
       "unionDetectedAreaKm2": 0.18,
       "floodDetectionOverlapPercent": 0,
-      "coObservedCoveragePercent": 15.1,
+      "coObservedCoveragePercent": 15.06,
       "acquisitionGapHours": 16.9,
       "interpretation": "Overlap is intersection over union of flood detections only within co-observed valid cells. It is inter-product agreement, not accuracy."
     }
@@ -1335,7 +1342,7 @@
   },
   "provenance": {
     "methodVersion": "seattle-comparison-v1",
-    "generatedAt": "2026-09-01T00:22:05.699Z",
+    "generatedAt": "2026-09-01T05:16:52.297Z",
     "inputs": [
       {
         "date": "2025-12-14",
@@ -1401,9 +1408,9 @@
       },
       {
         "id": "publication",
-        "label": "Validate and publish",
+        "label": "Validate and prepare for publication",
         "kind": "deterministic",
-        "detail": "Schemas, source protocols, checksums, accessibility, and performance budgets are checked before deployment."
+        "detail": "Schemas, source protocols, checksums, accessibility, and performance budgets are checked locally. Deployment is a separate step and is not implied by package generation."
       },
       {
         "id": "ai-boundary",

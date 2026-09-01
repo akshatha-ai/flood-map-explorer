@@ -50,8 +50,11 @@ describe('area and agreement calculations', () => {
     })
 
     const metric = accumulator.summarize()
+    expect(metric.aoiAreaKm2).toBeCloseTo(0.04)
     expect(metric.sienaDetectedAreaKm2).toBeCloseTo(0.03)
+    expect(metric.sienaComparableDetectedAreaKm2).toBeCloseTo(0.02)
     expect(metric.viirsFractionalAreaKm2).toBeCloseTo(0.015)
+    expect(metric.coObservedAreaKm2).toBeCloseTo(0.03)
     expect(metric.sharedDetectedAreaKm2).toBeCloseTo(0.01)
     expect(metric.unionDetectedAreaKm2).toBeCloseTo(0.03)
     expect(metric.floodDetectionOverlapPercent).toBeCloseTo(100 / 3)
@@ -66,6 +69,26 @@ describe('area and agreement calculations', () => {
       viirsInside: true,
       viirsValue: 16,
     })
-    expect(accumulator.summarize().floodDetectionOverlapPercent).toBeNull()
+    const metric = accumulator.summarize()
+    expect(metric.floodDetectionOverlapPercent).toBeNull()
+    expect(metric.coObservedAreaKm2).toBeCloseTo(0.01)
+    expect(metric.sienaComparableDetectedAreaKm2).toBe(0)
+  })
+
+  it('reports no comparable area when every optical cell is invalid', () => {
+    const accumulator = createMetricAccumulator(0.01)
+    accumulator.add({
+      sienaInside: true,
+      sienaValue: 3,
+      viirsInside: true,
+      viirsValue: 30,
+    })
+    const metric = accumulator.summarize()
+    expect(metric.sienaDetectedAreaKm2).toBeCloseTo(0.01)
+    expect(metric.sienaComparableDetectedAreaKm2).toBe(0)
+    expect(metric.viirsFractionalAreaKm2).toBe(0)
+    expect(metric.coObservedAreaKm2).toBe(0)
+    expect(metric.coObservedCoveragePercent).toBe(0)
+    expect(metric.floodDetectionOverlapPercent).toBeNull()
   })
 })

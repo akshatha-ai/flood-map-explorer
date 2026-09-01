@@ -13,6 +13,7 @@ import { ObservationTimeline } from './components/ObservationTimeline'
 import { ProcessingProvenance } from './components/ProcessingProvenance'
 import { ProductGuide } from './components/ProductGuide'
 import { ResearchSummary } from './components/ResearchSummary'
+import { presentCatalogHealth } from './lib/catalog-health'
 import { eventAtPoint } from './lib/geography'
 import { loadCatalog } from './lib/manifest'
 import { loadResearchPackage } from './lib/research'
@@ -249,6 +250,7 @@ function App() {
   }
 
   const observationCount = Object.keys(selectedEntry.observations).length
+  const catalogHealth = presentCatalogHealth(catalog.health)
 
   return (
     <div className="app-shell">
@@ -261,11 +263,12 @@ function App() {
           </span>
         </a>
         <div className="header-actions">
-          <span className={`catalog-health ${catalog.health.status}`}>
+          <span
+            className={`catalog-health ${catalogHealth.status}`}
+            title={catalogHealth.title}
+          >
             <i />
-            {catalog.health.status === 'healthy'
-              ? 'Feeds current'
-              : catalog.health.status}
+            {catalogHealth.label}
           </span>
           <button type="button" className="guide-link" onClick={openGuide}>
             <span aria-hidden="true">?</span>

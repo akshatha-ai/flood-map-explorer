@@ -15,6 +15,7 @@ import { createMetricAccumulator } from "./lib/research-metrics.mjs";
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, "..");
 const temporaryDirectory = "/tmp/floodlens-seattle-research";
+const HEADLINE_COMPARISON_MINIMUM_COVERAGE_PERCENT = 50;
 const outputPath = resolve(
   root,
   "public/data/research/seattle-2025.json",
@@ -256,18 +257,23 @@ function compareDate(date, sar, viirs) {
   return {
     date,
     commonGridMeters: COMMON_GRID_METERS,
+    aoiAreaKm2: round(summary.aoiAreaKm2),
     sienaDetectedAreaKm2: round(summary.sienaDetectedAreaKm2),
+    sienaComparableDetectedAreaKm2: round(
+      summary.sienaComparableDetectedAreaKm2,
+    ),
     viirsFractionalAreaKm2: round(summary.viirsFractionalAreaKm2),
     viirsDetectedAreaUnknownFractionKm2: round(
       summary.viirsDetectedAreaUnknownFractionKm2,
     ),
+    coObservedAreaKm2: round(summary.coObservedAreaKm2),
     sharedDetectedAreaKm2: round(summary.sharedDetectedAreaKm2),
     unionDetectedAreaKm2: round(summary.unionDetectedAreaKm2),
     floodDetectionOverlapPercent: round(
       summary.floodDetectionOverlapPercent,
       1,
     ),
-    coObservedCoveragePercent: round(summary.coObservedCoveragePercent, 1),
+    coObservedCoveragePercent: round(summary.coObservedCoveragePercent, 2),
     acquisitionGapHours: round(acquisitionGapHours, 1),
     interpretation:
       "Overlap is intersection over union of flood detections only within co-observed valid cells. It is inter-product agreement, not accuracy.",
@@ -358,6 +364,8 @@ try {
       bounds: AOI_BOUNDS,
       crs: "EPSG:32610",
       commonGridMeters: COMMON_GRID_METERS,
+      headlineComparisonMinimumCoveragePercent:
+        HEADLINE_COMPARISON_MINIMUM_COVERAGE_PERCENT,
       purpose:
         "A focused comparison window around the Snoqualmie River and USGS 12144500; it is not the full western Washington event extent.",
     },
@@ -413,10 +421,10 @@ try {
         },
         {
           id: "publication",
-          label: "Validate and publish",
+          label: "Validate and prepare for publication",
           kind: "deterministic",
           detail:
-            "Schemas, source protocols, checksums, accessibility, and performance budgets are checked before deployment.",
+            "Schemas, source protocols, checksums, accessibility, and performance budgets are checked locally. Deployment is a separate step and is not implied by package generation.",
         },
         {
           id: "ai-boundary",
@@ -436,8 +444,13 @@ try {
     `Wrote ${outputPath} (${metrics.length} dates, ${gauge.observations.length} gauge points)`,
   );
   for (const metric of metrics) {
+    const agreement =
+      metric.coObservedCoveragePercent >=
+      HEADLINE_COMPARISON_MINIMUM_COVERAGE_PERCENT
+        ? `${metric.floodDetectionOverlapPercent}% overlap`
+        : `agreement withheld (${metric.coObservedCoveragePercent}% coverage)`;
     console.log(
-      `${metric.date}: SIENA ${metric.sienaDetectedAreaKm2} km², VIIRS ${metric.viirsFractionalAreaKm2} km², overlap ${metric.floodDetectionOverlapPercent}%`,
+      `${metric.date}: SIENA ${metric.sienaDetectedAreaKm2} km², VIIRS ${metric.viirsFractionalAreaKm2} km², ${agreement}`,
     );
   }
   for (const raster of opened.values()) await raster.close();
