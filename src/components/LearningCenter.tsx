@@ -15,12 +15,15 @@ const GLOSSARY = [
   ['Flood extent', 'The mapped footprint of places classified as flooded. It is not the same as flood depth.'],
   ['Floodplain', 'Land near a river or coast that can be covered by water during high-flow or high-water events.'],
   ['Floodwater fraction', 'The estimated percentage of a coarse VIIRS pixel covered by water. A value of 60% does not mean the water is 60% deep.'],
+  ['Discharge', 'The volume of water passing a river cross-section per unit time. USGS commonly reports it in cubic feet per second (ft³/s). High discharge can contribute to flooding, but it does not by itself show the inundated footprint.'],
   ['GeoTIFF', 'A raster image file that stores pixel values together with geographic location and map projection information.'],
   ['GDACS', 'The Global Disaster Alert and Coordination System. FloodLens uses its source-linked event feed to discover current floods; a GDACS alert is not a local evacuation order.'],
   ['GFM', 'Copernicus Global Flood Monitoring, a near-real-time worldwide flood product derived from Sentinel-1 radar using an ensemble of three algorithms.'],
+  ['Hydrograph', 'A chart showing how a river measurement, such as discharge, changes over time. Satellite acquisition markers help compare river conditions with the times the landscape was observed.'],
   ['Inundation', 'Water covering land that is normally dry. In this app, “flood” and “inundation” describe mapped surface water, not its depth or damage.'],
   ['JPSS', 'Joint Polar Satellite System, the U.S. polar-orbiting satellite program that carries VIIRS instruments.'],
   ['No data', 'A pixel for which the product does not provide a usable classification. It should not be interpreted as dry land.'],
+  ['NFHL', 'FEMA’s National Flood Hazard Layer, a regulatory collection of flood-hazard information derived from Flood Insurance Studies. It is a static planning reference, not a live flood map.'],
   ['Normal or pre-event water', 'Water known or observed outside the flood event, such as Puget Sound, lakes, or ordinary river channels. It helps distinguish new water from permanent water.'],
   ['Optical sensor', 'A sensor that observes reflected and emitted light. Like a camera, it can be limited by clouds and darkness. VIIRS is an optical and infrared instrument.'],
   ['Pixel', 'The smallest grid cell in a raster map. One pixel summarizes an area on the ground and may contain a mixture of water, land, roads, and buildings.'],
@@ -43,6 +46,10 @@ const FAQS = [
   ['What does floodwater fraction mean?', 'VIIRS estimates how much of each 375-meter pixel is water. A mixed pixel may include water, land, roads, and buildings. The fraction describes surface coverage, not depth.'],
   ['Why is permanent water shown?', 'Normal water provides a reference. It helps you see where mapped water is ordinary coastline, lake, or river channel and where the product suggests water expanded onto usually dry land.'],
   ['Are paired observations exact snapshots?', 'A SIENA or Copernicus GFM layer comes from a particular Sentinel-1 pass. VIIRS is a daily composite that can combine observations over many hours. The maps therefore do not necessarily represent the same minute, and FloodLens shows the acquisition gap.'],
+  ['What does the research-summary overlap mean?', 'FloodLens aligns the products on a documented common grid, excludes invalid optical cells, and divides their shared flood-detection area by the area detected by either product. This is inter-product agreement, not accuracy, validation, or probability.'],
+  ['Why show a river gauge?', 'A gauge measures how much water passes one point in the river. Satellite maps observe where water may have spread over a wider landscape. Seeing both connects the event’s timing and spatial footprint, but neither measurement can substitute for the other.'],
+  ['Is the FEMA layer a model of this event?', 'No. The NFHL shows regulatory flood-hazard zones derived from flood studies. It is not a December 2025 forecast, simulation, observation, property determination, or ground truth.'],
+  ['Did AI classify the flood pixels?', 'No. SIENA, Copernicus, and NOAA produced the flood classifications. AI tools assisted with software research, implementation, testing, and documentation; deterministic scripts prepared and summarized the provider data.'],
   ['Can I use this for emergency decisions?', 'No. This is an educational comparison demo. Conditions can change rapidly, and satellite products contain errors and delays. Follow local emergency management, National Weather Service alerts, road closures, and direct observations.'],
 ]
 
@@ -159,7 +166,7 @@ export function LearningCenter({ onClose }: LearningCenterProps) {
               <article><strong>Algorithms</strong><p>Each product uses different tests, thresholds, and reference maps to decide what counts as water.</p></article>
               <article><strong>Uncertainty</strong><p>Every classification can contain false positives, false negatives, and no-data areas.</p></article>
             </div>
-            <p className="interpretation-rule"><strong>A good interpretation:</strong> agreement increases confidence; disagreement tells you to seek another source. It does not establish that one map is universally better.</p>
+            <p className="interpretation-rule"><strong>A good interpretation:</strong> agreement can increase confidence when coverage and timing are comparable; disagreement tells you to inspect those conditions and seek another source. It does not establish that one map is universally better.</p>
           </section>
 
           <section className="learning-section">
@@ -168,6 +175,8 @@ export function LearningCenter({ onClose }: LearningCenterProps) {
             <p>The selected date groups products for comparison. SIENA represents a named satellite scene collected during a short pass. VIIRS represents a one-day blend. Exact acquisition times appear in the product details under the map.</p>
             <p>Color is categorical evidence, not a photograph. Red, orange, or cyan flood colors indicate a classification or estimated water fraction. Blue indicates normal or pre-event water. Gray or pale areas in VIIRS can indicate cloud-related limitations. Transparent areas may be outside a scene, excluded, or classified as no data; they should not be assumed dry.</p>
             <p>Prepared overlays are clipped to each event area for quick viewing. Clipping changes only what is displayed—not the original source product. Provider links and ownership labels preserve provenance; current GFM tiles may be served by the official Copernicus/EODC service.</p>
+            <p>For Seattle research dates, FloodLens samples both products onto a 100 m UTM grid within a documented Snoqualmie Valley window. SIENA class 3 counts as flood; VIIRS values 101–200 retain their 1–100% water fraction, while class 15 is reported separately because no fraction was retrieved. Cloud, shadow, snow, ice, and no-data cells are excluded from comparison. Shared detection divided by the detection union is labeled agreement—not accuracy.</p>
+            <p>The nearby USGS hydrograph answers “how much water passed this river point over time.” The satellite layers answer “where did each sensor product detect surface inundation.” The optional FEMA NFHL answers a third, different question: “where do regulatory flood studies map hazard zones.” It is not a simulation of the selected event.</p>
           </section>
 
           <section id="faq" className="learning-section">
@@ -214,6 +223,7 @@ export function LearningCenter({ onClose }: LearningCenterProps) {
             <h2>Data sources and responsible use</h2>
             <p>FloodLens compares Sentinel-1 SAR flood classifications—SIENA for supplied archives or Copernicus GFM for current global events—with the NOAA/JPSS VIIRS one-day Flood Inundation Map. Owned source files and generated event previews are stored in the project’s Cloudflare R2 archive when available; every observation retains a direct provider link.</p>
             <p>Satellite flood maps are valuable for regional awareness but must be checked against gauges, forecasts, local reports, aerial imagery, and field observations. They are not property surveys or emergency routing tools.</p>
+            <p>USGS measurements are generally public-domain federal data and retain provisional or approved status. NOAA, FEMA, Copernicus, and EODC source terms and disclaimers apply to their services. SIENA files were supplied for this demonstration; redistribution rights should be confirmed with the provider before reuse outside this project.</p>
             <div className="safety-callout"><strong>Safety:</strong> Never drive or walk into floodwater. For an active event, follow local officials and the National Weather Service. Call emergency services when life or safety is at risk.</div>
           </section>
         </div>

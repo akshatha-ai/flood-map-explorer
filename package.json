@@ -10,6 +10,7 @@
     "events:previews": "node scripts/build-event-previews.mjs",
     "data:publish": "node scripts/publish-r2.mjs",
     "data:legacy": "node scripts/build-data-manifest.mjs",
+    "research:build": "node scripts/build-seattle-research.mjs",
     "previews:build": "node scripts/build-previews.mjs",
     "build": "tsc -b && vite build",
     "lint": "oxlint",

@@ -6,6 +6,7 @@ import type {
   FloodEvent,
   Observation,
   ProductKey,
+  SeattleResearchPackage,
 } from '../types'
 
 interface MapFocus {
@@ -19,6 +20,7 @@ interface FloodMapProps {
   event: FloodEvent
   entry: EventDate
   focus?: MapFocus | null
+  research?: SeattleResearchPackage | null
 }
 
 const PRODUCTS: ProductKey[] = ['sar', 'viirs']
@@ -102,12 +104,15 @@ async function addObservationLayers(
   return layers
 }
 
-export function FloodMap({ event, entry, focus }: FloodMapProps) {
+export function FloodMap({ event, entry, focus, research }: FloodMapProps) {
   const sarContainerRef = useRef<HTMLDivElement>(null)
   const viirsContainerRef = useRef<HTMLDivElement>(null)
   const mapsRef = useRef<Partial<Record<ProductKey, L.Map>>>({})
   const layersRef = useRef<Partial<Record<ProductKey, L.Layer[]>>>({})
   const crosshairsRef = useRef<Partial<Record<ProductKey, L.CircleMarker>>>({})
+  const modelLayersRef = useRef<Partial<Record<ProductKey, L.TileLayer.WMS>>>(
+    {},
+  )
   const [mapsReady, setMapsReady] = useState(false)
   const [mobileProduct, setMobileProduct] = useState<ProductKey>('sar')
   const [loadedObservation, setLoadedObservation] = useState<
@@ -117,6 +122,8 @@ export function FloodMap({ event, entry, focus }: FloodMapProps) {
     sar: 0.9,
     viirs: 0.9,
   })
+  const [modelVisible, setModelVisible] = useState(false)
+  const [modelOpacity, setModelOpacity] = useState(0.45)
 
   const observations = entry.observations
   const observationKey = useMemo(
@@ -210,6 +217,7 @@ export function FloodMap({ event, entry, focus }: FloodMapProps) {
       mapsRef.current = {}
       layersRef.current = {}
       crosshairsRef.current = {}
+      modelLayersRef.current = {}
     }
     // Maps are initialized once. Event navigation is handled below.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -272,6 +280,32 @@ export function FloodMap({ event, entry, focus }: FloodMapProps) {
       })
     }
   }, [mapsReady, observationKey, observations, opacity])
+
+  useEffect(() => {
+    Object.values(modelLayersRef.current).forEach((layer) => layer.remove())
+    modelLayersRef.current = {}
+    const reference = research?.modelReference
+    if (!mapsReady || !modelVisible || !reference) return
+    PRODUCTS.forEach((product) => {
+      const map = mapsRef.current[product]
+      if (!map) return
+      modelLayersRef.current[product] = L.tileLayer
+        .wms(reference.url, {
+          layers: reference.layers,
+          format: 'image/png',
+          transparent: true,
+          version: '1.3.0',
+          crs: L.CRS.EPSG4326,
+          opacity: modelOpacity,
+          attribution: reference.attribution,
+        })
+        .addTo(map)
+    })
+    return () => {
+      Object.values(modelLayersRef.current).forEach((layer) => layer.remove())
+      modelLayersRef.current = {}
+    }
+  }, [mapsReady, modelOpacity, modelVisible, research])
 
   useEffect(() => {
     const timeout = window.setTimeout(() => {
@@ -338,6 +372,49 @@ export function FloodMap({ event, entry, focus }: FloodMapProps) {
           </button>
         ))}
       </div>
+
+      {research && (
+        <div className="model-reference-control">
+          <div>
+            <label>
+              <input
+                type="checkbox"
+                checked={modelVisible}
+                onChange={(changeEvent) =>
+                  setModelVisible(changeEvent.target.checked)
+                }
+              />
+              <strong>Show FEMA static flood-hazard reference</strong>
+            </label>
+            <p>
+              {research.modelReference.limitation}{' '}
+              <a
+                href={research.modelReference.sourceUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                About the NFHL ↗
+              </a>
+            </p>
+          </div>
+          <div className="model-opacity-control">
+            <label htmlFor="model-opacity">Reference opacity</label>
+            <input
+              id="model-opacity"
+              type="range"
+              min="0.1"
+              max="0.8"
+              step="0.1"
+              disabled={!modelVisible}
+              value={modelOpacity}
+              onChange={(changeEvent) =>
+                setModelOpacity(Number(changeEvent.target.value))
+              }
+            />
+            <span>{Math.round(modelOpacity * 100)}%</span>
+          </div>
+        </div>
+      )}
 
       <div className="mobile-product-tabs" aria-label="Choose map product">
         {PRODUCTS.map((product) => (

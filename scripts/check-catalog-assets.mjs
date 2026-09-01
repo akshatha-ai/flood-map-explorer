@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { createHash } from "node:crypto";
 import { access, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { validateCatalog } from "./lib/ingestion-utils.mjs";
@@ -40,6 +41,37 @@ for (const event of catalog.events) {
         }
       }
     }
+  }
+}
+
+if (catalog.events.some((event) => event.id === "seattle-2025")) {
+  try {
+    const researchPath = resolve(
+      dataDirectory,
+      "research",
+      "seattle-2025.json",
+    );
+    const contents = await readFile(researchPath, "utf8");
+    const research = JSON.parse(contents);
+    const sidecar = await readFile(`${researchPath}.sha256`, "utf8");
+    const digest = createHash("sha256").update(contents).digest("hex");
+    if (
+      research.schemaVersion !== 1 ||
+      research.eventId !== "seattle-2025" ||
+      !Array.isArray(research.metrics) ||
+      research.metrics.length < 2 ||
+      !Array.isArray(research.gauge?.observations) ||
+      research.gauge.observations.length < 2
+    ) {
+      errors.push("seattle-2025: research package structure is invalid");
+    }
+    if (!sidecar.includes(digest)) {
+      errors.push("seattle-2025: research package checksum does not match");
+    }
+  } catch (error) {
+    errors.push(
+      `seattle-2025: research package is missing or unreadable (${error instanceof Error ? error.message : error})`,
+    );
   }
 }
 

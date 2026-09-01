@@ -23,6 +23,7 @@ Requires Node.js 24 or newer.
 npm install
 npm run data:refresh
 npm run previews:build
+npm run research:build
 npm run dev
 ```
 
@@ -46,6 +47,34 @@ npm run build
   states.
 - Read source-linked reports with provider and publication timestamps.
 - Share a URL that preserves event, date, and searched map location.
+- For the Seattle archive, connect date-specific satellite agreement to the
+  USGS Snoqualmie River hydrograph and an optional FEMA NFHL reference.
+
+## Seattle research package
+
+`npm run research:build` reproducibly creates
+`public/data/research/seattle-2025.json` and its SHA-256 sidecar. The script:
+
+1. downloads the owned SIENA archives and NOAA VIIRS GeoTIFFs for December 14
+   and 17, 2025;
+2. clips a documented Snoqualmie Valley research window around USGS 12144500;
+3. samples both products on a 100 m EPSG:32610 grid;
+4. counts SIENA class 3, preserves the fractional meaning of VIIRS values
+   101–200, separately records VIIRS class 15 detections without a retrieved
+   fraction, and excludes optical cloud, shadow, snow, ice, and no-data cells;
+5. reports detected area, shared detection, union, intersection-over-union,
+   comparable coverage, and acquisition-time gaps;
+6. fetches December 7–19 USGS discharge, retains its approval status, and
+   downsamples 15-minute observations to hourly maxima for display.
+
+The reported overlap is inter-product agreement, not accuracy or validation.
+The products differ in resolution, acquisition time, sensor physics, and
+algorithms; no source is treated as ground truth.
+
+The optional FEMA National Flood Hazard Layer is a static regulatory reference
+derived from Flood Insurance Studies. It is not a December 2025 forecast,
+event simulation, satellite observation, property determination, or ground
+truth.
 
 ## Catalog and storage
 
@@ -112,8 +141,17 @@ and `health.json` reports degraded or stale status.
 - Optical flood fraction:
   [NOAA/JPSS VIIRS VFM](https://www.star.nesdis.noaa.gov/jpss/flood.php).
 - Basemap: © OpenStreetMap contributors.
+- Gauge: [USGS 12144500](https://waterdata.usgs.gov/monitoring-location/USGS-12144500/);
+  measurements retain the reported provisional/approved status.
+- Static modeled/regulatory reference:
+  [FEMA National Flood Hazard Layer](https://www.fema.gov/flood-maps/national-flood-hazard-layer).
 - Place search: Open-Meteo geocoding, with local event/zone/coordinate search
   available when the service is unreachable.
+
+USGS measurements are generally public-domain U.S. federal data. NOAA and
+FEMA disclaimers, and Copernicus/EODC source terms, apply to their services.
+SIENA files were supplied for this demonstration; confirm the provider's
+redistribution permission before reusing those files outside this project.
 
 Satellite products can miss floods or report false detections. Clouds and
 shadows limit VIIRS. Mountain geometry, urban surfaces, wind, vegetation, and

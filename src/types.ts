@@ -98,3 +98,92 @@ export interface FloodCatalog {
   health: CatalogHealth
   events: FloodEvent[]
 }
+
+export interface ResearchMetric {
+  date: string
+  commonGridMeters: number
+  sienaDetectedAreaKm2: number
+  viirsFractionalAreaKm2: number
+  viirsDetectedAreaUnknownFractionKm2: number
+  sharedDetectedAreaKm2: number
+  unionDetectedAreaKm2: number
+  floodDetectionOverlapPercent: number | null
+  coObservedCoveragePercent: number
+  acquisitionGapHours: number
+  interpretation: string
+}
+
+export interface GaugeObservation {
+  time: string
+  valueCfs: number
+}
+
+export interface GaugeSeries {
+  siteId: string
+  name: string
+  center: [latitude: number, longitude: number]
+  parameterCode: string
+  unit: string
+  floodFlowCfs: number
+  periodStart: string
+  periodEnd: string
+  aggregation: string
+  approvalStatus: string[]
+  peak: GaugeObservation
+  observations: GaugeObservation[]
+  sourceUrl: string
+  apiUrl: string
+  floodFlowSourceUrl: string
+}
+
+export interface ModelReference {
+  id: string
+  name: string
+  kind: 'wms'
+  url: string
+  layers: string
+  bounds: Bounds
+  attribution: string
+  sourceUrl: string
+  description: string
+  limitation: string
+}
+
+export interface ResearchInput {
+  date: string
+  product: 'siena' | 'viirs'
+  sourceUrl: string
+  acquiredAt: string
+  periodEnd: string | null
+  bytes: number
+  sha256: string
+}
+
+export interface ProcessingStep {
+  id: string
+  label: string
+  kind: 'human' | 'provider' | 'deterministic' | 'ai-assisted'
+  detail: string
+}
+
+export interface SeattleResearchPackage {
+  schemaVersion: 1
+  eventId: 'seattle-2025'
+  generatedAt: string
+  analysisArea: {
+    name: string
+    bounds: Bounds
+    crs: string
+    commonGridMeters: number
+    purpose: string
+  }
+  metrics: ResearchMetric[]
+  gauge: GaugeSeries
+  modelReference: ModelReference
+  provenance: {
+    methodVersion: string
+    generatedAt: string
+    inputs: ResearchInput[]
+    steps: ProcessingStep[]
+  }
+}

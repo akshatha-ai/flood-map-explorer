@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { CoverageStatus } from './components/CoverageStatus'
 import { EventRail } from './components/EventRail'
 import { FloodMap } from './components/FloodMap'
+import { GaugeHydrograph } from './components/GaugeHydrograph'
 import {
   GlobalSearch,
   type GlobalSearchResult,
@@ -9,10 +10,18 @@ import {
 import { LearningCenter } from './components/LearningCenter'
 import { NewsPanel } from './components/NewsPanel'
 import { ObservationTimeline } from './components/ObservationTimeline'
+import { ProcessingProvenance } from './components/ProcessingProvenance'
 import { ProductGuide } from './components/ProductGuide'
+import { ResearchSummary } from './components/ResearchSummary'
 import { eventAtPoint } from './lib/geography'
 import { loadCatalog } from './lib/manifest'
-import type { EventDate, FloodCatalog, FloodEvent } from './types'
+import { loadResearchPackage } from './lib/research'
+import type {
+  EventDate,
+  FloodCatalog,
+  FloodEvent,
+  SeattleResearchPackage,
+} from './types'
 
 function initialParameter(name: string) {
   return new URLSearchParams(window.location.search).get(name) ?? ''
@@ -56,6 +65,8 @@ function App() {
   )
   const [shareState, setShareState] = useState('Share event')
   const [error, setError] = useState('')
+  const [research, setResearch] = useState<SeattleResearchPackage | null>(null)
+  const [researchError, setResearchError] = useState('')
 
   useEffect(() => {
     const controller = new AbortController()
@@ -67,13 +78,14 @@ function App() {
         const requested = result.events.find(
           (event) => event.id === requestedEventId,
         )
-        const firstCovered =
+        const defaultEvent =
+          result.events.find((event) => event.id === 'seattle-2025') ??
           result.events.find(
             (event) => event.status === 'active' && eventHasCoverage(event),
           ) ??
           result.events.find(eventHasCoverage) ??
           result.events[0]
-        const event = requested ?? firstCovered
+        const event = requested ?? defaultEvent
         setSelectedEventId(event.id)
         if (!event.dates.some((entry) => entry.date === requestedDate)) {
           setSelectedDate(defaultDate(event))
@@ -94,6 +106,24 @@ function App() {
     () => catalog?.events.find((event) => event.id === selectedEventId),
     [catalog, selectedEventId],
   )
+
+  useEffect(() => {
+    const controller = new AbortController()
+    loadResearchPackage(selectedEventId, controller.signal)
+      .then((result) => {
+        setResearch(result)
+        setResearchError('')
+      })
+      .catch((reason: unknown) => {
+        if (controller.signal.aborted) return
+        setResearchError(
+          reason instanceof Error
+            ? reason.message
+            : 'The research package could not be loaded.',
+        )
+      })
+    return () => controller.abort()
+  }, [selectedEventId])
 
   const selectedEntry = useMemo<EventDate | null>(() => {
     if (!selectedEvent) return null
@@ -247,7 +277,7 @@ function App() {
       <main>
         <section className="global-intro">
           <div>
-            <span className="eyebrow">Current events × satellite evidence</span>
+            <span className="eyebrow">Flood events × satellite evidence</span>
             <h1>Explore floods anywhere they are reported.</h1>
             <p>
               Search an event or place, then compare radar and optical flood
@@ -331,13 +361,36 @@ function App() {
         />
 
         <div className="workspace">
-          <FloodMap event={selectedEvent} entry={selectedEntry} focus={focus} />
+          <FloodMap
+            event={selectedEvent}
+            entry={selectedEntry}
+            focus={focus}
+            research={
+              research?.eventId === selectedEvent.id ? research : null
+            }
+          />
           <ProductGuide
             event={selectedEvent}
             entry={selectedEntry}
             onOpenGuide={openGuide}
           />
         </div>
+
+        {research?.eventId === selectedEvent.id && (
+          <div className="research-workspace">
+            <ResearchSummary entry={selectedEntry} research={research} />
+            <GaugeHydrograph entry={selectedEntry} research={research} />
+            <ProcessingProvenance
+              entry={selectedEntry}
+              research={research}
+            />
+          </div>
+        )}
+        {researchError && selectedEvent.id === 'seattle-2025' && (
+          <p className="research-error" role="status">
+            Research details unavailable: {researchError}
+          </p>
+        )}
 
         <section className="event-caveat">
           <span className="takeaway-icon" aria-hidden="true">

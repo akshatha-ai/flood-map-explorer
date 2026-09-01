@@ -11,6 +11,7 @@ const budgets = {
   javascriptGzip: 135_000,
   cssGzip: 18_000,
   catalog: 1_000_000,
+  researchPackage: 150_000,
   overlay: 900_000,
 };
 
@@ -23,6 +24,9 @@ for (const filename of files) {
   if (filename.endsWith(".css")) cssGzip += gzipSync(contents).byteLength;
 }
 const catalog = (await readFile(resolve(publicData, "catalog.json"))).byteLength;
+const researchPackage = (
+  await readFile(resolve(publicData, "research/seattle-2025.json"))
+).byteLength;
 
 let largestOverlay = { path: "", bytes: 0 };
 async function inspectOverlays(directory) {
@@ -42,13 +46,14 @@ const measurements = {
   javascriptGzip,
   cssGzip,
   catalog,
+  researchPackage,
   overlay: largestOverlay.bytes,
 };
 const failures = Object.entries(measurements).filter(
   ([name, bytes]) => bytes > budgets[name],
 );
 console.log(
-  `Performance budgets: JS ${javascriptGzip} B gzip, CSS ${cssGzip} B gzip, catalog ${catalog} B, largest overlay ${largestOverlay.bytes} B`,
+  `Performance budgets: JS ${javascriptGzip} B gzip, CSS ${cssGzip} B gzip, catalog ${catalog} B, research ${researchPackage} B, largest overlay ${largestOverlay.bytes} B`,
 );
 if (failures.length > 0) {
   throw new Error(
