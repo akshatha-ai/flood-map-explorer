@@ -23,6 +23,7 @@ import {
   fetchJson,
   fetchText,
   mapLimit,
+  normalizeObservationTimestamps,
   padPointBounds,
   safeHttpsUrl,
   safeText,
@@ -130,9 +131,15 @@ function sortDates(dates) {
       date: entry.date,
       label: safeText(entry.label, 100) || "Satellite observation",
       observations: {
-        ...(entry.observations?.sar ? { sar: entry.observations.sar } : {}),
+        ...(entry.observations?.sar
+          ? { sar: normalizeObservationTimestamps(entry.observations.sar) }
+          : {}),
         ...(entry.observations?.viirs
-          ? { viirs: entry.observations.viirs }
+          ? {
+              viirs: normalizeObservationTimestamps(
+                entry.observations.viirs,
+              ),
+            }
           : {}),
       },
     }))

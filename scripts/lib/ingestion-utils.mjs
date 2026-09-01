@@ -89,6 +89,18 @@ export function asIso(value, fallback = null) {
   return Number.isNaN(parsed.valueOf()) ? fallback : parsed.toISOString();
 }
 
+export function normalizeObservationTimestamps(observation) {
+  if (!observation || typeof observation !== "object") return observation;
+  const normalized = {
+    ...observation,
+    acquiredAt: asIso(observation.acquiredAt),
+  };
+  if (Object.hasOwn(observation, "periodEnd")) {
+    normalized.periodEnd = asIso(observation.periodEnd);
+  }
+  return normalized;
+}
+
 export function asDate(value, fallback = null) {
   const iso = asIso(value);
   return iso ? iso.slice(0, 10) : fallback;
