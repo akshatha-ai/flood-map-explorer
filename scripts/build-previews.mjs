@@ -12,12 +12,13 @@ import { fromFile } from "geotiff";
 import { PNG } from "pngjs";
 import proj4 from "proj4";
 import unzipper from "unzipper";
+import { pixelStyle, isFlood, sampleClass } from "./lib/raster-style.mjs";
 
 const R2_BASE =
   "https://pub-f93f7d9aa0c645bdaff6605e5c450bdd.r2.dev";
 const WESTERN_WASHINGTON = [-123.5, 46.5, -121, 49];
 const NEPAL_CORRIDOR = [84.5, 26.8, 85.9, 28.6];
-const OUTLINE_RADIUS = 3;
+
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, "..");
 const temporaryDirectory = "/tmp/flood-map-previews";
@@ -163,82 +164,20 @@ async function openProduct(product) {
   return { tiff, cleanup: () => rm(tiffPath, { force: true }) };
 }
 
-function mix(start, end, amount) {
-  const t = Math.max(0, Math.min(1, amount));
-  return start.map((value, index) =>
-    Math.round(value + (end[index] - value) * t),
-  );
-}
-
-function pixelStyle(product, value) {
-  if (product === "siena") {
-    if (value === 1) return [37, 93, 245, 125];
-    if (value === 3) return [255, 58, 78, 205];
-    return [0, 0, 0, 0];
-  }
-  if (value === 99) return [37, 99, 235, 135];
-  if (value > 100 && value <= 200) {
-    const fraction = (value - 100) / 100;
-    return fraction < 0.5
-      ? mix([76, 218, 239, 190], [255, 205, 55, 220], fraction * 2)
-      : mix([255, 205, 55, 220], [255, 64, 52, 235], (fraction - 0.5) * 2);
-  }
-  if (value === 30) return [128, 137, 145, 50];
-  if (value === 20 || value === 27) return [215, 241, 244, 70];
-  return [0, 0, 0, 0];
-}
-
-function isFlood(product, value) {
-  return product === "siena"
-    ? value === 3
-    : value > 100 && value <= 200;
-}
-
-function applyFloodOutline(png, mask, product, width, height) {
-  const outline =
-    product === "siena" ? [116, 6, 27, 255] : [130, 45, 5, 255];
-  const outlined = new Uint8Array(mask.length);
-  for (let y = 0; y < height; y += 1) {
-    for (let x = 0; x < width; x += 1) {
-      if (!mask[y * width + x]) continue;
-      for (let offsetY = -OUTLINE_RADIUS; offsetY <= OUTLINE_RADIUS; offsetY += 1) {
-        for (let offsetX = -OUTLINE_RADIUS; offsetX <= OUTLINE_RADIUS; offsetX += 1) {
-          if (offsetX * offsetX + offsetY * offsetY > OUTLINE_RADIUS ** 2) continue;
-          const targetX = x + offsetX;
-          const targetY = y + offsetY;
-          if (
-            targetX >= 0 &&
-            targetX < width &&
-            targetY >= 0 &&
-            targetY < height
-          ) {
-            outlined[targetY * width + targetX] = 1;
-          }
-        }
-      }
-    }
-  }
-  for (let index = 0; index < outlined.length; index += 1) {
-    if (!outlined[index] || mask[index]) continue;
-    const output = index * 4;
-    png.data[output] = outline[0];
-    png.data[output + 1] = outline[1];
-    png.data[output + 2] = outline[2];
-    png.data[output + 3] = outline[3];
-  }
-}
-
 async function render(product) {
   const { tiff, cleanup } = await openProduct(product);
   try {
-    const width = product.width ?? 1000;
-    const height = product.height ?? 1400;
+    const width = product.width ?? 2000;
+    const height = product.height ?? 2800;
     const areaBounds = product.displayBounds;
     const image = await tiff.getImage();
     const project = sourceProjection(image.getGeoKeys());
     const [originX, originY] = image.getOrigin();
     const [resolutionX, resolutionY] = image.getResolution();
     const sampleBounds = overlap(areaBounds, product.geographicBounds);
+    if (sampleBounds[0] >= sampleBounds[2] || sampleBounds[1] >= sampleBounds[3]) {
+      throw new Error('Display bounds do not intersect source coverage');
+    }
     const sourcePoints = geographicGrid(sampleBounds).map(project);
     const pixelPoints = sourcePoints.map(([x, y]) => [
       (x - originX) / resolutionX,
@@ -252,14 +191,14 @@ async function render(product) {
       Math.min(image.getWidth(), Math.ceil(Math.max(...xs))),
       Math.min(image.getHeight(), Math.ceil(Math.max(...ys))),
     ];
-    const values = await image.readRasters({
-      window,
-      width,
-      height,
-      interleave: true,
-    });
+    if (window[0] >= window[2] || window[1] >= window[3]) {
+      throw new Error('Display bounds do not intersect source raster');
+    }
+    const noData = image.getGDALNoData();
+    // Read the classification band at native resolution, then sample directly
+    // into Web Mercator. Downsampling first loses narrow flood detections.
+    const values = await image.readRasters({ window, samples: [0], interleave: true });
     const png = new PNG({ width, height });
-    const floodMask = new Uint8Array(width * height);
     const north = latitudeToMercator(areaBounds[3]);
     const south = latitudeToMercator(areaBounds[1]);
     let floodPixels = 0;
@@ -277,39 +216,19 @@ async function render(product) {
         const [x, y] = project([longitude, latitude]);
         const pixelX = (x - originX) / resolutionX;
         const pixelY = (y - originY) / resolutionY;
-        const readX = Math.max(
-          0,
-          Math.min(
-            width - 1,
-            Math.round(
-              ((pixelX - window[0]) / (window[2] - window[0])) * (width - 1),
-            ),
-          ),
-        );
-        const readY = Math.max(
-          0,
-          Math.min(
-            height - 1,
-            Math.round(
-              ((pixelY - window[1]) / (window[3] - window[1])) * (height - 1),
-            ),
-          ),
-        );
-        const value = values[readY * width + readX];
-        const style = pixelStyle(product.product, value);
+        const value = sampleClass(values, window, pixelX, pixelY);
+        const style = pixelStyle(product.product, value, noData);
         const pngIndex = outputIndex * 4;
         png.data[pngIndex] = style[0];
         png.data[pngIndex + 1] = style[1];
         png.data[pngIndex + 2] = style[2];
         png.data[pngIndex + 3] = style[3];
-        if (isFlood(product.product, value)) {
-          floodMask[outputIndex] = 1;
+        if (style[3] > 0 && isFlood(product.product, value)) {
           floodPixels += 1;
         }
       }
     }
 
-    applyFloodOutline(png, floodMask, product.product, width, height);
 
     const outputPath = resolve(
       root,
@@ -328,6 +247,10 @@ async function render(product) {
       output: product.output.replace(/^public\//, ""),
       bounds: areaBounds,
       floodPixels,
+      width,
+      height,
+      projection: "EPSG:3857",
+      resampling: "nearest native cell; no dilation",
       bytes: contents.byteLength,
       sha256: createHash("sha256").update(contents).digest("hex"),
     };
@@ -361,4 +284,18 @@ await writeFile(
     2,
   )}\n`,
 );
+// Keep the checksum inventory consistent with regenerated bundled assets.
+const assetsPath = resolve(root, 'public/data/assets.json');
+let inventory = { assets: [] };
+try { inventory = JSON.parse(await readFile(assetsPath, 'utf8')); }
+catch (error) { if (error.code !== 'ENOENT') throw error; }
+const assets = new Map(inventory.assets.map((asset) => [asset.path, asset]));
+for (const preview of generated) {
+  const path = preview.output.replace(/^data\//, '');
+  assets.set(path, { path, bytes: preview.bytes, sha256: preview.sha256 });
+}
+await writeFile(assetsPath, JSON.stringify({
+  generatedAt: new Date().toISOString(),
+  assets: [...assets.values()].sort((a,b) => a.path.localeCompare(b.path)),
+}, null, 2) + '\n');
 await rm(temporaryDirectory, { recursive: true, force: true });

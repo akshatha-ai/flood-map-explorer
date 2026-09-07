@@ -30,7 +30,7 @@ export const VIIRS_LEGEND = [
   { label: "Normal open water", color: "#2463eb", value: "99" },
   { label: "Lower flood fraction", color: "#60dff5", value: "101–149" },
   { label: "Higher flood fraction", color: "#ff493d", value: "150–200" },
-  { label: "Cloud / no observation", color: "#a7adb8", value: "30" },
+  { label: "Flood · fraction unavailable", color: "#a832d2", value: "15" },
 ];
 
 function gfmAsset(date, id) {
@@ -218,8 +218,8 @@ export const LAUNCH_EVENTS = [
     startDate: "2025-12-14",
     endDate: "2025-12-17",
     bounds: [-123.5, 46.5, -121, 49],
-    center: [47.6062, -122.3321],
-    zoom: 7,
+    center: [48.0, -122.35],
+    zoom: 9,
     summary:
       "Archived paired SIENA Sentinel-1 and NOAA VIIRS observations for Seattle and western Washington.",
     caveat:

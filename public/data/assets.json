@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-31T05:42:36.267Z",
+  "generatedAt": "2026-09-07T23:19:16.118Z",
   "assets": [
     {
       "path": "events/gdacs-fl-1103888/2026-08-27-viirs-1.png",
@@ -133,28 +133,28 @@
     },
     {
       "path": "previews/2025-12-14-siena.png",
-      "bytes": 40368,
-      "sha256": "ba77168ab7743d4ef2164a1306c18121cfb12e463ef1739bb0dfa56cfa1711a1"
+      "bytes": 98420,
+      "sha256": "2200f4437b3bb5b1e64556ec5e40485e6e1a0bf228eab3907a2e8e9175219723"
     },
     {
       "path": "previews/2025-12-14-viirs.png",
-      "bytes": 59464,
-      "sha256": "9a82fe729a012b690cf6681deb9602403e3cc3e36903087aac1521eeb46d5884"
+      "bytes": 35326,
+      "sha256": "ec8426442c53493db27bb7bd4f97d637110f7e793f0bbc8b57365ae6bb42d471"
     },
     {
       "path": "previews/2025-12-17-siena.png",
-      "bytes": 45377,
-      "sha256": "5d2d0d806045a35adeda5de7b1f2fe6c39735f2a71e0195aca0d791fd4972033"
+      "bytes": 107849,
+      "sha256": "200d85bcb10ae15582c567a2e7ed45725bcf5ab573a4e42629cc1d0ee277f6fa"
     },
     {
       "path": "previews/2025-12-17-viirs.png",
-      "bytes": 318374,
-      "sha256": "42502e994ceaa1e24e0a100720844b516a7de13a2c0bed5016b134a90bcb057e"
+      "bytes": 84265,
+      "sha256": "59784ab77213fb6dc6087c71fd0dbff996e4e228b21a64c2dbe5168f3750bd91"
     },
     {
       "path": "previews/nepal-2026-08-26-viirs.png",
-      "bytes": 70640,
-      "sha256": "e13350abcb9d9090136bc9da34cd6ae75bdc505958f187595832ef6280a12cbd"
+      "bytes": 23811,
+      "sha256": "c3ebb75cb199a14e0d0d9a7553c494ecdd7466c916c149efc7f70a024846c6c5"
     }
   ]
 }

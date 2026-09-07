@@ -21,6 +21,7 @@ interface FloodMapProps {
   entry: EventDate
   focus?: MapFocus | null
   research?: SeattleResearchPackage | null
+  active?: boolean
 }
 
 const PRODUCTS: ProductKey[] = ['sar', 'viirs']
@@ -52,7 +53,7 @@ function ProductMiniLegend({ observation }: { observation?: Observation }) {
   if (!observation) return null
   return (
     <div className="map-mini-legend" aria-label={`${observation.label} legend`}>
-      {observation.legend.slice(0, 4).map((item) => (
+      {observation.legend.map((item) => (
         <span key={`${item.label}-${item.value}`}>
           <i style={{ background: item.color }} />
           {item.label}
@@ -65,50 +66,64 @@ function ProductMiniLegend({ observation }: { observation?: Observation }) {
 async function addObservationLayers(
   map: L.Map,
   observation: Observation,
+  group: L.LayerGroup,
   opacity: number,
   signal: AbortSignal,
 ) {
-  const layers: L.Layer[] = []
+  if (observation.layers.length === 0) throw new Error('No display layers')
   for (const source of observation.layers) {
-    if (signal.aborted) break
+    signal.throwIfAborted()
+    let layer: L.ImageOverlay | L.TileLayer
     if (source.kind === 'image') {
-      const bounds = source.bounds ?? observation.bounds
-      const image = L.imageOverlay(
+      layer = L.imageOverlay(
         new URL(source.url, document.baseURI).href,
-        leafletBounds(bounds),
-        { opacity, interactive: false },
-      ).addTo(map)
-      layers.push(image)
-      continue
+        leafletBounds(source.bounds ?? observation.bounds),
+        { opacity, interactive: false, className: 'flood-classification',
+          attribution: source.attribution },
+      )
+    } else {
+      const response = await fetch(source.url, { signal })
+      if (!response.ok) throw new Error(`Tile metadata returned HTTP ${response.status}`)
+      const tileJson = (await response.json()) as {
+        tiles?: string[]; attribution?: string; minzoom?: number; maxzoom?: number
+      }
+      const template = tileJson.tiles?.[0]
+      if (!template || !template.startsWith('https://')) throw new Error('Invalid tile URL')
+      layer = L.tileLayer(template, {
+        opacity, minZoom: tileJson.minzoom,
+        maxZoom: tileJson.maxzoom ?? 18,
+        attribution: source.attribution ?? tileJson.attribution ?? '',
+        crossOrigin: true,
+      })
     }
-    const response = await fetch(source.url, { signal })
-    if (!response.ok) {
-      throw new Error(`Tile metadata returned HTTP ${response.status}`)
-    }
-    const tileJson = (await response.json()) as {
-      tiles?: string[]
-      attribution?: string
-      minzoom?: number
-      maxzoom?: number
-    }
-    if (!tileJson.tiles?.[0]) throw new Error('Tile metadata has no tile URL')
-    const tiles = L.tileLayer(tileJson.tiles[0], {
-      opacity,
-      minZoom: tileJson.minzoom,
-      maxZoom: tileJson.maxzoom ?? 18,
-      attribution: source.attribution ?? tileJson.attribution ?? '',
-      crossOrigin: true,
-    }).addTo(map)
-    layers.push(tiles)
+    signal.throwIfAborted()
+    // Register before adding: cached images can load immediately. The group owns
+    // every in-flight layer so aborts and partial failures cannot leave stale pixels.
+    await new Promise<void>((resolve, reject) => {
+      const cleanup = () => {
+        clearTimeout(timeout)
+        layer.off('load', loaded)
+        layer.off('error tileerror', failed)
+        signal.removeEventListener('abort', aborted)
+      }
+      const loaded = () => { cleanup(); resolve() }
+      const failed = () => { cleanup(); reject(new Error('Observation image or tiles failed')) }
+      const aborted = () => { cleanup(); reject(new DOMException('Aborted', 'AbortError')) }
+      const timeout = setTimeout(failed, 30000)
+      layer.once('load', loaded)
+      layer.once('error tileerror', failed)
+      signal.addEventListener('abort', aborted, { once: true })
+      group.addLayer(layer)
+      if (!map.hasLayer(group)) group.addTo(map)
+    })
   }
-  return layers
 }
 
-export function FloodMap({ event, entry, focus, research }: FloodMapProps) {
+export function FloodMap({ event, entry, focus, research, active = true }: FloodMapProps) {
   const sarContainerRef = useRef<HTMLDivElement>(null)
   const viirsContainerRef = useRef<HTMLDivElement>(null)
   const mapsRef = useRef<Partial<Record<ProductKey, L.Map>>>({})
-  const layersRef = useRef<Partial<Record<ProductKey, L.Layer[]>>>({})
+  const layersRef = useRef<Partial<Record<ProductKey, L.LayerGroup>>>({})
   const crosshairsRef = useRef<Partial<Record<ProductKey, L.CircleMarker>>>({})
   const modelLayersRef = useRef<Partial<Record<ProductKey, L.TileLayer.WMS>>>(
     {},
@@ -122,6 +137,9 @@ export function FloodMap({ event, entry, focus, research }: FloodMapProps) {
     sar: 0.9,
     viirs: 0.9,
   })
+  const opacityRef = useRef(opacity)
+  useEffect(() => { opacityRef.current = opacity }, [opacity])
+  const [retry, setRetry] = useState(0)
   const [modelVisible, setModelVisible] = useState(false)
   const [modelOpacity, setModelOpacity] = useState(0.45)
 
@@ -226,11 +244,12 @@ export function FloodMap({ event, entry, focus, research }: FloodMapProps) {
   useEffect(() => {
     if (!mapsReady) return
     PRODUCTS.forEach((product) => {
-      mapsRef.current[product]?.fitBounds(leafletBounds(event.bounds), {
-        padding: [12, 12],
-      })
+      // Keep the curated archive opening useful even with an older R2 catalog.
+      const center: [number, number] = event.id === 'seattle-2025' ? [48, -122.35] : event.center
+      const zoom = event.id === 'seattle-2025' ? 9 : event.zoom
+      mapsRef.current[product]?.setView(center, zoom, { animate: false })
     })
-  }, [event.id, event.bounds, mapsReady])
+  }, [event.id, event.center, event.zoom, mapsReady])
 
   useEffect(() => {
     if (!mapsReady || !focus) return
@@ -244,27 +263,30 @@ export function FloodMap({ event, entry, focus, research }: FloodMapProps) {
   useEffect(() => {
     if (!mapsReady) return
     const controller = new AbortController()
+    setLoadedObservation({ sar: '', viirs: '' })
     PRODUCTS.forEach((product) => {
-      layersRef.current[product]?.forEach((layer) => layer.remove())
-      layersRef.current[product] = []
+      layersRef.current[product]?.remove()
+      const group = L.layerGroup()
+      layersRef.current[product] = group
       const map = mapsRef.current[product]
       const observation = observations[product]
       if (!map || !observation || observation.status === 'unavailable') return
       addObservationLayers(
         map,
         observation,
-        opacity[product],
+        group,
+        opacityRef.current[product],
         controller.signal,
       )
-        .then((layers) => {
+        .then(() => {
           if (controller.signal.aborted) return
-          layersRef.current[product] = layers
           setLoadedObservation((current) => ({
             ...current,
             [product]: observation.id,
           }))
         })
         .catch(() => {
+          group.clearLayers()
           if (controller.signal.aborted) return
           setLoadedObservation((current) => ({
             ...current,
@@ -275,11 +297,22 @@ export function FloodMap({ event, entry, focus, research }: FloodMapProps) {
     return () => {
       controller.abort()
       PRODUCTS.forEach((product) => {
-        layersRef.current[product]?.forEach((layer) => layer.remove())
-        layersRef.current[product] = []
+        layersRef.current[product]?.clearLayers()
+        layersRef.current[product]?.remove()
+        delete layersRef.current[product]
       })
     }
-  }, [mapsReady, observationKey, observations, opacity])
+  }, [mapsReady, observationKey, observations, retry])
+
+  useEffect(() => {
+    PRODUCTS.forEach((product) => {
+      layersRef.current[product]?.eachLayer((layer) => {
+        if (layer instanceof L.ImageOverlay || layer instanceof L.TileLayer) {
+          layer.setOpacity(opacity[product])
+        }
+      })
+    })
+  }, [opacity, loadedObservation])
 
   useEffect(() => {
     Object.values(modelLayersRef.current).forEach((layer) => layer.remove())
@@ -312,7 +345,7 @@ export function FloodMap({ event, entry, focus, research }: FloodMapProps) {
       Object.values(mapsRef.current).forEach((map) => map.invalidateSize())
     }, 0)
     return () => window.clearTimeout(timeout)
-  }, [mobileProduct])
+  }, [mobileProduct, active])
 
   const goToZone = (center: [number, number], zoom: number) => {
     PRODUCTS.forEach((product) =>
@@ -342,9 +375,9 @@ export function FloodMap({ event, entry, focus, research }: FloodMapProps) {
         <div>
           <span className="linked-badge">
             <i />
-            Maps are linked
+            Pan and zoom together
           </span>
-          <p>Move or zoom either map—the other follows the same place.</p>
+          <p>Colored pixels show the classifications. Move or zoom either map to compare.</p>
         </div>
         <button type="button" className="reset-button" onClick={resetMaps}>
           Reset to {event.region}
@@ -358,6 +391,13 @@ export function FloodMap({ event, entry, focus, research }: FloodMapProps) {
         </div>
       )}
 
+      <details className="map-options">
+        <summary>Map options <span>Locations, reference layer & reading guide</span></summary>
+      <p className="overlay-reading-note">
+        {observations.sar?.provider === 'gfm' ? 'GFM flood is teal' : 'SAR flood is red'}; VIIRS flood fraction runs from cyan to red, with purple
+        for detections without a fraction. Blue is reference water, not new flooding.
+        Transparent areas can be dry, obscured, or outside coverage. Zoom in for detail.
+      </p>
       <div className="place-shortcuts" aria-label="Explore event locations">
         <span>Event zones</span>
         {event.zones.map((zone) => (
@@ -415,6 +455,8 @@ export function FloodMap({ event, entry, focus, research }: FloodMapProps) {
           </div>
         </div>
       )}
+
+      </details>
 
       <div className="mobile-product-tabs" aria-label="Choose map product">
         {PRODUCTS.map((product) => (
@@ -489,7 +531,11 @@ export function FloodMap({ event, entry, focus, research }: FloodMapProps) {
                 )}
                 {state === 'error' && (
                   <span className="map-status error" role="alert">
-                    Observation could not be loaded
+                    Observation could not be loaded.{' '}
+                    <button type="button" onClick={() => {
+                      setLoadedObservation({ sar: '', viirs: '' })
+                      setRetry((value) => value + 1)
+                    }}>Retry overlays</button>
                   </span>
                 )}
                 {state === 'missing' && (

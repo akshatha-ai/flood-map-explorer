@@ -187,3 +187,40 @@ Operational checks:
 The app uses a restrictive Content Security Policy and validates catalog
 records and external URL protocols before display. Feed text is rendered as
 plain React text; provider HTML is never injected.
+
+## Flood overlay rendering
+
+The map displays preprocessed classification PNGs directly over OpenStreetMap;
+source ZIP/GeoTIFF downloads remain optional. The image CSP explicitly permits
+the owned R2 host used by the live catalog. Image/tile load failures appear on
+the map with a retry action, and changing opacity does not reload the rasters.
+The Seattle archive opens at zoom 9 over the western Washington floodplains;
+event-zone buttons provide closer views, and Reset shows the full event area.
+
+`npm run previews:build` regenerates the five bundled overlays from their source
+files. The renderer reads classification band 0 at native resolution, projects
+output pixel centers from Web Mercator into the source CRS, and samples the
+containing source cell without interpolation or edge clamping. Default outputs
+are 2000 × 2800 pixels. No-data, unknown, and obscured classes are transparent;
+SIENA class 3 is red, reference water blue, VIIRS 101–200 uses a fraction color
+ramp, and class 15 is purple (flood detected, fraction unavailable). Flood cells
+are not expanded with outlines. These are display rasters, not new measurements;
+zooming cannot recover detail below the display sampling or source resolution.
+
+The overlay browser tests use actual generated PNGs through production-shaped
+R2 URLs under the page CSP, check colored pixels in map screenshots, and cover
+failed downloads, retry, date changes, and opacity on desktop and mobile.
+Publish the regenerated PNGs and updated data alongside the application change
+when releasing; local tests do not establish that GitHub Pages or R2 is updated.
+
+
+## Workspace sections
+
+The left navigation keeps the event and observation date in context while
+separating four activities: Explore maps, Research, Sources & methods, and Help.
+The map opens first; location shortcuts and the FEMA reference are under Map
+options. Research contains the hydrograph and comparison metrics, while Sources
+& methods contains original downloads, processing provenance, and event reports.
+Help is a full page with the existing glossary and FAQ. On smaller screens the
+navigation becomes a horizontal row. Shared links retain the section using the
+`view` query parameter, and changing sections preserves the mounted maps.

@@ -116,12 +116,12 @@
                   "value": "150–200"
                 },
                 {
-                  "label": "Cloud / no observation",
-                  "color": "#a7adb8",
-                  "value": "30"
+                  "label": "Flood · fraction unavailable",
+                  "color": "#a832d2",
+                  "value": "15"
                 }
               ],
-              "qualityNote": "Cloud and no-observation classes dominate much of this mountain view. Orange pixels are detections, while blank or gray pixels must not be interpreted as dry."
+              "qualityNote": "Cloud and no-observation classes dominate much of this mountain view. Transparent pixels must not be interpreted as dry."
             }
           }
         },
@@ -395,12 +395,12 @@
                   "value": "150–200"
                 },
                 {
-                  "label": "Cloud / no observation",
-                  "color": "#a7adb8",
-                  "value": "30"
+                  "label": "Flood · fraction unavailable",
+                  "color": "#a832d2",
+                  "value": "15"
                 }
               ],
-              "qualityNote": "Cloud and no-observation classes dominate much of this mountain view. Orange pixels are detections, while blank or gray pixels must not be interpreted as dry."
+              "qualityNote": "Cloud and no-observation classes dominate much of this mountain view. Transparent pixels must not be interpreted as dry."
             }
           }
         },
@@ -3151,10 +3151,10 @@
         49
       ],
       "center": [
-        47.6062,
-        -122.3321
+        48,
+        -122.35
       ],
-      "zoom": 7,
+      "zoom": 9,
       "summary": "Archived paired SIENA Sentinel-1 and NOAA VIIRS observations for Seattle and western Washington.",
       "caveat": "These satellite classifications are not emergency warnings. Sensor timing, clouds, terrain, vegetation, and reference water can cause omissions or false detections.",
       "zones": [
@@ -3282,9 +3282,9 @@
                   "value": "150–200"
                 },
                 {
-                  "label": "Cloud / no observation",
-                  "color": "#a7adb8",
-                  "value": "30"
+                  "label": "Flood · fraction unavailable",
+                  "color": "#a832d2",
+                  "value": "15"
                 }
               ],
               "qualityNote": "Daily optical composite; clouds, snow, terrain shadow, and mixed pixels can obscure or mimic flooding."
@@ -3385,9 +3385,9 @@
                   "value": "150–200"
                 },
                 {
-                  "label": "Cloud / no observation",
-                  "color": "#a7adb8",
-                  "value": "30"
+                  "label": "Flood · fraction unavailable",
+                  "color": "#a832d2",
+                  "value": "15"
                 }
               ],
               "qualityNote": "Daily optical composite; clouds, snow, terrain shadow, and mixed pixels can obscure or mimic flooding."

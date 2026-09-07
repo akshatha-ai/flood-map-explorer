@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 
 interface LearningCenterProps {
   onClose: () => void
+  embedded?: boolean
 }
 
 const GLOSSARY = [
@@ -42,7 +43,7 @@ const FAQS = [
   ['Why does SIENA show more detail?', 'Its pixels are about 30 meters across, compared with about 375 meters for VIIRS. One VIIRS pixel covers roughly the area of more than 150 SIENA pixels, so narrow rivers and small flooded fields are blended together in VIIRS.'],
   ['Does 30-meter resolution mean 30-meter accuracy?', 'No. Resolution is pixel size, not positional or classification accuracy. Terrain, vegetation, buildings, geolocation, processing, and the flood algorithm all affect the result.'],
   ['Can radar see through clouds?', 'Microwave radar signals generally pass through clouds, so SAR works in cloudy weather and at night. Radar still has limitations, including shadows in steep terrain, confusing reflections in cities, and reduced sensitivity under dense vegetation.'],
-  ['Why are clouds shown on the VIIRS map?', 'VIIRS needs a usable optical or infrared view. Cloud and shadow classes explain where the algorithm had limited evidence. A cloudy pixel is unknown—not automatically dry.'],
+  ['Why are some VIIRS areas transparent?', 'VIIRS needs a usable optical or infrared view. Cloud, shadow, missing data, and dry cells are transparent in the display. A transparent pixel is not proof of dry land.'],
   ['What does floodwater fraction mean?', 'VIIRS estimates how much of each 375-meter pixel is water. A mixed pixel may include water, land, roads, and buildings. The fraction describes surface coverage, not depth.'],
   ['Why is permanent water shown?', 'Normal water provides a reference. It helps you see where mapped water is ordinary coastline, lake, or river channel and where the product suggests water expanded onto usually dry land.'],
   ['Are paired observations exact snapshots?', 'A SIENA or Copernicus GFM layer comes from a particular Sentinel-1 pass. VIIRS is a daily composite that can combine observations over many hours. The maps therefore do not necessarily represent the same minute, and FloodLens shows the acquisition gap.'],
@@ -53,7 +54,7 @@ const FAQS = [
   ['Can I use this for emergency decisions?', 'No. This is an educational comparison demo. Conditions can change rapidly, and satellite products contain errors and delays. Follow local emergency management, National Weather Service alerts, road closures, and direct observations.'],
 ]
 
-export function LearningCenter({ onClose }: LearningCenterProps) {
+export function LearningCenter({ onClose, embedded = false }: LearningCenterProps) {
   const [query, setQuery] = useState('')
   const filteredTerms = useMemo(() => {
     const normalized = query.trim().toLowerCase()
@@ -64,6 +65,7 @@ export function LearningCenter({ onClose }: LearningCenterProps) {
   }, [query])
 
   useEffect(() => {
+    if (embedded) return
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     const onKeyDown = (event: KeyboardEvent) => {
@@ -74,14 +76,14 @@ export function LearningCenter({ onClose }: LearningCenterProps) {
       document.body.style.overflow = previousOverflow
       window.removeEventListener('keydown', onKeyDown)
     }
-  }, [onClose])
+  }, [onClose, embedded])
 
   return (
-    <div className="learning-backdrop" role="presentation">
+    <div className={embedded ? "learning-page" : "learning-backdrop"} role="presentation">
       <article
         className="learning-center"
-        role="dialog"
-        aria-modal="true"
+        role={embedded ? undefined : "dialog"}
+        aria-modal={embedded ? undefined : true}
         aria-labelledby="learning-title"
       >
         <header className="learning-header">
@@ -91,7 +93,7 @@ export function LearningCenter({ onClose }: LearningCenterProps) {
           </div>
           <button type="button" className="close-guide" onClick={onClose}>
             <span aria-hidden="true">×</span>
-            Close
+            {embedded ? 'Back to maps' : 'Close'}
           </button>
         </header>
 
@@ -110,7 +112,7 @@ export function LearningCenter({ onClose }: LearningCenterProps) {
             <ol className="reading-steps">
               <li><strong>Choose a date.</strong><span>Both panels update to products associated with that day.</span></li>
               <li><strong>Start with the labels.</strong><span>The left map is fine-detail radar; the right is a broad daily optical composite.</span></li>
-              <li><strong>Find colored flood areas.</strong><span>Thick dark edges make the detected flood footprint easier to see. Blue mainly represents normal or earlier water.</span></li>
+              <li><strong>Find colored flood areas.</strong><span>Use the legend to distinguish flood detections from blue reference water. Transparent areas can be dry, obscured, or outside coverage.</span></li>
               <li><strong>Inspect the same place.</strong><span>Pan or zoom either map. Both move together, and the linked cursor marks the matching location.</span></li>
               <li><strong>Treat differences as uncertainty.</strong><span>Never assume blank space means dry or that one colored pixel confirms conditions on the ground.</span></li>
             </ol>
