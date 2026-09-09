@@ -201,9 +201,12 @@ event-zone buttons provide closer views, and Reset shows the full event area.
 files. The renderer reads classification band 0 at native resolution, projects
 output pixel centers from Web Mercator into the source CRS, and samples the
 containing source cell without interpolation or edge clamping. Default outputs
-are 2000 × 2800 pixels. No-data, unknown, and obscured classes are transparent;
-SIENA class 3 is red, reference water blue, VIIRS 101–200 uses a fraction color
-ramp, and class 15 is purple (flood detected, fraction unavailable). Flood cells
+are 2000 × 2800 pixels. No-data and unknown cells remain transparent, as do VIIRS dry-land/background
+classes 16, 17 and 100. VIIRS cloud (30), snow (20), ice (27), mixed ice/water
+(38), shadow (50), normal water (99), open water without fraction (15), and
+flood fractions 101–200 follow the supplied `VIIRs_375_tile_color.clr` exactly.
+Clouds are gray and remain visible; display opacity defaults to 100% for VIIRS.
+SIENA class 3 remains red and reference water blue. Flood cells
 are not expanded with outlines. These are display rasters, not new measurements;
 zooming cannot recover detail below the display sampling or source resolution.
 
@@ -224,3 +227,20 @@ options. Research contains the hydrograph and comparison metrics, while Sources
 Help is a full page with the existing glossary and FAQ. On smaller screens the
 navigation becomes a horizontal row. Shared links retain the section using the
 `view` query parameter, and changing sections preserves the mounted maps.
+
+### Lower Yukon test event (June 23–25, 2026)
+
+`node scripts/build-previews.mjs --config scripts/data/yukon-previews.json`
+rebuilds the lower-Yukon display window near Russian Mission and Holy Cross.
+The three VIIRS GLB002 composites come from NOAA's public S3 archive. Two
+Sentinel-1D scenes from the June 24 SIENA Drive archive intersect this window;
+the June 23 and 25 archives contain no matching SAR scene and are labeled
+unavailable, without substituting another date. Source download links are retained.
+The 6000 × 8000 SAR display grid samples native classes without smoothing;
+these previews are for display, not area measurements.
+
+The VIIRS color reference supplied by Qing Yang is preserved under
+`public/data/reference/VIIRs_375_tile_color.clr`; the build uses its exact RGBA
+values in `scripts/data/viirs-colors.json`. Class meanings are documented in
+https://cimss.ssec.wisc.edu/cspp/viirs_flood_v2.0.shtml. Obscured classes remain
+excluded from research metrics even though they are now visible on the map.

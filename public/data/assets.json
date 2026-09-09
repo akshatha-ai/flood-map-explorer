@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-07T23:19:16.118Z",
+  "generatedAt": "2026-09-08T20:03:23.928Z",
   "assets": [
     {
       "path": "events/gdacs-fl-1103888/2026-08-27-viirs-1.png",
@@ -138,8 +138,8 @@
     },
     {
       "path": "previews/2025-12-14-viirs.png",
-      "bytes": 35326,
-      "sha256": "ec8426442c53493db27bb7bd4f97d637110f7e793f0bbc8b57365ae6bb42d471"
+      "bytes": 69619,
+      "sha256": "0430b2a468c7e1a7f149db5a24a3b8d8c0234bbca65afda9b02679d6fd3c8bf4"
     },
     {
       "path": "previews/2025-12-17-siena.png",
@@ -148,13 +148,38 @@
     },
     {
       "path": "previews/2025-12-17-viirs.png",
-      "bytes": 84265,
-      "sha256": "59784ab77213fb6dc6087c71fd0dbff996e4e228b21a64c2dbe5168f3750bd91"
+      "bytes": 239195,
+      "sha256": "3ff87533886bb7731df88ee1273c7f843c2ac6372d1f3d57f5f0a09f6eed246c"
     },
     {
       "path": "previews/nepal-2026-08-26-viirs.png",
-      "bytes": 23811,
-      "sha256": "c3ebb75cb199a14e0d0d9a7553c494ecdd7466c916c149efc7f70a024846c6c5"
+      "bytes": 81386,
+      "sha256": "00ee9c875c60cbb0495984f30358ce925628362ef013a23a8cb35e01f2f6b1a1"
+    },
+    {
+      "path": "previews/yukon-2026-06-23-viirs.png",
+      "bytes": 149153,
+      "sha256": "1237bec4c93e957caeac326ce5b115f4d8a3a1e2ef5d31e65c13b197a4019ee8"
+    },
+    {
+      "path": "previews/yukon-2026-06-24-siena-1.png",
+      "bytes": 644106,
+      "sha256": "d78a02307b4f5c48870ebc3574209e9b2826078003a17f92106eea115cc5fe1a"
+    },
+    {
+      "path": "previews/yukon-2026-06-24-siena-2.png",
+      "bytes": 628665,
+      "sha256": "e2e2ad97745718b930ca219a1fd15727ceaf7c9f828af01d0d59b32282e09b7a"
+    },
+    {
+      "path": "previews/yukon-2026-06-24-viirs.png",
+      "bytes": 136261,
+      "sha256": "ee8fdb979536c9cc0e03d85a8fe72dcd52874741e5b4314240a914dc2de05e26"
+    },
+    {
+      "path": "previews/yukon-2026-06-25-viirs.png",
+      "bytes": 109301,
+      "sha256": "34b90b2a2f9255115afe105c317932375cf9618f53d4d9a246c4c1971cd301d1"
     }
   ]
 }

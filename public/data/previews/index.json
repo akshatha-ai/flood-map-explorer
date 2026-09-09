@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-07T23:19:16.118Z",
+  "generatedAt": "2026-09-08T20:03:23.926Z",
   "previews": [
     {
       "date": "2025-12-14",
@@ -40,6 +40,128 @@
       "sha256": "200d85bcb10ae15582c567a2e7ed45725bcf5ab573a4e42629cc1d0ee277f6fa"
     },
     {
+      "date": "2026-06-23",
+      "product": "viirs",
+      "source": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/06/23/VIIRS-Flood-1day-GLB002_v2r1_blend_s202606230005109_e202606232351558_c202606240304378.tif",
+      "output": "data/previews/yukon-2026-06-23-viirs.png",
+      "bounds": [
+        -162,
+        61.5,
+        -159,
+        63.5
+      ],
+      "floodPixels": 68570,
+      "colorReference": "data/reference/VIIRs_375_tile_color.clr",
+      "transparentClasses": [
+        0,
+        1,
+        16,
+        17,
+        100,
+        255
+      ],
+      "width": 1500,
+      "height": 2100,
+      "projection": "EPSG:3857",
+      "resampling": "nearest native cell; no dilation",
+      "bytes": 149153,
+      "sha256": "1237bec4c93e957caeac326ce5b115f4d8a3a1e2ef5d31e65c13b197a4019ee8"
+    },
+    {
+      "date": "2026-06-24",
+      "product": "viirs",
+      "source": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/06/24/VIIRS-Flood-1day-GLB002_v2r1_blend_s202606240033106_e202606242332589_c202606250304300.tif",
+      "output": "data/previews/yukon-2026-06-24-viirs.png",
+      "bounds": [
+        -162,
+        61.5,
+        -159,
+        63.5
+      ],
+      "floodPixels": 58390,
+      "colorReference": "data/reference/VIIRs_375_tile_color.clr",
+      "transparentClasses": [
+        0,
+        1,
+        16,
+        17,
+        100,
+        255
+      ],
+      "width": 1500,
+      "height": 2100,
+      "projection": "EPSG:3857",
+      "resampling": "nearest native cell; no dilation",
+      "bytes": 136261,
+      "sha256": "ee8fdb979536c9cc0e03d85a8fe72dcd52874741e5b4314240a914dc2de05e26"
+    },
+    {
+      "date": "2026-06-25",
+      "product": "viirs",
+      "source": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/06/25/VIIRS-Flood-1day-GLB002_v2r1_blend_s202606250014170_e202606260001004_c202606260304290.tif",
+      "output": "data/previews/yukon-2026-06-25-viirs.png",
+      "bounds": [
+        -162,
+        61.5,
+        -159,
+        63.5
+      ],
+      "floodPixels": 89536,
+      "colorReference": "data/reference/VIIRs_375_tile_color.clr",
+      "transparentClasses": [
+        0,
+        1,
+        16,
+        17,
+        100,
+        255
+      ],
+      "width": 1500,
+      "height": 2100,
+      "projection": "EPSG:3857",
+      "resampling": "nearest native cell; no dilation",
+      "bytes": 109301,
+      "sha256": "34b90b2a2f9255115afe105c317932375cf9618f53d4d9a246c4c1971cd301d1"
+    },
+    {
+      "date": "2026-06-24",
+      "product": "siena",
+      "source": "https://drive.usercontent.google.com/download?id=1y0twOJycSWBqouwSvs1OktlfwZVSzv3e&export=download&confirm=t",
+      "output": "data/previews/yukon-2026-06-24-siena-1.png",
+      "bounds": [
+        -162,
+        61.5,
+        -159,
+        63.5
+      ],
+      "floodPixels": 166878,
+      "width": 6000,
+      "height": 8000,
+      "projection": "EPSG:3857",
+      "resampling": "nearest native cell; no dilation",
+      "bytes": 644106,
+      "sha256": "d78a02307b4f5c48870ebc3574209e9b2826078003a17f92106eea115cc5fe1a"
+    },
+    {
+      "date": "2026-06-24",
+      "product": "siena",
+      "source": "https://drive.usercontent.google.com/download?id=1y0twOJycSWBqouwSvs1OktlfwZVSzv3e&export=download&confirm=t",
+      "output": "data/previews/yukon-2026-06-24-siena-2.png",
+      "bounds": [
+        -162,
+        61.5,
+        -159,
+        63.5
+      ],
+      "floodPixels": 93346,
+      "width": 6000,
+      "height": 8000,
+      "projection": "EPSG:3857",
+      "resampling": "nearest native cell; no dilation",
+      "bytes": 628665,
+      "sha256": "e2e2ad97745718b930ca219a1fd15727ceaf7c9f828af01d0d59b32282e09b7a"
+    },
+    {
       "date": "2025-12-14",
       "product": "viirs",
       "source": "https://pub-f93f7d9aa0c645bdaff6605e5c450bdd.r2.dev/source/viirs/2025-12-14/VIIRS-Flood-1day-GLB011_v2r1_blend_s202512141821320_e202512142303116_c202512150303314.tif",
@@ -51,12 +173,21 @@
         49
       ],
       "floodPixels": 274,
+      "colorReference": "data/reference/VIIRs_375_tile_color.clr",
+      "transparentClasses": [
+        0,
+        1,
+        16,
+        17,
+        100,
+        255
+      ],
       "width": 2000,
       "height": 2800,
       "projection": "EPSG:3857",
       "resampling": "nearest native cell; no dilation",
-      "bytes": 35326,
-      "sha256": "ec8426442c53493db27bb7bd4f97d637110f7e793f0bbc8b57365ae6bb42d471"
+      "bytes": 69619,
+      "sha256": "0430b2a468c7e1a7f149db5a24a3b8d8c0234bbca65afda9b02679d6fd3c8bf4"
     },
     {
       "date": "2025-12-17",
@@ -70,12 +201,21 @@
         49
       ],
       "floodPixels": 50655,
+      "colorReference": "data/reference/VIIRs_375_tile_color.clr",
+      "transparentClasses": [
+        0,
+        1,
+        16,
+        17,
+        100,
+        255
+      ],
       "width": 2000,
       "height": 2800,
       "projection": "EPSG:3857",
       "resampling": "nearest native cell; no dilation",
-      "bytes": 84265,
-      "sha256": "59784ab77213fb6dc6087c71fd0dbff996e4e228b21a64c2dbe5168f3750bd91"
+      "bytes": 239195,
+      "sha256": "3ff87533886bb7731df88ee1273c7f843c2ac6372d1f3d57f5f0a09f6eed246c"
     },
     {
       "date": "2026-08-26",
@@ -89,12 +229,21 @@
         28.6
       ],
       "floodPixels": 2990,
+      "colorReference": "data/reference/VIIRs_375_tile_color.clr",
+      "transparentClasses": [
+        0,
+        1,
+        16,
+        17,
+        100,
+        255
+      ],
       "width": 2000,
       "height": 2800,
       "projection": "EPSG:3857",
       "resampling": "nearest native cell; no dilation",
-      "bytes": 23811,
-      "sha256": "c3ebb75cb199a14e0d0d9a7553c494ecdd7466c916c149efc7f70a024846c6c5"
+      "bytes": 81386,
+      "sha256": "00ee9c875c60cbb0495984f30358ce925628362ef013a23a8cb35e01f2f6b1a1"
     }
   ]
 }

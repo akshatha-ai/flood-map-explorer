@@ -132,6 +132,7 @@ export function ProductGuide({
 
       <ProductCard product="sar" observation={sar} />
       <ProductCard product="viirs" observation={viirs} />
+      {viirs && <p className="viirs-reference-link"><a href="data/reference/VIIRs_375_tile_color.clr" download>Download VIIRS color lookup</a> · <a href="https://cimss.ssec.wisc.edu/cspp/viirs_flood_v2.0.shtml" target="_blank" rel="noreferrer">Provider class definitions ↗</a></p>}
 
       <details className="interpretation-note">
         <summary>Why don’t the flood shapes match exactly?</summary>

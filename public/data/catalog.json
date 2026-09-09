@@ -101,24 +101,54 @@
               ],
               "legend": [
                 {
+                  "label": "Cloud cover",
+                  "color": "#c8c8c8",
+                  "value": "30"
+                },
+                {
+                  "label": "Snow cover",
+                  "color": "#ffffff",
+                  "value": "20"
+                },
+                {
+                  "label": "River/lake ice",
+                  "color": "#00ffff",
+                  "value": "27"
+                },
+                {
+                  "label": "Mixed ice/water or melting ice",
+                  "color": "#b400e6",
+                  "value": "38"
+                },
+                {
+                  "label": "Cloud or terrain shadow",
+                  "color": "#646464",
+                  "value": "50"
+                },
+                {
                   "label": "Normal open water",
-                  "color": "#2463eb",
+                  "color": "#0000ff",
                   "value": "99"
                 },
                 {
+                  "label": "Open water · fraction unavailable",
+                  "color": "#000064",
+                  "value": "15"
+                },
+                {
                   "label": "Lower flood fraction",
-                  "color": "#60dff5",
+                  "color": "#00ff00",
                   "value": "101–149"
                 },
                 {
                   "label": "Higher flood fraction",
-                  "color": "#ff493d",
+                  "color": "#ff9632",
                   "value": "150–200"
                 },
                 {
-                  "label": "Flood · fraction unavailable",
-                  "color": "#a832d2",
-                  "value": "15"
+                  "label": "Dry land / background (transparent)",
+                  "color": "transparent",
+                  "value": "16, 17, 100"
                 }
               ],
               "qualityNote": "Cloud and no-observation classes dominate much of this mountain view. Transparent pixels must not be interpreted as dry."
@@ -161,24 +191,54 @@
               ],
               "legend": [
                 {
+                  "label": "Cloud cover",
+                  "color": "#c8c8c8",
+                  "value": "30"
+                },
+                {
+                  "label": "Snow cover",
+                  "color": "#ffffff",
+                  "value": "20"
+                },
+                {
+                  "label": "River/lake ice",
+                  "color": "#00ffff",
+                  "value": "27"
+                },
+                {
+                  "label": "Mixed ice/water or melting ice",
+                  "color": "#b400e6",
+                  "value": "38"
+                },
+                {
+                  "label": "Cloud or terrain shadow",
+                  "color": "#646464",
+                  "value": "50"
+                },
+                {
                   "label": "Normal open water",
-                  "color": "#2463eb",
+                  "color": "#0000ff",
                   "value": "99"
                 },
                 {
+                  "label": "Open water · fraction unavailable",
+                  "color": "#000064",
+                  "value": "15"
+                },
+                {
                   "label": "Lower flood fraction",
-                  "color": "#60dff5",
+                  "color": "#00ff00",
                   "value": "101–149"
                 },
                 {
                   "label": "Higher flood fraction",
-                  "color": "#ff493d",
+                  "color": "#ff9632",
                   "value": "150–200"
                 },
                 {
-                  "label": "Cloud / no observation",
-                  "color": "#a7adb8",
-                  "value": "30"
+                  "label": "Dry land / background (transparent)",
+                  "color": "transparent",
+                  "value": "16, 17, 100"
                 }
               ],
               "qualityNote": "1 NOAA VIIRS source tile rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
@@ -273,24 +333,54 @@
               ],
               "legend": [
                 {
+                  "label": "Cloud cover",
+                  "color": "#c8c8c8",
+                  "value": "30"
+                },
+                {
+                  "label": "Snow cover",
+                  "color": "#ffffff",
+                  "value": "20"
+                },
+                {
+                  "label": "River/lake ice",
+                  "color": "#00ffff",
+                  "value": "27"
+                },
+                {
+                  "label": "Mixed ice/water or melting ice",
+                  "color": "#b400e6",
+                  "value": "38"
+                },
+                {
+                  "label": "Cloud or terrain shadow",
+                  "color": "#646464",
+                  "value": "50"
+                },
+                {
                   "label": "Normal open water",
-                  "color": "#2463eb",
+                  "color": "#0000ff",
                   "value": "99"
                 },
                 {
+                  "label": "Open water · fraction unavailable",
+                  "color": "#000064",
+                  "value": "15"
+                },
+                {
                   "label": "Lower flood fraction",
-                  "color": "#60dff5",
+                  "color": "#00ff00",
                   "value": "101–149"
                 },
                 {
                   "label": "Higher flood fraction",
-                  "color": "#ff493d",
+                  "color": "#ff9632",
                   "value": "150–200"
                 },
                 {
-                  "label": "Cloud / no observation",
-                  "color": "#a7adb8",
-                  "value": "30"
+                  "label": "Dry land / background (transparent)",
+                  "color": "transparent",
+                  "value": "16, 17, 100"
                 }
               ],
               "qualityNote": "1 NOAA VIIRS source tile rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
@@ -380,24 +470,54 @@
               ],
               "legend": [
                 {
+                  "label": "Cloud cover",
+                  "color": "#c8c8c8",
+                  "value": "30"
+                },
+                {
+                  "label": "Snow cover",
+                  "color": "#ffffff",
+                  "value": "20"
+                },
+                {
+                  "label": "River/lake ice",
+                  "color": "#00ffff",
+                  "value": "27"
+                },
+                {
+                  "label": "Mixed ice/water or melting ice",
+                  "color": "#b400e6",
+                  "value": "38"
+                },
+                {
+                  "label": "Cloud or terrain shadow",
+                  "color": "#646464",
+                  "value": "50"
+                },
+                {
                   "label": "Normal open water",
-                  "color": "#2463eb",
+                  "color": "#0000ff",
                   "value": "99"
                 },
                 {
+                  "label": "Open water · fraction unavailable",
+                  "color": "#000064",
+                  "value": "15"
+                },
+                {
                   "label": "Lower flood fraction",
-                  "color": "#60dff5",
+                  "color": "#00ff00",
                   "value": "101–149"
                 },
                 {
                   "label": "Higher flood fraction",
-                  "color": "#ff493d",
+                  "color": "#ff9632",
                   "value": "150–200"
                 },
                 {
-                  "label": "Flood · fraction unavailable",
-                  "color": "#a832d2",
-                  "value": "15"
+                  "label": "Dry land / background (transparent)",
+                  "color": "transparent",
+                  "value": "16, 17, 100"
                 }
               ],
               "qualityNote": "Cloud and no-observation classes dominate much of this mountain view. Transparent pixels must not be interpreted as dry."
@@ -440,24 +560,54 @@
               ],
               "legend": [
                 {
+                  "label": "Cloud cover",
+                  "color": "#c8c8c8",
+                  "value": "30"
+                },
+                {
+                  "label": "Snow cover",
+                  "color": "#ffffff",
+                  "value": "20"
+                },
+                {
+                  "label": "River/lake ice",
+                  "color": "#00ffff",
+                  "value": "27"
+                },
+                {
+                  "label": "Mixed ice/water or melting ice",
+                  "color": "#b400e6",
+                  "value": "38"
+                },
+                {
+                  "label": "Cloud or terrain shadow",
+                  "color": "#646464",
+                  "value": "50"
+                },
+                {
                   "label": "Normal open water",
-                  "color": "#2463eb",
+                  "color": "#0000ff",
                   "value": "99"
                 },
                 {
+                  "label": "Open water · fraction unavailable",
+                  "color": "#000064",
+                  "value": "15"
+                },
+                {
                   "label": "Lower flood fraction",
-                  "color": "#60dff5",
+                  "color": "#00ff00",
                   "value": "101–149"
                 },
                 {
                   "label": "Higher flood fraction",
-                  "color": "#ff493d",
+                  "color": "#ff9632",
                   "value": "150–200"
                 },
                 {
-                  "label": "Cloud / no observation",
-                  "color": "#a7adb8",
-                  "value": "30"
+                  "label": "Dry land / background (transparent)",
+                  "color": "transparent",
+                  "value": "16, 17, 100"
                 }
               ],
               "qualityNote": "1 NOAA VIIRS source tile rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
@@ -679,24 +829,54 @@
               ],
               "legend": [
                 {
+                  "label": "Cloud cover",
+                  "color": "#c8c8c8",
+                  "value": "30"
+                },
+                {
+                  "label": "Snow cover",
+                  "color": "#ffffff",
+                  "value": "20"
+                },
+                {
+                  "label": "River/lake ice",
+                  "color": "#00ffff",
+                  "value": "27"
+                },
+                {
+                  "label": "Mixed ice/water or melting ice",
+                  "color": "#b400e6",
+                  "value": "38"
+                },
+                {
+                  "label": "Cloud or terrain shadow",
+                  "color": "#646464",
+                  "value": "50"
+                },
+                {
                   "label": "Normal open water",
-                  "color": "#2463eb",
+                  "color": "#0000ff",
                   "value": "99"
                 },
                 {
+                  "label": "Open water · fraction unavailable",
+                  "color": "#000064",
+                  "value": "15"
+                },
+                {
                   "label": "Lower flood fraction",
-                  "color": "#60dff5",
+                  "color": "#00ff00",
                   "value": "101–149"
                 },
                 {
                   "label": "Higher flood fraction",
-                  "color": "#ff493d",
+                  "color": "#ff9632",
                   "value": "150–200"
                 },
                 {
-                  "label": "Cloud / no observation",
-                  "color": "#a7adb8",
-                  "value": "30"
+                  "label": "Dry land / background (transparent)",
+                  "color": "transparent",
+                  "value": "16, 17, 100"
                 }
               ],
               "qualityNote": "2 NOAA VIIRS source tiles rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
@@ -781,24 +961,54 @@
               ],
               "legend": [
                 {
+                  "label": "Cloud cover",
+                  "color": "#c8c8c8",
+                  "value": "30"
+                },
+                {
+                  "label": "Snow cover",
+                  "color": "#ffffff",
+                  "value": "20"
+                },
+                {
+                  "label": "River/lake ice",
+                  "color": "#00ffff",
+                  "value": "27"
+                },
+                {
+                  "label": "Mixed ice/water or melting ice",
+                  "color": "#b400e6",
+                  "value": "38"
+                },
+                {
+                  "label": "Cloud or terrain shadow",
+                  "color": "#646464",
+                  "value": "50"
+                },
+                {
                   "label": "Normal open water",
-                  "color": "#2463eb",
+                  "color": "#0000ff",
                   "value": "99"
                 },
                 {
+                  "label": "Open water · fraction unavailable",
+                  "color": "#000064",
+                  "value": "15"
+                },
+                {
                   "label": "Lower flood fraction",
-                  "color": "#60dff5",
+                  "color": "#00ff00",
                   "value": "101–149"
                 },
                 {
                   "label": "Higher flood fraction",
-                  "color": "#ff493d",
+                  "color": "#ff9632",
                   "value": "150–200"
                 },
                 {
-                  "label": "Cloud / no observation",
-                  "color": "#a7adb8",
-                  "value": "30"
+                  "label": "Dry land / background (transparent)",
+                  "color": "transparent",
+                  "value": "16, 17, 100"
                 }
               ],
               "qualityNote": "1 NOAA VIIRS source tile rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
@@ -852,24 +1062,54 @@
               ],
               "legend": [
                 {
+                  "label": "Cloud cover",
+                  "color": "#c8c8c8",
+                  "value": "30"
+                },
+                {
+                  "label": "Snow cover",
+                  "color": "#ffffff",
+                  "value": "20"
+                },
+                {
+                  "label": "River/lake ice",
+                  "color": "#00ffff",
+                  "value": "27"
+                },
+                {
+                  "label": "Mixed ice/water or melting ice",
+                  "color": "#b400e6",
+                  "value": "38"
+                },
+                {
+                  "label": "Cloud or terrain shadow",
+                  "color": "#646464",
+                  "value": "50"
+                },
+                {
                   "label": "Normal open water",
-                  "color": "#2463eb",
+                  "color": "#0000ff",
                   "value": "99"
                 },
                 {
+                  "label": "Open water · fraction unavailable",
+                  "color": "#000064",
+                  "value": "15"
+                },
+                {
                   "label": "Lower flood fraction",
-                  "color": "#60dff5",
+                  "color": "#00ff00",
                   "value": "101–149"
                 },
                 {
                   "label": "Higher flood fraction",
-                  "color": "#ff493d",
+                  "color": "#ff9632",
                   "value": "150–200"
                 },
                 {
-                  "label": "Cloud / no observation",
-                  "color": "#a7adb8",
-                  "value": "30"
+                  "label": "Dry land / background (transparent)",
+                  "color": "transparent",
+                  "value": "16, 17, 100"
                 }
               ],
               "qualityNote": "2 NOAA VIIRS source tiles rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
@@ -980,24 +1220,54 @@
               ],
               "legend": [
                 {
+                  "label": "Cloud cover",
+                  "color": "#c8c8c8",
+                  "value": "30"
+                },
+                {
+                  "label": "Snow cover",
+                  "color": "#ffffff",
+                  "value": "20"
+                },
+                {
+                  "label": "River/lake ice",
+                  "color": "#00ffff",
+                  "value": "27"
+                },
+                {
+                  "label": "Mixed ice/water or melting ice",
+                  "color": "#b400e6",
+                  "value": "38"
+                },
+                {
+                  "label": "Cloud or terrain shadow",
+                  "color": "#646464",
+                  "value": "50"
+                },
+                {
                   "label": "Normal open water",
-                  "color": "#2463eb",
+                  "color": "#0000ff",
                   "value": "99"
                 },
                 {
+                  "label": "Open water · fraction unavailable",
+                  "color": "#000064",
+                  "value": "15"
+                },
+                {
                   "label": "Lower flood fraction",
-                  "color": "#60dff5",
+                  "color": "#00ff00",
                   "value": "101–149"
                 },
                 {
                   "label": "Higher flood fraction",
-                  "color": "#ff493d",
+                  "color": "#ff9632",
                   "value": "150–200"
                 },
                 {
-                  "label": "Cloud / no observation",
-                  "color": "#a7adb8",
-                  "value": "30"
+                  "label": "Dry land / background (transparent)",
+                  "color": "transparent",
+                  "value": "16, 17, 100"
                 }
               ],
               "qualityNote": "2 NOAA VIIRS source tiles rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
@@ -1135,24 +1405,54 @@
               ],
               "legend": [
                 {
+                  "label": "Cloud cover",
+                  "color": "#c8c8c8",
+                  "value": "30"
+                },
+                {
+                  "label": "Snow cover",
+                  "color": "#ffffff",
+                  "value": "20"
+                },
+                {
+                  "label": "River/lake ice",
+                  "color": "#00ffff",
+                  "value": "27"
+                },
+                {
+                  "label": "Mixed ice/water or melting ice",
+                  "color": "#b400e6",
+                  "value": "38"
+                },
+                {
+                  "label": "Cloud or terrain shadow",
+                  "color": "#646464",
+                  "value": "50"
+                },
+                {
                   "label": "Normal open water",
-                  "color": "#2463eb",
+                  "color": "#0000ff",
                   "value": "99"
                 },
                 {
+                  "label": "Open water · fraction unavailable",
+                  "color": "#000064",
+                  "value": "15"
+                },
+                {
                   "label": "Lower flood fraction",
-                  "color": "#60dff5",
+                  "color": "#00ff00",
                   "value": "101–149"
                 },
                 {
                   "label": "Higher flood fraction",
-                  "color": "#ff493d",
+                  "color": "#ff9632",
                   "value": "150–200"
                 },
                 {
-                  "label": "Cloud / no observation",
-                  "color": "#a7adb8",
-                  "value": "30"
+                  "label": "Dry land / background (transparent)",
+                  "color": "transparent",
+                  "value": "16, 17, 100"
                 }
               ],
               "qualityNote": "1 NOAA VIIRS source tile rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
@@ -1237,24 +1537,54 @@
               ],
               "legend": [
                 {
+                  "label": "Cloud cover",
+                  "color": "#c8c8c8",
+                  "value": "30"
+                },
+                {
+                  "label": "Snow cover",
+                  "color": "#ffffff",
+                  "value": "20"
+                },
+                {
+                  "label": "River/lake ice",
+                  "color": "#00ffff",
+                  "value": "27"
+                },
+                {
+                  "label": "Mixed ice/water or melting ice",
+                  "color": "#b400e6",
+                  "value": "38"
+                },
+                {
+                  "label": "Cloud or terrain shadow",
+                  "color": "#646464",
+                  "value": "50"
+                },
+                {
                   "label": "Normal open water",
-                  "color": "#2463eb",
+                  "color": "#0000ff",
                   "value": "99"
                 },
                 {
+                  "label": "Open water · fraction unavailable",
+                  "color": "#000064",
+                  "value": "15"
+                },
+                {
                   "label": "Lower flood fraction",
-                  "color": "#60dff5",
+                  "color": "#00ff00",
                   "value": "101–149"
                 },
                 {
                   "label": "Higher flood fraction",
-                  "color": "#ff493d",
+                  "color": "#ff9632",
                   "value": "150–200"
                 },
                 {
-                  "label": "Cloud / no observation",
-                  "color": "#a7adb8",
-                  "value": "30"
+                  "label": "Dry land / background (transparent)",
+                  "color": "transparent",
+                  "value": "16, 17, 100"
                 }
               ],
               "qualityNote": "1 NOAA VIIRS source tile rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
@@ -1354,24 +1684,54 @@
               ],
               "legend": [
                 {
+                  "label": "Cloud cover",
+                  "color": "#c8c8c8",
+                  "value": "30"
+                },
+                {
+                  "label": "Snow cover",
+                  "color": "#ffffff",
+                  "value": "20"
+                },
+                {
+                  "label": "River/lake ice",
+                  "color": "#00ffff",
+                  "value": "27"
+                },
+                {
+                  "label": "Mixed ice/water or melting ice",
+                  "color": "#b400e6",
+                  "value": "38"
+                },
+                {
+                  "label": "Cloud or terrain shadow",
+                  "color": "#646464",
+                  "value": "50"
+                },
+                {
                   "label": "Normal open water",
-                  "color": "#2463eb",
+                  "color": "#0000ff",
                   "value": "99"
                 },
                 {
+                  "label": "Open water · fraction unavailable",
+                  "color": "#000064",
+                  "value": "15"
+                },
+                {
                   "label": "Lower flood fraction",
-                  "color": "#60dff5",
+                  "color": "#00ff00",
                   "value": "101–149"
                 },
                 {
                   "label": "Higher flood fraction",
-                  "color": "#ff493d",
+                  "color": "#ff9632",
                   "value": "150–200"
                 },
                 {
-                  "label": "Cloud / no observation",
-                  "color": "#a7adb8",
-                  "value": "30"
+                  "label": "Dry land / background (transparent)",
+                  "color": "transparent",
+                  "value": "16, 17, 100"
                 }
               ],
               "qualityNote": "1 NOAA VIIRS source tile rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
@@ -1456,24 +1816,54 @@
               ],
               "legend": [
                 {
+                  "label": "Cloud cover",
+                  "color": "#c8c8c8",
+                  "value": "30"
+                },
+                {
+                  "label": "Snow cover",
+                  "color": "#ffffff",
+                  "value": "20"
+                },
+                {
+                  "label": "River/lake ice",
+                  "color": "#00ffff",
+                  "value": "27"
+                },
+                {
+                  "label": "Mixed ice/water or melting ice",
+                  "color": "#b400e6",
+                  "value": "38"
+                },
+                {
+                  "label": "Cloud or terrain shadow",
+                  "color": "#646464",
+                  "value": "50"
+                },
+                {
                   "label": "Normal open water",
-                  "color": "#2463eb",
+                  "color": "#0000ff",
                   "value": "99"
                 },
                 {
+                  "label": "Open water · fraction unavailable",
+                  "color": "#000064",
+                  "value": "15"
+                },
+                {
                   "label": "Lower flood fraction",
-                  "color": "#60dff5",
+                  "color": "#00ff00",
                   "value": "101–149"
                 },
                 {
                   "label": "Higher flood fraction",
-                  "color": "#ff493d",
+                  "color": "#ff9632",
                   "value": "150–200"
                 },
                 {
-                  "label": "Cloud / no observation",
-                  "color": "#a7adb8",
-                  "value": "30"
+                  "label": "Dry land / background (transparent)",
+                  "color": "transparent",
+                  "value": "16, 17, 100"
                 }
               ],
               "qualityNote": "1 NOAA VIIRS source tile rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
@@ -1569,24 +1959,54 @@
               ],
               "legend": [
                 {
+                  "label": "Cloud cover",
+                  "color": "#c8c8c8",
+                  "value": "30"
+                },
+                {
+                  "label": "Snow cover",
+                  "color": "#ffffff",
+                  "value": "20"
+                },
+                {
+                  "label": "River/lake ice",
+                  "color": "#00ffff",
+                  "value": "27"
+                },
+                {
+                  "label": "Mixed ice/water or melting ice",
+                  "color": "#b400e6",
+                  "value": "38"
+                },
+                {
+                  "label": "Cloud or terrain shadow",
+                  "color": "#646464",
+                  "value": "50"
+                },
+                {
                   "label": "Normal open water",
-                  "color": "#2463eb",
+                  "color": "#0000ff",
                   "value": "99"
                 },
                 {
+                  "label": "Open water · fraction unavailable",
+                  "color": "#000064",
+                  "value": "15"
+                },
+                {
                   "label": "Lower flood fraction",
-                  "color": "#60dff5",
+                  "color": "#00ff00",
                   "value": "101–149"
                 },
                 {
                   "label": "Higher flood fraction",
-                  "color": "#ff493d",
+                  "color": "#ff9632",
                   "value": "150–200"
                 },
                 {
-                  "label": "Cloud / no observation",
-                  "color": "#a7adb8",
-                  "value": "30"
+                  "label": "Dry land / background (transparent)",
+                  "color": "transparent",
+                  "value": "16, 17, 100"
                 }
               ],
               "qualityNote": "1 NOAA VIIRS source tile rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
@@ -1716,24 +2136,54 @@
               ],
               "legend": [
                 {
+                  "label": "Cloud cover",
+                  "color": "#c8c8c8",
+                  "value": "30"
+                },
+                {
+                  "label": "Snow cover",
+                  "color": "#ffffff",
+                  "value": "20"
+                },
+                {
+                  "label": "River/lake ice",
+                  "color": "#00ffff",
+                  "value": "27"
+                },
+                {
+                  "label": "Mixed ice/water or melting ice",
+                  "color": "#b400e6",
+                  "value": "38"
+                },
+                {
+                  "label": "Cloud or terrain shadow",
+                  "color": "#646464",
+                  "value": "50"
+                },
+                {
                   "label": "Normal open water",
-                  "color": "#2463eb",
+                  "color": "#0000ff",
                   "value": "99"
                 },
                 {
+                  "label": "Open water · fraction unavailable",
+                  "color": "#000064",
+                  "value": "15"
+                },
+                {
                   "label": "Lower flood fraction",
-                  "color": "#60dff5",
+                  "color": "#00ff00",
                   "value": "101–149"
                 },
                 {
                   "label": "Higher flood fraction",
-                  "color": "#ff493d",
+                  "color": "#ff9632",
                   "value": "150–200"
                 },
                 {
-                  "label": "Cloud / no observation",
-                  "color": "#a7adb8",
-                  "value": "30"
+                  "label": "Dry land / background (transparent)",
+                  "color": "transparent",
+                  "value": "16, 17, 100"
                 }
               ],
               "qualityNote": "1 NOAA VIIRS source tile rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
@@ -1863,24 +2313,54 @@
               ],
               "legend": [
                 {
+                  "label": "Cloud cover",
+                  "color": "#c8c8c8",
+                  "value": "30"
+                },
+                {
+                  "label": "Snow cover",
+                  "color": "#ffffff",
+                  "value": "20"
+                },
+                {
+                  "label": "River/lake ice",
+                  "color": "#00ffff",
+                  "value": "27"
+                },
+                {
+                  "label": "Mixed ice/water or melting ice",
+                  "color": "#b400e6",
+                  "value": "38"
+                },
+                {
+                  "label": "Cloud or terrain shadow",
+                  "color": "#646464",
+                  "value": "50"
+                },
+                {
                   "label": "Normal open water",
-                  "color": "#2463eb",
+                  "color": "#0000ff",
                   "value": "99"
                 },
                 {
+                  "label": "Open water · fraction unavailable",
+                  "color": "#000064",
+                  "value": "15"
+                },
+                {
                   "label": "Lower flood fraction",
-                  "color": "#60dff5",
+                  "color": "#00ff00",
                   "value": "101–149"
                 },
                 {
                   "label": "Higher flood fraction",
-                  "color": "#ff493d",
+                  "color": "#ff9632",
                   "value": "150–200"
                 },
                 {
-                  "label": "Cloud / no observation",
-                  "color": "#a7adb8",
-                  "value": "30"
+                  "label": "Dry land / background (transparent)",
+                  "color": "transparent",
+                  "value": "16, 17, 100"
                 }
               ],
               "qualityNote": "1 NOAA VIIRS source tile rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
@@ -2010,24 +2490,54 @@
               ],
               "legend": [
                 {
+                  "label": "Cloud cover",
+                  "color": "#c8c8c8",
+                  "value": "30"
+                },
+                {
+                  "label": "Snow cover",
+                  "color": "#ffffff",
+                  "value": "20"
+                },
+                {
+                  "label": "River/lake ice",
+                  "color": "#00ffff",
+                  "value": "27"
+                },
+                {
+                  "label": "Mixed ice/water or melting ice",
+                  "color": "#b400e6",
+                  "value": "38"
+                },
+                {
+                  "label": "Cloud or terrain shadow",
+                  "color": "#646464",
+                  "value": "50"
+                },
+                {
                   "label": "Normal open water",
-                  "color": "#2463eb",
+                  "color": "#0000ff",
                   "value": "99"
                 },
                 {
+                  "label": "Open water · fraction unavailable",
+                  "color": "#000064",
+                  "value": "15"
+                },
+                {
                   "label": "Lower flood fraction",
-                  "color": "#60dff5",
+                  "color": "#00ff00",
                   "value": "101–149"
                 },
                 {
                   "label": "Higher flood fraction",
-                  "color": "#ff493d",
+                  "color": "#ff9632",
                   "value": "150–200"
                 },
                 {
-                  "label": "Cloud / no observation",
-                  "color": "#a7adb8",
-                  "value": "30"
+                  "label": "Dry land / background (transparent)",
+                  "color": "transparent",
+                  "value": "16, 17, 100"
                 }
               ],
               "qualityNote": "1 NOAA VIIRS source tile rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
@@ -2294,24 +2804,54 @@
               ],
               "legend": [
                 {
+                  "label": "Cloud cover",
+                  "color": "#c8c8c8",
+                  "value": "30"
+                },
+                {
+                  "label": "Snow cover",
+                  "color": "#ffffff",
+                  "value": "20"
+                },
+                {
+                  "label": "River/lake ice",
+                  "color": "#00ffff",
+                  "value": "27"
+                },
+                {
+                  "label": "Mixed ice/water or melting ice",
+                  "color": "#b400e6",
+                  "value": "38"
+                },
+                {
+                  "label": "Cloud or terrain shadow",
+                  "color": "#646464",
+                  "value": "50"
+                },
+                {
                   "label": "Normal open water",
-                  "color": "#2463eb",
+                  "color": "#0000ff",
                   "value": "99"
                 },
                 {
+                  "label": "Open water · fraction unavailable",
+                  "color": "#000064",
+                  "value": "15"
+                },
+                {
                   "label": "Lower flood fraction",
-                  "color": "#60dff5",
+                  "color": "#00ff00",
                   "value": "101–149"
                 },
                 {
                   "label": "Higher flood fraction",
-                  "color": "#ff493d",
+                  "color": "#ff9632",
                   "value": "150–200"
                 },
                 {
-                  "label": "Cloud / no observation",
-                  "color": "#a7adb8",
-                  "value": "30"
+                  "label": "Dry land / background (transparent)",
+                  "color": "transparent",
+                  "value": "16, 17, 100"
                 }
               ],
               "qualityNote": "1 NOAA VIIRS source tile rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
@@ -2354,24 +2894,54 @@
               ],
               "legend": [
                 {
+                  "label": "Cloud cover",
+                  "color": "#c8c8c8",
+                  "value": "30"
+                },
+                {
+                  "label": "Snow cover",
+                  "color": "#ffffff",
+                  "value": "20"
+                },
+                {
+                  "label": "River/lake ice",
+                  "color": "#00ffff",
+                  "value": "27"
+                },
+                {
+                  "label": "Mixed ice/water or melting ice",
+                  "color": "#b400e6",
+                  "value": "38"
+                },
+                {
+                  "label": "Cloud or terrain shadow",
+                  "color": "#646464",
+                  "value": "50"
+                },
+                {
                   "label": "Normal open water",
-                  "color": "#2463eb",
+                  "color": "#0000ff",
                   "value": "99"
                 },
                 {
+                  "label": "Open water · fraction unavailable",
+                  "color": "#000064",
+                  "value": "15"
+                },
+                {
                   "label": "Lower flood fraction",
-                  "color": "#60dff5",
+                  "color": "#00ff00",
                   "value": "101–149"
                 },
                 {
                   "label": "Higher flood fraction",
-                  "color": "#ff493d",
+                  "color": "#ff9632",
                   "value": "150–200"
                 },
                 {
-                  "label": "Cloud / no observation",
-                  "color": "#a7adb8",
-                  "value": "30"
+                  "label": "Dry land / background (transparent)",
+                  "color": "transparent",
+                  "value": "16, 17, 100"
                 }
               ],
               "qualityNote": "1 NOAA VIIRS source tile rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
@@ -2501,24 +3071,54 @@
               ],
               "legend": [
                 {
+                  "label": "Cloud cover",
+                  "color": "#c8c8c8",
+                  "value": "30"
+                },
+                {
+                  "label": "Snow cover",
+                  "color": "#ffffff",
+                  "value": "20"
+                },
+                {
+                  "label": "River/lake ice",
+                  "color": "#00ffff",
+                  "value": "27"
+                },
+                {
+                  "label": "Mixed ice/water or melting ice",
+                  "color": "#b400e6",
+                  "value": "38"
+                },
+                {
+                  "label": "Cloud or terrain shadow",
+                  "color": "#646464",
+                  "value": "50"
+                },
+                {
                   "label": "Normal open water",
-                  "color": "#2463eb",
+                  "color": "#0000ff",
                   "value": "99"
                 },
                 {
+                  "label": "Open water · fraction unavailable",
+                  "color": "#000064",
+                  "value": "15"
+                },
+                {
                   "label": "Lower flood fraction",
-                  "color": "#60dff5",
+                  "color": "#00ff00",
                   "value": "101–149"
                 },
                 {
                   "label": "Higher flood fraction",
-                  "color": "#ff493d",
+                  "color": "#ff9632",
                   "value": "150–200"
                 },
                 {
-                  "label": "Cloud / no observation",
-                  "color": "#a7adb8",
-                  "value": "30"
+                  "label": "Dry land / background (transparent)",
+                  "color": "transparent",
+                  "value": "16, 17, 100"
                 }
               ],
               "qualityNote": "1 NOAA VIIRS source tile rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
@@ -2623,24 +3223,54 @@
               ],
               "legend": [
                 {
+                  "label": "Cloud cover",
+                  "color": "#c8c8c8",
+                  "value": "30"
+                },
+                {
+                  "label": "Snow cover",
+                  "color": "#ffffff",
+                  "value": "20"
+                },
+                {
+                  "label": "River/lake ice",
+                  "color": "#00ffff",
+                  "value": "27"
+                },
+                {
+                  "label": "Mixed ice/water or melting ice",
+                  "color": "#b400e6",
+                  "value": "38"
+                },
+                {
+                  "label": "Cloud or terrain shadow",
+                  "color": "#646464",
+                  "value": "50"
+                },
+                {
                   "label": "Normal open water",
-                  "color": "#2463eb",
+                  "color": "#0000ff",
                   "value": "99"
                 },
                 {
+                  "label": "Open water · fraction unavailable",
+                  "color": "#000064",
+                  "value": "15"
+                },
+                {
                   "label": "Lower flood fraction",
-                  "color": "#60dff5",
+                  "color": "#00ff00",
                   "value": "101–149"
                 },
                 {
                   "label": "Higher flood fraction",
-                  "color": "#ff493d",
+                  "color": "#ff9632",
                   "value": "150–200"
                 },
                 {
-                  "label": "Cloud / no observation",
-                  "color": "#a7adb8",
-                  "value": "30"
+                  "label": "Dry land / background (transparent)",
+                  "color": "transparent",
+                  "value": "16, 17, 100"
                 }
               ],
               "qualityNote": "1 NOAA VIIRS source tile rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
@@ -2736,24 +3366,54 @@
               ],
               "legend": [
                 {
+                  "label": "Cloud cover",
+                  "color": "#c8c8c8",
+                  "value": "30"
+                },
+                {
+                  "label": "Snow cover",
+                  "color": "#ffffff",
+                  "value": "20"
+                },
+                {
+                  "label": "River/lake ice",
+                  "color": "#00ffff",
+                  "value": "27"
+                },
+                {
+                  "label": "Mixed ice/water or melting ice",
+                  "color": "#b400e6",
+                  "value": "38"
+                },
+                {
+                  "label": "Cloud or terrain shadow",
+                  "color": "#646464",
+                  "value": "50"
+                },
+                {
                   "label": "Normal open water",
-                  "color": "#2463eb",
+                  "color": "#0000ff",
                   "value": "99"
                 },
                 {
+                  "label": "Open water · fraction unavailable",
+                  "color": "#000064",
+                  "value": "15"
+                },
+                {
                   "label": "Lower flood fraction",
-                  "color": "#60dff5",
+                  "color": "#00ff00",
                   "value": "101–149"
                 },
                 {
                   "label": "Higher flood fraction",
-                  "color": "#ff493d",
+                  "color": "#ff9632",
                   "value": "150–200"
                 },
                 {
-                  "label": "Cloud / no observation",
-                  "color": "#a7adb8",
-                  "value": "30"
+                  "label": "Dry land / background (transparent)",
+                  "color": "transparent",
+                  "value": "16, 17, 100"
                 }
               ],
               "qualityNote": "1 NOAA VIIRS source tile rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
@@ -2796,24 +3456,54 @@
               ],
               "legend": [
                 {
+                  "label": "Cloud cover",
+                  "color": "#c8c8c8",
+                  "value": "30"
+                },
+                {
+                  "label": "Snow cover",
+                  "color": "#ffffff",
+                  "value": "20"
+                },
+                {
+                  "label": "River/lake ice",
+                  "color": "#00ffff",
+                  "value": "27"
+                },
+                {
+                  "label": "Mixed ice/water or melting ice",
+                  "color": "#b400e6",
+                  "value": "38"
+                },
+                {
+                  "label": "Cloud or terrain shadow",
+                  "color": "#646464",
+                  "value": "50"
+                },
+                {
                   "label": "Normal open water",
-                  "color": "#2463eb",
+                  "color": "#0000ff",
                   "value": "99"
                 },
                 {
+                  "label": "Open water · fraction unavailable",
+                  "color": "#000064",
+                  "value": "15"
+                },
+                {
                   "label": "Lower flood fraction",
-                  "color": "#60dff5",
+                  "color": "#00ff00",
                   "value": "101–149"
                 },
                 {
                   "label": "Higher flood fraction",
-                  "color": "#ff493d",
+                  "color": "#ff9632",
                   "value": "150–200"
                 },
                 {
-                  "label": "Cloud / no observation",
-                  "color": "#a7adb8",
-                  "value": "30"
+                  "label": "Dry land / background (transparent)",
+                  "color": "transparent",
+                  "value": "16, 17, 100"
                 }
               ],
               "qualityNote": "1 NOAA VIIRS source tile rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
@@ -2856,24 +3546,54 @@
               ],
               "legend": [
                 {
+                  "label": "Cloud cover",
+                  "color": "#c8c8c8",
+                  "value": "30"
+                },
+                {
+                  "label": "Snow cover",
+                  "color": "#ffffff",
+                  "value": "20"
+                },
+                {
+                  "label": "River/lake ice",
+                  "color": "#00ffff",
+                  "value": "27"
+                },
+                {
+                  "label": "Mixed ice/water or melting ice",
+                  "color": "#b400e6",
+                  "value": "38"
+                },
+                {
+                  "label": "Cloud or terrain shadow",
+                  "color": "#646464",
+                  "value": "50"
+                },
+                {
                   "label": "Normal open water",
-                  "color": "#2463eb",
+                  "color": "#0000ff",
                   "value": "99"
                 },
                 {
+                  "label": "Open water · fraction unavailable",
+                  "color": "#000064",
+                  "value": "15"
+                },
+                {
                   "label": "Lower flood fraction",
-                  "color": "#60dff5",
+                  "color": "#00ff00",
                   "value": "101–149"
                 },
                 {
                   "label": "Higher flood fraction",
-                  "color": "#ff493d",
+                  "color": "#ff9632",
                   "value": "150–200"
                 },
                 {
-                  "label": "Cloud / no observation",
-                  "color": "#a7adb8",
-                  "value": "30"
+                  "label": "Dry land / background (transparent)",
+                  "color": "transparent",
+                  "value": "16, 17, 100"
                 }
               ],
               "qualityNote": "1 NOAA VIIRS source tile rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
@@ -3003,24 +3723,54 @@
               ],
               "legend": [
                 {
+                  "label": "Cloud cover",
+                  "color": "#c8c8c8",
+                  "value": "30"
+                },
+                {
+                  "label": "Snow cover",
+                  "color": "#ffffff",
+                  "value": "20"
+                },
+                {
+                  "label": "River/lake ice",
+                  "color": "#00ffff",
+                  "value": "27"
+                },
+                {
+                  "label": "Mixed ice/water or melting ice",
+                  "color": "#b400e6",
+                  "value": "38"
+                },
+                {
+                  "label": "Cloud or terrain shadow",
+                  "color": "#646464",
+                  "value": "50"
+                },
+                {
                   "label": "Normal open water",
-                  "color": "#2463eb",
+                  "color": "#0000ff",
                   "value": "99"
                 },
                 {
+                  "label": "Open water · fraction unavailable",
+                  "color": "#000064",
+                  "value": "15"
+                },
+                {
                   "label": "Lower flood fraction",
-                  "color": "#60dff5",
+                  "color": "#00ff00",
                   "value": "101–149"
                 },
                 {
                   "label": "Higher flood fraction",
-                  "color": "#ff493d",
+                  "color": "#ff9632",
                   "value": "150–200"
                 },
                 {
-                  "label": "Cloud / no observation",
-                  "color": "#a7adb8",
-                  "value": "30"
+                  "label": "Dry land / background (transparent)",
+                  "color": "transparent",
+                  "value": "16, 17, 100"
                 }
               ],
               "qualityNote": "1 NOAA VIIRS source tile rendered for this event area. Clouds, terrain, and mixed pixels remain visible limitations."
@@ -3267,24 +4017,54 @@
               ],
               "legend": [
                 {
+                  "label": "Cloud cover",
+                  "color": "#c8c8c8",
+                  "value": "30"
+                },
+                {
+                  "label": "Snow cover",
+                  "color": "#ffffff",
+                  "value": "20"
+                },
+                {
+                  "label": "River/lake ice",
+                  "color": "#00ffff",
+                  "value": "27"
+                },
+                {
+                  "label": "Mixed ice/water or melting ice",
+                  "color": "#b400e6",
+                  "value": "38"
+                },
+                {
+                  "label": "Cloud or terrain shadow",
+                  "color": "#646464",
+                  "value": "50"
+                },
+                {
                   "label": "Normal open water",
-                  "color": "#2463eb",
+                  "color": "#0000ff",
                   "value": "99"
                 },
                 {
+                  "label": "Open water · fraction unavailable",
+                  "color": "#000064",
+                  "value": "15"
+                },
+                {
                   "label": "Lower flood fraction",
-                  "color": "#60dff5",
+                  "color": "#00ff00",
                   "value": "101–149"
                 },
                 {
                   "label": "Higher flood fraction",
-                  "color": "#ff493d",
+                  "color": "#ff9632",
                   "value": "150–200"
                 },
                 {
-                  "label": "Flood · fraction unavailable",
-                  "color": "#a832d2",
-                  "value": "15"
+                  "label": "Dry land / background (transparent)",
+                  "color": "transparent",
+                  "value": "16, 17, 100"
                 }
               ],
               "qualityNote": "Daily optical composite; clouds, snow, terrain shadow, and mixed pixels can obscure or mimic flooding."
@@ -3370,24 +4150,54 @@
               ],
               "legend": [
                 {
+                  "label": "Cloud cover",
+                  "color": "#c8c8c8",
+                  "value": "30"
+                },
+                {
+                  "label": "Snow cover",
+                  "color": "#ffffff",
+                  "value": "20"
+                },
+                {
+                  "label": "River/lake ice",
+                  "color": "#00ffff",
+                  "value": "27"
+                },
+                {
+                  "label": "Mixed ice/water or melting ice",
+                  "color": "#b400e6",
+                  "value": "38"
+                },
+                {
+                  "label": "Cloud or terrain shadow",
+                  "color": "#646464",
+                  "value": "50"
+                },
+                {
                   "label": "Normal open water",
-                  "color": "#2463eb",
+                  "color": "#0000ff",
                   "value": "99"
                 },
                 {
+                  "label": "Open water · fraction unavailable",
+                  "color": "#000064",
+                  "value": "15"
+                },
+                {
                   "label": "Lower flood fraction",
-                  "color": "#60dff5",
+                  "color": "#00ff00",
                   "value": "101–149"
                 },
                 {
                   "label": "Higher flood fraction",
-                  "color": "#ff493d",
+                  "color": "#ff9632",
                   "value": "150–200"
                 },
                 {
-                  "label": "Flood · fraction unavailable",
-                  "color": "#a832d2",
-                  "value": "15"
+                  "label": "Dry land / background (transparent)",
+                  "color": "transparent",
+                  "value": "16, 17, 100"
                 }
               ],
               "qualityNote": "Daily optical composite; clouds, snow, terrain shadow, and mixed pixels can obscure or mimic flooding."
@@ -3405,6 +4215,450 @@
           "kind": "official"
         }
       ]
+    },
+    {
+      "id": "yukon-2026",
+      "name": "Downstream Yukon River",
+      "country": "United States",
+      "region": "Alaska",
+      "status": "archive",
+      "severity": "unknown",
+      "source": "SIENA / NOAA JPSS",
+      "sourceUrl": "https://drive.google.com/drive/folders/1FOCIJxbiSSTJyViNOcZHk8pth8aN6kRA",
+      "updatedAt": "2026-06-26T03:04:29Z",
+      "startDate": "2026-06-23",
+      "endDate": "2026-06-25",
+      "bounds": [
+        -162,
+        61.5,
+        -159,
+        63.5
+      ],
+      "center": [
+        62.3,
+        -160.5
+      ],
+      "zoom": 8,
+      "summary": "June 23–25 test event along the lower Yukon near Russian Mission and Holy Cross, comparing SIENA Sentinel-1 SAR with NOAA VIIRS daily composites.",
+      "caveat": "The mapped window covers part of the lower Yukon, not the entire river or delta. SAR coverage is partial and available here on June 24 only. Clouds and ice can limit VIIRS interpretation; these classifications are not validated damage or emergency assessments.",
+      "zones": [
+        {
+          "id": "russian-mission",
+          "name": "Russian Mission",
+          "description": "Lower Yukon floodplain",
+          "center": [
+            61.785,
+            -161.32
+          ],
+          "zoom": 10,
+          "keywords": [
+            "Yukon River"
+          ]
+        },
+        {
+          "id": "holy-cross",
+          "name": "Holy Cross",
+          "description": "Yukon and Innoko river confluence",
+          "center": [
+            62.2,
+            -159.77
+          ],
+          "zoom": 10,
+          "keywords": [
+            "Innoko"
+          ]
+        }
+      ],
+      "dates": [
+        {
+          "date": "2026-06-23",
+          "label": "VIIRS composite; no overlapping SAR scene",
+          "observations": {
+            "sar": {
+              "id": "yukon-2026-siena-2026-06-23",
+              "product": "sar",
+              "provider": "siena",
+              "label": "SIENA Sentinel-1 SAR",
+              "resolutionMeters": 30,
+              "status": "unavailable",
+              "bounds": [
+                -162,
+                61.5,
+                -159,
+                63.5
+              ],
+              "acquiredAt": null,
+              "sourceUrl": "https://drive.google.com/file/d/1Gj2fWp5dXAdHP8mRkvwcOzBC1m9pmx2I/view",
+              "sourceOwned": false,
+              "layers": [],
+              "legend": [
+                {
+                  "label": "Reference water",
+                  "color": "#2251ff",
+                  "value": "reference"
+                },
+                {
+                  "label": "Observed flood extent",
+                  "color": "#ff334f",
+                  "value": "flood"
+                }
+              ],
+              "qualityNote": "No SAR scene intersects this lower-Yukon window in the supplied 2026-06-23 archive."
+            },
+            "viirs": {
+              "id": "yukon-2026-viirs-2026-06-23",
+              "product": "viirs",
+              "provider": "viirs",
+              "label": "NOAA/JPSS VIIRS 1-day composite",
+              "resolutionMeters": 375,
+              "status": "available",
+              "bounds": [
+                -162,
+                61.5,
+                -159,
+                63.5
+              ],
+              "acquiredAt": "2026-06-23T00:05:10Z",
+              "periodEnd": "2026-06-23T23:51:55Z",
+              "sourceUrl": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/06/23/VIIRS-Flood-1day-GLB002_v2r1_blend_s202606230005109_e202606232351558_c202606240304378.tif",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "image",
+                  "url": "data/previews/yukon-2026-06-23-viirs.png",
+                  "bounds": [
+                    -162,
+                    61.5,
+                    -159,
+                    63.5
+                  ],
+                  "attribution": "NOAA/JPSS VIIRS"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Cloud cover",
+                  "color": "#c8c8c8",
+                  "value": "30"
+                },
+                {
+                  "label": "Snow cover",
+                  "color": "#ffffff",
+                  "value": "20"
+                },
+                {
+                  "label": "River/lake ice",
+                  "color": "#00ffff",
+                  "value": "27"
+                },
+                {
+                  "label": "Mixed ice/water or melting ice",
+                  "color": "#b400e6",
+                  "value": "38"
+                },
+                {
+                  "label": "Cloud or terrain shadow",
+                  "color": "#646464",
+                  "value": "50"
+                },
+                {
+                  "label": "Normal open water",
+                  "color": "#0000ff",
+                  "value": "99"
+                },
+                {
+                  "label": "Open water · fraction unavailable",
+                  "color": "#000064",
+                  "value": "15"
+                },
+                {
+                  "label": "Lower flood fraction",
+                  "color": "#00ff00",
+                  "value": "101–149"
+                },
+                {
+                  "label": "Higher flood fraction",
+                  "color": "#ff9632",
+                  "value": "150–200"
+                },
+                {
+                  "label": "Dry land / background (transparent)",
+                  "color": "transparent",
+                  "value": "16, 17, 100"
+                }
+              ],
+              "qualityNote": "GLB002 daily composite. Gray clouds obscure the optical view; white snow, cyan ice, and purple mixed ice/water remain visible. Only dry land/background and missing data are transparent."
+            }
+          }
+        },
+        {
+          "date": "2026-06-24",
+          "label": "Paired SAR and VIIRS observations",
+          "observations": {
+            "sar": {
+              "id": "yukon-2026-siena-2026-06-24",
+              "product": "sar",
+              "provider": "siena",
+              "label": "SIENA Sentinel-1 SAR",
+              "resolutionMeters": 30,
+              "status": "available",
+              "bounds": [
+                -162,
+                61.5,
+                -159,
+                63.5
+              ],
+              "acquiredAt": "2026-06-24T04:08:53Z",
+              "periodEnd": "2026-06-24T04:09:43Z",
+              "sourceUrl": "https://drive.google.com/file/d/1y0twOJycSWBqouwSvs1OktlfwZVSzv3e/view",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "image",
+                  "url": "data/previews/yukon-2026-06-24-siena-1.png",
+                  "bounds": [
+                    -162,
+                    61.5,
+                    -159,
+                    63.5
+                  ],
+                  "attribution": "SIENA / Copernicus Sentinel-1"
+                },
+                {
+                  "kind": "image",
+                  "url": "data/previews/yukon-2026-06-24-siena-2.png",
+                  "bounds": [
+                    -162,
+                    61.5,
+                    -159,
+                    63.5
+                  ],
+                  "attribution": "SIENA / Copernicus Sentinel-1"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Reference water",
+                  "color": "#2251ff",
+                  "value": "reference"
+                },
+                {
+                  "label": "Observed flood extent",
+                  "color": "#ff334f",
+                  "value": "flood"
+                }
+              ],
+              "qualityNote": "Two intersecting Sentinel-1D scenes; partial coverage of this lower-Yukon window. Acquisition: 04:08:53–04:09:43 UTC."
+            },
+            "viirs": {
+              "id": "yukon-2026-viirs-2026-06-24",
+              "product": "viirs",
+              "provider": "viirs",
+              "label": "NOAA/JPSS VIIRS 1-day composite",
+              "resolutionMeters": 375,
+              "status": "available",
+              "bounds": [
+                -162,
+                61.5,
+                -159,
+                63.5
+              ],
+              "acquiredAt": "2026-06-24T00:33:10Z",
+              "periodEnd": "2026-06-24T23:32:58Z",
+              "sourceUrl": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/06/24/VIIRS-Flood-1day-GLB002_v2r1_blend_s202606240033106_e202606242332589_c202606250304300.tif",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "image",
+                  "url": "data/previews/yukon-2026-06-24-viirs.png",
+                  "bounds": [
+                    -162,
+                    61.5,
+                    -159,
+                    63.5
+                  ],
+                  "attribution": "NOAA/JPSS VIIRS"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Cloud cover",
+                  "color": "#c8c8c8",
+                  "value": "30"
+                },
+                {
+                  "label": "Snow cover",
+                  "color": "#ffffff",
+                  "value": "20"
+                },
+                {
+                  "label": "River/lake ice",
+                  "color": "#00ffff",
+                  "value": "27"
+                },
+                {
+                  "label": "Mixed ice/water or melting ice",
+                  "color": "#b400e6",
+                  "value": "38"
+                },
+                {
+                  "label": "Cloud or terrain shadow",
+                  "color": "#646464",
+                  "value": "50"
+                },
+                {
+                  "label": "Normal open water",
+                  "color": "#0000ff",
+                  "value": "99"
+                },
+                {
+                  "label": "Open water · fraction unavailable",
+                  "color": "#000064",
+                  "value": "15"
+                },
+                {
+                  "label": "Lower flood fraction",
+                  "color": "#00ff00",
+                  "value": "101–149"
+                },
+                {
+                  "label": "Higher flood fraction",
+                  "color": "#ff9632",
+                  "value": "150–200"
+                },
+                {
+                  "label": "Dry land / background (transparent)",
+                  "color": "transparent",
+                  "value": "16, 17, 100"
+                }
+              ],
+              "qualityNote": "GLB002 daily composite. Gray clouds obscure the optical view; white snow, cyan ice, and purple mixed ice/water remain visible. Only dry land/background and missing data are transparent."
+            }
+          }
+        },
+        {
+          "date": "2026-06-25",
+          "label": "VIIRS composite; no overlapping SAR scene",
+          "observations": {
+            "sar": {
+              "id": "yukon-2026-siena-2026-06-25",
+              "product": "sar",
+              "provider": "siena",
+              "label": "SIENA Sentinel-1 SAR",
+              "resolutionMeters": 30,
+              "status": "unavailable",
+              "bounds": [
+                -162,
+                61.5,
+                -159,
+                63.5
+              ],
+              "acquiredAt": null,
+              "sourceUrl": "https://drive.google.com/file/d/1pQfvkGk2zanK4z8A0PxbY6OIGyOvjCmj/view",
+              "sourceOwned": false,
+              "layers": [],
+              "legend": [
+                {
+                  "label": "Reference water",
+                  "color": "#2251ff",
+                  "value": "reference"
+                },
+                {
+                  "label": "Observed flood extent",
+                  "color": "#ff334f",
+                  "value": "flood"
+                }
+              ],
+              "qualityNote": "No SAR scene intersects this lower-Yukon window in the supplied 2026-06-25 archive."
+            },
+            "viirs": {
+              "id": "yukon-2026-viirs-2026-06-25",
+              "product": "viirs",
+              "provider": "viirs",
+              "label": "NOAA/JPSS VIIRS 1-day composite",
+              "resolutionMeters": 375,
+              "status": "available",
+              "bounds": [
+                -162,
+                61.5,
+                -159,
+                63.5
+              ],
+              "acquiredAt": "2026-06-25T00:14:17Z",
+              "periodEnd": "2026-06-26T00:01:00Z",
+              "sourceUrl": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/06/25/VIIRS-Flood-1day-GLB002_v2r1_blend_s202606250014170_e202606260001004_c202606260304290.tif",
+              "sourceOwned": false,
+              "layers": [
+                {
+                  "kind": "image",
+                  "url": "data/previews/yukon-2026-06-25-viirs.png",
+                  "bounds": [
+                    -162,
+                    61.5,
+                    -159,
+                    63.5
+                  ],
+                  "attribution": "NOAA/JPSS VIIRS"
+                }
+              ],
+              "legend": [
+                {
+                  "label": "Cloud cover",
+                  "color": "#c8c8c8",
+                  "value": "30"
+                },
+                {
+                  "label": "Snow cover",
+                  "color": "#ffffff",
+                  "value": "20"
+                },
+                {
+                  "label": "River/lake ice",
+                  "color": "#00ffff",
+                  "value": "27"
+                },
+                {
+                  "label": "Mixed ice/water or melting ice",
+                  "color": "#b400e6",
+                  "value": "38"
+                },
+                {
+                  "label": "Cloud or terrain shadow",
+                  "color": "#646464",
+                  "value": "50"
+                },
+                {
+                  "label": "Normal open water",
+                  "color": "#0000ff",
+                  "value": "99"
+                },
+                {
+                  "label": "Open water · fraction unavailable",
+                  "color": "#000064",
+                  "value": "15"
+                },
+                {
+                  "label": "Lower flood fraction",
+                  "color": "#00ff00",
+                  "value": "101–149"
+                },
+                {
+                  "label": "Higher flood fraction",
+                  "color": "#ff9632",
+                  "value": "150–200"
+                },
+                {
+                  "label": "Dry land / background (transparent)",
+                  "color": "transparent",
+                  "value": "16, 17, 100"
+                }
+              ],
+              "qualityNote": "GLB002 daily composite. Gray clouds obscure the optical view; white snow, cyan ice, and purple mixed ice/water remain visible. Only dry land/background and missing data are transparent."
+            }
+          }
+        }
+      ],
+      "news": []
     }
   ]
 }

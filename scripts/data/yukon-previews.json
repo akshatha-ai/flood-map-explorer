@@ -1,0 +1,104 @@
+[
+  {
+    "date": "2026-06-23",
+    "source": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/06/23/VIIRS-Flood-1day-GLB002_v2r1_blend_s202606230005109_e202606232351558_c202606240304378.tif",
+    "product": "viirs",
+    "geographicBounds": [
+      -165,
+      60,
+      -150,
+      75
+    ],
+    "displayBounds": [
+      -162,
+      61.5,
+      -159,
+      63.5
+    ],
+    "width": 1500,
+    "height": 2100,
+    "output": "public/data/previews/yukon-2026-06-23-viirs.png"
+  },
+  {
+    "date": "2026-06-24",
+    "source": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/06/24/VIIRS-Flood-1day-GLB002_v2r1_blend_s202606240033106_e202606242332589_c202606250304300.tif",
+    "product": "viirs",
+    "geographicBounds": [
+      -165,
+      60,
+      -150,
+      75
+    ],
+    "displayBounds": [
+      -162,
+      61.5,
+      -159,
+      63.5
+    ],
+    "width": 1500,
+    "height": 2100,
+    "output": "public/data/previews/yukon-2026-06-24-viirs.png"
+  },
+  {
+    "date": "2026-06-25",
+    "source": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/06/25/VIIRS-Flood-1day-GLB002_v2r1_blend_s202606250014170_e202606260001004_c202606260304290.tif",
+    "product": "viirs",
+    "geographicBounds": [
+      -165,
+      60,
+      -150,
+      75
+    ],
+    "displayBounds": [
+      -162,
+      61.5,
+      -159,
+      63.5
+    ],
+    "width": 1500,
+    "height": 2100,
+    "output": "public/data/previews/yukon-2026-06-25-viirs.png"
+  },
+  {
+    "date": "2026-06-24",
+    "product": "siena",
+    "source": "https://drive.usercontent.google.com/download?id=1y0twOJycSWBqouwSvs1OktlfwZVSzv3e&export=download&confirm=t",
+    "signature": "S1D_IW_GRDH_1SDV_20260624T040853_20260624T040918_003373_005EDD_9341_sigma0_vv_30m",
+    "geographicBounds": [
+      -160.8041187438975,
+      60.66588951761541,
+      -155.34416472179856,
+      62.660080375450846
+    ],
+    "displayBounds": [
+      -162,
+      61.5,
+      -159,
+      63.5
+    ],
+    "width": 6000,
+    "height": 8000,
+    "output": "public/data/previews/yukon-2026-06-24-siena-1.png"
+  },
+  {
+    "date": "2026-06-24",
+    "product": "siena",
+    "source": "https://drive.usercontent.google.com/download?id=1y0twOJycSWBqouwSvs1OktlfwZVSzv3e&export=download&confirm=t",
+    "signature": "S1D_IW_GRDH_1SDV_20260624T040918_20260624T040943_003373_005EDD_B2A7_sigma0_vv_30m",
+    "geographicBounds": [
+      -161.64596416444454,
+      62.16841417661624,
+      -155.84225083680977,
+      64.13533749686958
+    ],
+    "displayBounds": [
+      -162,
+      61.5,
+      -159,
+      63.5
+    ],
+    "width": 6000,
+    "height": 8000,
+    "output": "public/data/previews/yukon-2026-06-24-siena-2.png"
+  }
+]

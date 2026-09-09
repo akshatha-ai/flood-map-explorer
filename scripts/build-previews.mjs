@@ -141,8 +141,8 @@ async function download(url, path) {
 }
 
 async function openSiena(product) {
-  const zipPath = `${temporaryDirectory}/${product.date}.zip`;
-  await download(product.source, zipPath);
+  const zipPath = product.localArchive ?? `${temporaryDirectory}/${product.date}.zip`;
+  if (!product.localArchive) await download(product.source, zipPath);
   const archive = await unzipper.Open.file(zipPath);
   const entry = archive.files.find(
     (candidate) =>
@@ -158,7 +158,7 @@ async function openSiena(product) {
 
 async function openProduct(product) {
   if (product.product === "siena") return openSiena(product);
-  const tiffPath = `${temporaryDirectory}/${product.date}-viirs.tif`;
+  const tiffPath = `${temporaryDirectory}/${product.output.split("/").pop()}.tif`;
   await download(product.source, tiffPath);
   const tiff = await fromFile(tiffPath);
   return { tiff, cleanup: () => rm(tiffPath, { force: true }) };
@@ -247,6 +247,7 @@ async function render(product) {
       output: product.output.replace(/^public\//, ""),
       bounds: areaBounds,
       floodPixels,
+      ...(product.product === "viirs" ? { colorReference: "data/reference/VIIRs_375_tile_color.clr", transparentClasses: [0, 1, 16, 17, 100, 255] } : {}),
       width,
       height,
       projection: "EPSG:3857",
@@ -272,6 +273,9 @@ if (!Array.isArray(products) || products.length === 0) {
   throw new Error("Preview configuration must contain at least one product.");
 }
 await mkdir(temporaryDirectory, { recursive: true });
+let previousPreviews = [];
+try { previousPreviews = JSON.parse(await readFile(resolve(root, "public/data/previews/index.json"), "utf8")).previews ?? []; }
+catch (error) { if (error.code !== "ENOENT") throw error; }
 const generated = [];
 for (const product of products) generated.push(await render(product));
 const indexPath = resolve(root, "public/data/previews/index.json");
@@ -279,7 +283,7 @@ await mkdir(dirname(indexPath), { recursive: true });
 await writeFile(
   indexPath,
   `${JSON.stringify(
-    { generatedAt: new Date().toISOString(), previews: generated },
+    { generatedAt: new Date().toISOString(), previews: [...previousPreviews.filter((old) => !generated.some((item) => item.output === old.output)), ...generated] },
     null,
     2,
   )}\n`,

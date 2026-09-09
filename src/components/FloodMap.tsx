@@ -51,16 +51,17 @@ function productSubtitle(product: ProductKey, observation?: Observation) {
 
 function ProductMiniLegend({ observation }: { observation?: Observation }) {
   if (!observation) return null
-  return (
-    <div className="map-mini-legend" aria-label={`${observation.label} legend`}>
-      {observation.legend.map((item) => (
-        <span key={`${item.label}-${item.value}`}>
-          <i style={{ background: item.color }} />
-          {item.label}
-        </span>
-      ))}
-    </div>
-  )
+  const items = observation.legend.map((item) => (
+    <span key={`${item.label}-${item.value}`}>
+      <i style={{ background: item.color }} />{item.label}
+    </span>
+  ))
+  return observation.product === 'viirs' ? (
+    <details className="map-mini-legend expandable-legend" aria-label={`${observation.label} legend`}>
+      <summary>VIIRS class legend</summary><div>{items}</div>
+    </details>
+  ) : <div className="map-mini-legend" aria-label={`${observation.label} legend`}>{items}</div>
+
 }
 
 async function addObservationLayers(
@@ -135,7 +136,7 @@ export function FloodMap({ event, entry, focus, research, active = true }: Flood
   >({ sar: '', viirs: '' })
   const [opacity, setOpacity] = useState<Record<ProductKey, number>>({
     sar: 0.9,
-    viirs: 0.9,
+    viirs: 1,
   })
   const opacityRef = useRef(opacity)
   useEffect(() => { opacityRef.current = opacity }, [opacity])
@@ -371,6 +372,7 @@ export function FloodMap({ event, entry, focus, research, active = true }: Flood
 
   return (
     <section className="comparison-card" aria-label="Linked flood map comparison">
+      {observations.viirs?.status === 'available' && <p className="viirs-conditions-note">VIIRS: gray clouds block the optical view; white is snow and cyan is ice. Compare with SAR when clouds obscure the ground.</p>}
       <div className="comparison-toolbar">
         <div>
           <span className="linked-badge">
@@ -394,9 +396,9 @@ export function FloodMap({ event, entry, focus, research, active = true }: Flood
       <details className="map-options">
         <summary>Map options <span>Locations, reference layer & reading guide</span></summary>
       <p className="overlay-reading-note">
-        {observations.sar?.provider === 'gfm' ? 'GFM flood is teal' : 'SAR flood is red'}; VIIRS flood fraction runs from cyan to red, with purple
-        for detections without a fraction. Blue is reference water, not new flooding.
-        Transparent areas can be dry, obscured, or outside coverage. Zoom in for detail.
+        {observations.sar?.provider === 'gfm' ? 'GFM flood is teal' : 'SAR flood is red'}; VIIRS uses gray for clouds and shadows, white for snow, and cyan for ice.
+        Blue is normal water; flood-fraction colors follow the provider legend.
+        Dry land/background and missing coverage are transparent. Zoom in for detail.
       </p>
       <div className="place-shortcuts" aria-label="Explore event locations">
         <span>Event zones</span>

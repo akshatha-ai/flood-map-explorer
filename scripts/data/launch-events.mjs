@@ -1,3 +1,5 @@
+import yukonPreviews from './yukon-previews.json' with { type: 'json' };
+import viirsColors from './viirs-colors.json' with { type: 'json' };
 const R2_BASE = "https://pub-f93f7d9aa0c645bdaff6605e5c450bdd.r2.dev";
 const NOAA_BASE = "https://noaa-jpss.s3.amazonaws.com";
 const GFM_DATA_BASE = "https://data.eodc.eu/collections/GFM_LAYERS/flood_extent";
@@ -26,11 +28,18 @@ export const GFM_LEGEND = [
   { label: "Observed flood extent", color: "#169eb0", value: "1–254" },
 ];
 
+const viirsColor = (value) => '#' + viirsColors[value].slice(0, 3).map((v) => v.toString(16).padStart(2, '0')).join('');
 export const VIIRS_LEGEND = [
-  { label: "Normal open water", color: "#2463eb", value: "99" },
-  { label: "Lower flood fraction", color: "#60dff5", value: "101–149" },
-  { label: "Higher flood fraction", color: "#ff493d", value: "150–200" },
-  { label: "Flood · fraction unavailable", color: "#a832d2", value: "15" },
+  { label: "Cloud cover", color: viirsColor(30), value: "30" },
+  { label: "Snow cover", color: viirsColor(20), value: "20" },
+  { label: "River/lake ice", color: viirsColor(27), value: "27" },
+  { label: "Mixed ice/water or melting ice", color: viirsColor(38), value: "38" },
+  { label: "Cloud or terrain shadow", color: viirsColor(50), value: "50" },
+  { label: "Normal open water", color: viirsColor(99), value: "99" },
+  { label: "Open water · fraction unavailable", color: viirsColor(15), value: "15" },
+  { label: "Lower flood fraction", color: viirsColor(125), value: "101–149" },
+  { label: "Higher flood fraction", color: viirsColor(175), value: "150–200" },
+  { label: "Dry land / background (transparent)", color: "transparent", value: "16, 17, 100" },
 ];
 
 function gfmAsset(date, id) {
@@ -204,7 +213,57 @@ const nepalViirsObservation = {
     "Cloud and no-observation classes dominate much of this mountain view. Orange pixels are detections, while blank or gray pixels must not be interpreted as dry.",
 };
 
+const yukonBounds = [-162, 61.5, -159, 63.5];
+const yukonArchives = {
+  '2026-06-23': '1Gj2fWp5dXAdHP8mRkvwcOzBC1m9pmx2I',
+  '2026-06-24': '1y0twOJycSWBqouwSvs1OktlfwZVSzv3e',
+  '2026-06-25': '1pQfvkGk2zanK4z8A0PxbY6OIGyOvjCmj',
+};
+function sourceTime(value) {
+  return `${value.slice(0,4)}-${value.slice(4,6)}-${value.slice(6,8)}T${value.slice(8,10)}:${value.slice(10,12)}:${value.slice(12,14)}Z`;
+}
+const yukonEvent = {
+  id: 'yukon-2026', name: 'Downstream Yukon River', country: 'United States', region: 'Alaska',
+  status: 'archive', severity: 'unknown', source: 'SIENA / NOAA JPSS',
+  sourceUrl: 'https://drive.google.com/drive/folders/1FOCIJxbiSSTJyViNOcZHk8pth8aN6kRA',
+  updatedAt: '2026-06-26T03:04:29Z', startDate: '2026-06-23', endDate: '2026-06-25',
+  bounds: yukonBounds, center: [62.3, -160.5], zoom: 8,
+  summary: 'June 23–25 test event along the lower Yukon near Russian Mission and Holy Cross, comparing SIENA Sentinel-1 SAR with NOAA VIIRS daily composites.',
+  caveat: 'The mapped window covers part of the lower Yukon, not the entire river or delta. SAR coverage is partial and available here on June 24 only. Clouds and ice can limit VIIRS interpretation; these classifications are not validated damage or emergency assessments.',
+  zones: [
+    { id: 'russian-mission', name: 'Russian Mission', description: 'Lower Yukon floodplain', center: [61.785, -161.32], zoom: 10, keywords: ['Yukon River'] },
+    { id: 'holy-cross', name: 'Holy Cross', description: 'Yukon and Innoko river confluence', center: [62.2, -159.77], zoom: 10, keywords: ['Innoko'] },
+  ],
+  dates: Object.keys(yukonArchives).map((date) => {
+    const viirs = yukonPreviews.find((p) => p.date === date && p.product === 'viirs');
+    const sar = yukonPreviews.filter((p) => p.date === date && p.product === 'siena');
+    const times = viirs.source.match(/_s(\d{14})\d_e(\d{14})\d_/);
+    return { date, label: sar.length ? 'Paired SAR and VIIRS observations' : 'VIIRS composite; no overlapping SAR scene', observations: {
+      sar: {
+        id: `yukon-2026-siena-${date}`, product: 'sar', provider: 'siena', label: 'SIENA Sentinel-1 SAR',
+        resolutionMeters: 30, status: sar.length ? 'available' : 'unavailable', bounds: yukonBounds,
+        acquiredAt: sar.length ? '2026-06-24T04:08:53Z' : null,
+        ...(sar.length ? { periodEnd: '2026-06-24T04:09:43Z' } : {}),
+        sourceUrl: `https://drive.google.com/file/d/${yukonArchives[date]}/view`, sourceOwned: false,
+        layers: sar.map((p) => ({ kind: 'image', url: generatedAsset(p.output.replace('public/data/', '')), bounds: yukonBounds, attribution: 'SIENA / Copernicus Sentinel-1' })),
+        legend: SAR_LEGEND,
+        qualityNote: sar.length ? 'Two intersecting Sentinel-1D scenes; partial coverage of this lower-Yukon window. Acquisition: 04:08:53–04:09:43 UTC.' : `No SAR scene intersects this lower-Yukon window in the supplied ${date} archive.`,
+      },
+      viirs: {
+        id: `yukon-2026-viirs-${date}`, product: 'viirs', provider: 'viirs', label: 'NOAA/JPSS VIIRS 1-day composite',
+        resolutionMeters: 375, status: 'available', bounds: yukonBounds,
+        acquiredAt: sourceTime(times[1]), periodEnd: sourceTime(times[2]),
+        sourceUrl: viirs.source, sourceOwned: false,
+        layers: [{ kind: 'image', url: generatedAsset(viirs.output.replace('public/data/', '')), bounds: yukonBounds, attribution: 'NOAA/JPSS VIIRS' }],
+        legend: VIIRS_LEGEND, qualityNote: 'GLB002 daily composite. Gray clouds obscure the optical view; white snow, cyan ice, and purple mixed ice/water remain visible. Only dry land/background and missing data are transparent.',
+      },
+    } };
+  }),
+  news: [],
+};
+
 export const LAUNCH_EVENTS = [
+  yukonEvent,
   {
     id: "seattle-2025",
     name: "Seattle and western Washington floods",

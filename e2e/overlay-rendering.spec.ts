@@ -42,7 +42,7 @@ test('loads colored SAR and VIIRS pixels from R2 on both dates', async ({ page }
       for (let i = 0; i < png.data.length; i += 4) {
         const [r,g,b] = png.data.subarray(i, i + 3)
         if (product === 'sar' ? r > 190 && g < 115 && b < 140 :
-          (r > 180 && g > 110 && g < 220 && b < 110) || (r > 120 && r < 210 && g < 100 && b > 130)) colored++
+          (b > 170 && r < 100) || (r > 180 && g < 150 && b < 110)) colored++
       }
       expect(colored, `${date} ${product}: visible classified flood pixels`).toBeGreaterThan(5)
     }
@@ -75,4 +75,33 @@ test('opacity changes keep the existing layers and rapid date changes remove old
   await expect(panel.locator('img.flood-classification')).toHaveCount(1)
   await expect(panel.locator('img.flood-classification')).toHaveAttribute('src', /2025-12-17/)
   await expect(panel.locator('img.flood-classification')).toHaveCSS('opacity', '0.4')
+})
+
+test('shows Yukon VIIRS for all three dates and SAR only for its actual acquisition', async ({ page }) => {
+  await page.goto('/?event=yukon-2026')
+  await expect(page.getByRole('heading', { name: 'Downstream Yukon River', exact: true })).toBeVisible()
+  await expect(page.getByLabel('From', { exact: true })).toHaveValue('2026-06-23')
+  await expect(page.getByLabel('To', { exact: true })).toHaveValue('2026-06-25')
+  for (const day of ['23', '24', '25']) {
+    await page.getByLabel('Observation date', { exact: true }).selectOption(`2026-06-${day}`)
+    const viirs = page.locator('.map-panel-viirs img.flood-classification')
+    await expect.poll(() => viirs.evaluateAll((images: HTMLImageElement[]) => images.length === 1 && images.every(image => image.complete && image.naturalWidth > 0))).toBe(true)
+    await expect(page.locator('.map-panel-sar img.flood-classification')).toHaveCount(day === '24' ? 2 : 0)
+    if (day === '24') {
+      await expect.poll(() => page.locator('.map-panel-sar img.flood-classification').evaluateAll((images: HTMLImageElement[]) => images.every(image => image.complete && image.naturalWidth > 0))).toBe(true)
+    }
+  }
+  const tab = page.getByRole('button', { name: 'NOAA/JPSS VIIRS', exact: true })
+  if (await tab.isVisible()) await tab.click()
+  await page.getByText('VIIRS class legend', { exact: true }).click()
+  await expect(page.locator('.map-panel-viirs').getByText('Cloud cover', { exact: true })).toBeVisible()
+})
+
+test('bundled Seattle cloud pixels remain opaque instead of exposing the basemap', async () => {
+  const png = PNG.sync.read(await readFile('public/data/previews/2025-12-14-viirs.png'))
+  let clouds = 0
+  for (let i = 0; i < png.data.length; i += 4) {
+    if (png.data[i] === 200 && png.data[i+1] === 200 && png.data[i+2] === 200 && png.data[i+3] === 255) clouds++
+  }
+  expect(clouds / (png.width * png.height)).toBeGreaterThan(0.25)
 })
