@@ -1,0 +1,671 @@
+{
+  "checkedOn": "2026-09-17",
+  "publicationState": "local only",
+  "unitTests": 32,
+  "browserValidation": {
+    "fullSuitePassed": 40,
+    "subsequentNationalSuitePassed": 8,
+    "note": "National suite includes two new timing-disclosure cases, for 42 distinct browser cases across the two runs."
+  },
+  "environment": "Local Vite, Chromium desktop and Pixel 7 emulation on the same workstation, fresh browser contexts; no network or CPU throttling. Not a production latency benchmark. Transfer counts cover raster requests only.",
+  "rasterMeasurements": [
+    {
+      "environment": "local Vite, cold navigation then Alaska/Florida/Sacramento and zoom 6",
+      "initialLoadMs": 1105,
+      "initialBytes": 366062,
+      "requests": 43,
+      "bytes": 2894812,
+      "files": 19,
+      "transfers": [
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB017_v2r1_blend_s202601141954543_e202601142249514_c202601150305190.tif",
+          "status": 206,
+          "range": "bytes 0-65535/431598",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20260114T020736_20260114T020801_062757_07DEBC_5B3A_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 0-65535/353671",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20260114T020801_20260114T020826_062757_07DEBC_ECD4_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 0-65535/752174",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB017_v2r1_blend_s202601141954543_e202601142249514_c202601150305190.tif",
+          "status": 206,
+          "range": "bytes 327680-393215/431598",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB017_v2r1_blend_s202601141954543_e202601142249514_c202601150305190.tif",
+          "status": 206,
+          "range": "bytes 393216-431597/431598",
+          "bytes": 38382
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20260114T020826_20260114T020851_062757_07DEBC_647D_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 0-65535/395831",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20260114T020801_20260114T020826_062757_07DEBC_ECD4_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 524288-589823/752174",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB002_v2r1_blend_s202601140002514_e202601142346448_c202601150302410.tif",
+          "status": 206,
+          "range": "bytes 0-65535/585964",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB002_v2r1_blend_s202601140002514_e202601142346448_c202601150302410.tif",
+          "status": 206,
+          "range": "bytes 262144-393215/585964",
+          "bytes": 131072
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB002_v2r1_blend_s202601140002514_e202601142346448_c202601150302410.tif",
+          "status": 206,
+          "range": "bytes 393216-458751/585964",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1C_IW_GRDH_1SDV_20260114T011858_20260114T011923_005893_00BCFA_F103_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 0-65535/311328",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1C_IW_GRDH_1SDV_20260114T011923_20260114T011948_005893_00BCFA_54AA_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 0-65535/276793",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20260114T232921_20260114T232946_062770_07DF46_1FAE_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 0-65535/494061",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20260114T232856_20260114T232921_062770_07DF46_EBB2_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 0-65535/802043",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20260114T232831_20260114T232856_062770_07DF46_C763_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 0-65535/710543",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB024_v2r1_blend_s202601141736548_e202601142011564_c202601150306201.tif",
+          "status": 206,
+          "range": "bytes 0-65535/523322",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB024_v2r1_blend_s202601141736548_e202601142011564_c202601150306201.tif",
+          "status": 206,
+          "range": "bytes 196608-262143/523322",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20260114T232946_20260114T233011_062770_07DF46_8707_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 0-65535/653933",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20260114T020801_20260114T020826_062757_07DEBC_ECD4_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 0-65535/752174",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20260114T020801_20260114T020826_062757_07DEBC_ECD4_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 65536-131071/752174",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20260114T020736_20260114T020801_062757_07DEBC_5B3A_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 0-65535/353671",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB017_v2r1_blend_s202601141954543_e202601142249514_c202601150305190.tif",
+          "status": 206,
+          "range": "bytes 0-65535/431598",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20260114T020826_20260114T020851_062757_07DEBC_647D_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 0-65535/395831",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB017_v2r1_blend_s202601141954543_e202601142249514_c202601150305190.tif",
+          "status": 206,
+          "range": "bytes 327680-393215/431598",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20260114T020826_20260114T020851_062757_07DEBC_647D_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 65536-131071/395831",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB017_v2r1_blend_s202601141954543_e202601142249514_c202601150305190.tif",
+          "status": 206,
+          "range": "bytes 393216-431597/431598",
+          "bytes": 38382
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20260114T020851_20260114T020916_062757_07DEBC_57AC_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 0-65535/320344",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20260114T020646_20260114T020711_062757_07DEBC_05D4_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 0-65535/216046",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB017_v2r1_blend_s202601141954543_e202601142249514_c202601150305190.tif",
+          "status": 206,
+          "range": "bytes 65536-131071/431598",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB017_v2r1_blend_s202601141954543_e202601142249514_c202601150305190.tif",
+          "status": 206,
+          "range": "bytes 131072-196607/431598",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20260114T020711_20260114T020736_062757_07DEBC_9305_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 0-65535/241538",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20260114T020617_20260114T020646_062757_07DEBC_A453_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 0-65535/227307",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB018_v2r1_blend_s202601141835148_e202601142200035_c202601150305278.tif",
+          "status": 206,
+          "range": "bytes 0-65535/2244285",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1C_IW_GRDH_1SDV_20260114T011833_20260114T011858_005893_00BCFA_3BBD_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 0-65535/331261",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB018_v2r1_blend_s202601141835148_e202601142200035_c202601150305278.tif",
+          "status": 206,
+          "range": "bytes 65536-196607/2244285",
+          "bytes": 131072
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20260114T020736_20260114T020801_062757_07DEBC_5B3A_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 0-65535/353671",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20260114T020801_20260114T020826_062757_07DEBC_ECD4_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 0-65535/752174",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB017_v2r1_blend_s202601141954543_e202601142249514_c202601150305190.tif",
+          "status": 206,
+          "range": "bytes 0-65535/431598",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1C_IW_GRDH_1SDV_20260114T011858_20260114T011923_005893_00BCFA_F103_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 0-65535/311328",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20260114T020916_20260114T020938_062757_07DEBC_FA69_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 0-65535/265775",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20260114T020826_20260114T020851_062757_07DEBC_647D_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 0-65535/395831",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1C_IW_GRDH_1SDV_20260114T011923_20260114T011948_005893_00BCFA_54AA_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 0-65535/276793",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20260114T020851_20260114T020916_062757_07DEBC_57AC_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 0-65535/320344",
+          "bytes": 65536
+        }
+      ],
+      "project": "mobile-emulation"
+    },
+    {
+      "environment": "local Vite, cold navigation then Alaska/Florida/Sacramento and zoom 6",
+      "initialLoadMs": 1343,
+      "initialBytes": 890350,
+      "requests": 63,
+      "bytes": 4467676,
+      "files": 22,
+      "transfers": [
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB017_v2r1_blend_s202601141954543_e202601142249514_c202601150305190.tif",
+          "status": 206,
+          "range": "bytes 0-65535/431598",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB017_v2r1_blend_s202601141954543_e202601142249514_c202601150305190.tif",
+          "status": 206,
+          "range": "bytes 327680-393215/431598",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB017_v2r1_blend_s202601141954543_e202601142249514_c202601150305190.tif",
+          "status": 206,
+          "range": "bytes 393216-431597/431598",
+          "bytes": 38382
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB017_v2r1_blend_s202601141954543_e202601142249514_c202601150305190.tif",
+          "status": 206,
+          "range": "bytes 262144-327679/431598",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB018_v2r1_blend_s202601141835148_e202601142200035_c202601150305278.tif",
+          "status": 206,
+          "range": "bytes 0-65535/2244285",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20260114T020801_20260114T020826_062757_07DEBC_ECD4_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 0-65535/752174",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB018_v2r1_blend_s202601141835148_e202601142200035_c202601150305278.tif",
+          "status": 206,
+          "range": "bytes 1179648-1310719/2244285",
+          "bytes": 131072
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB018_v2r1_blend_s202601141835148_e202601142200035_c202601150305278.tif",
+          "status": 206,
+          "range": "bytes 1310720-1441791/2244285",
+          "bytes": 131072
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB018_v2r1_blend_s202601141835148_e202601142200035_c202601150305278.tif",
+          "status": 206,
+          "range": "bytes 1441792-1507327/2244285",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB018_v2r1_blend_s202601141835148_e202601142200035_c202601150305278.tif",
+          "status": 206,
+          "range": "bytes 1572864-1638399/2244285",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20260114T020736_20260114T020801_062757_07DEBC_5B3A_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 0-65535/353671",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20260114T020826_20260114T020851_062757_07DEBC_647D_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 0-65535/395831",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20260114T020801_20260114T020826_062757_07DEBC_ECD4_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 524288-589823/752174",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB002_v2r1_blend_s202601140002514_e202601142346448_c202601150302410.tif",
+          "status": 206,
+          "range": "bytes 0-65535/585964",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB002_v2r1_blend_s202601140002514_e202601142346448_c202601150302410.tif",
+          "status": 206,
+          "range": "bytes 262144-393215/585964",
+          "bytes": 131072
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB002_v2r1_blend_s202601140002514_e202601142346448_c202601150302410.tif",
+          "status": 206,
+          "range": "bytes 393216-458751/585964",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB002_v2r1_blend_s202601140002514_e202601142346448_c202601150302410.tif",
+          "status": 206,
+          "range": "bytes 196608-262143/585964",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20260114T002902_20260114T002927_062756_07DEB7_1A34_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 0-65535/356762",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20260114T002837_20260114T002902_062756_07DEB7_D596_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 0-65535/525773",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20260114T232921_20260114T232946_062770_07DF46_1FAE_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 0-65535/494061",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20260114T232856_20260114T232921_062770_07DF46_EBB2_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 0-65535/802043",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20260114T232831_20260114T232856_062770_07DF46_C763_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 0-65535/710543",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB024_v2r1_blend_s202601141736548_e202601142011564_c202601150306201.tif",
+          "status": 206,
+          "range": "bytes 0-65535/523322",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB024_v2r1_blend_s202601141736548_e202601142011564_c202601150306201.tif",
+          "status": 206,
+          "range": "bytes 196608-262143/523322",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20260114T020801_20260114T020826_062757_07DEBC_ECD4_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 0-65535/752174",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20260114T020801_20260114T020826_062757_07DEBC_ECD4_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 65536-131071/752174",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20260114T020736_20260114T020801_062757_07DEBC_5B3A_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 0-65535/353671",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20260114T020826_20260114T020851_062757_07DEBC_647D_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 0-65535/395831",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB017_v2r1_blend_s202601141954543_e202601142249514_c202601150305190.tif",
+          "status": 206,
+          "range": "bytes 0-65535/431598",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB017_v2r1_blend_s202601141954543_e202601142249514_c202601150305190.tif",
+          "status": 206,
+          "range": "bytes 327680-393215/431598",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB017_v2r1_blend_s202601141954543_e202601142249514_c202601150305190.tif",
+          "status": 206,
+          "range": "bytes 262144-327679/431598",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB017_v2r1_blend_s202601141954543_e202601142249514_c202601150305190.tif",
+          "status": 206,
+          "range": "bytes 393216-431597/431598",
+          "bytes": 38382
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20260114T020826_20260114T020851_062757_07DEBC_647D_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 65536-131071/395831",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB018_v2r1_blend_s202601141835148_e202601142200035_c202601150305278.tif",
+          "status": 206,
+          "range": "bytes 0-65535/2244285",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB018_v2r1_blend_s202601141835148_e202601142200035_c202601150305278.tif",
+          "status": 206,
+          "range": "bytes 1179648-1310719/2244285",
+          "bytes": 131072
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB018_v2r1_blend_s202601141835148_e202601142200035_c202601150305278.tif",
+          "status": 206,
+          "range": "bytes 1310720-1441791/2244285",
+          "bytes": 131072
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB018_v2r1_blend_s202601141835148_e202601142200035_c202601150305278.tif",
+          "status": 206,
+          "range": "bytes 1441792-1507327/2244285",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB018_v2r1_blend_s202601141835148_e202601142200035_c202601150305278.tif",
+          "status": 206,
+          "range": "bytes 1572864-1638399/2244285",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20260114T020851_20260114T020916_062757_07DEBC_57AC_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 0-65535/320344",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB017_v2r1_blend_s202601141954543_e202601142249514_c202601150305190.tif",
+          "status": 206,
+          "range": "bytes 131072-196607/431598",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB017_v2r1_blend_s202601141954543_e202601142249514_c202601150305190.tif",
+          "status": 206,
+          "range": "bytes 65536-131071/431598",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB018_v2r1_blend_s202601141835148_e202601142200035_c202601150305278.tif",
+          "status": 206,
+          "range": "bytes 327680-393215/2244285",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB018_v2r1_blend_s202601141835148_e202601142200035_c202601150305278.tif",
+          "status": 206,
+          "range": "bytes 393216-458751/2244285",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB018_v2r1_blend_s202601141835148_e202601142200035_c202601150305278.tif",
+          "status": 206,
+          "range": "bytes 458752-524287/2244285",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB018_v2r1_blend_s202601141835148_e202601142200035_c202601150305278.tif",
+          "status": 206,
+          "range": "bytes 524288-589823/2244285",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB012_v2r1_blend_s202601141749426_e202601142204190_c202601150304264.tif",
+          "status": 206,
+          "range": "bytes 0-65535/2981114",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB018_v2r1_blend_s202601141835148_e202601142200035_c202601150305278.tif",
+          "status": 206,
+          "range": "bytes 65536-196607/2244285",
+          "bytes": 131072
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB018_v2r1_blend_s202601141835148_e202601142200035_c202601150305278.tif",
+          "status": 206,
+          "range": "bytes 196608-262143/2244285",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB011_v2r1_blend_s202601141821011_e202601142254074_c202601150304158.tif",
+          "status": 206,
+          "range": "bytes 0-65535/2640785",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB012_v2r1_blend_s202601141749426_e202601142204190_c202601150304264.tif",
+          "status": 206,
+          "range": "bytes 262144-327679/2981114",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB011_v2r1_blend_s202601141821011_e202601142254074_c202601150304158.tif",
+          "status": 206,
+          "range": "bytes 262144-327679/2640785",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1C_IW_GRDH_1SDV_20260114T011833_20260114T011858_005893_00BCFA_3BBD_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 0-65535/331261",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20260114T020617_20260114T020646_062757_07DEBC_A453_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 0-65535/227307",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20260114T020736_20260114T020801_062757_07DEBC_5B3A_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 0-65535/353671",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1C_IW_GRDH_1SDV_20260114T011858_20260114T011923_005893_00BCFA_F103_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 0-65535/311328",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20260114T020646_20260114T020711_062757_07DEBC_05D4_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 0-65535/216046",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB018_v2r1_blend_s202601141835148_e202601142200035_c202601150305278.tif",
+          "status": 206,
+          "range": "bytes 0-65535/2244285",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20260114T020916_20260114T020938_062757_07DEBC_FA69_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 0-65535/265775",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB018_v2r1_blend_s202601141835148_e202601142200035_c202601150305278.tif",
+          "status": 206,
+          "range": "bytes 65536-131071/2244285",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB018_v2r1_blend_s202601141835148_e202601142200035_c202601150305278.tif",
+          "status": 206,
+          "range": "bytes 131072-196607/2244285",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1C_IW_GRDH_1SDV_20260114T011923_20260114T011948_005893_00BCFA_54AA_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 0-65535/276793",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/VIIRS-Flood-1day-GLB017_v2r1_blend_s202601141954543_e202601142249514_c202601150305190.tif",
+          "status": 206,
+          "range": "bytes 0-65535/431598",
+          "bytes": 65536
+        },
+        {
+          "url": "http://127.0.0.1:4175/data/national/2026-01-14/SIENA_2classes_RGB_S1A_IW_GRDH_1SDV_20260114T020711_20260114T020736_062757_07DEBC_9305_sigma0_vv_30m.tif",
+          "status": 206,
+          "range": "bytes 0-65535/241538",
+          "bytes": 65536
+        }
+      ],
+      "project": "desktop"
+    }
+  ]
+}

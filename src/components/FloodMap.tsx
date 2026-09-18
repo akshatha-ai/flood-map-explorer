@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import L from 'leaflet'
+import type { PointEvidence } from '../lib/cog-layer'
 import type {
   Bounds,
   EventDate,
@@ -21,6 +22,7 @@ interface FloodMapProps {
   entry: EventDate
   focus?: MapFocus | null
   research?: SeattleResearchPackage | null
+  onViewChange?: (view: {eventId:string; center:[number,number]; zoom:number})=>void
   active?: boolean
 }
 
@@ -45,7 +47,7 @@ function productSubtitle(product: ProductKey, observation?: Observation) {
   if (observation.provider === 'gfm')
     return 'Near-real-time Sentinel-1 ensemble flood extent'
   if (observation.provider === 'siena')
-    return 'Fine detail from a selected Sentinel-1 pass'
+    return observation.layers.some(layer=>layer.kind==='cog') ? 'Fine detail from the day’s available Sentinel-1 passes' : 'Fine detail from a selected Sentinel-1 pass'
   return 'Broad optical floodwater fraction composited daily'
 }
 
@@ -120,7 +122,7 @@ async function addObservationLayers(
   }
 }
 
-export function FloodMap({ event, entry, focus, research, active = true }: FloodMapProps) {
+export function FloodMap({ event, entry, focus, research, active = true, onViewChange }: FloodMapProps) {
   const sarContainerRef = useRef<HTMLDivElement>(null)
   const viirsContainerRef = useRef<HTMLDivElement>(null)
   const mapsRef = useRef<Partial<Record<ProductKey, L.Map>>>({})
@@ -141,6 +143,10 @@ export function FloodMap({ event, entry, focus, research, active = true }: Flood
   const opacityRef = useRef(opacity)
   useEffect(() => { opacityRef.current = opacity }, [opacity])
   const [retry, setRetry] = useState(0)
+  const [point, setPoint] = useState<[number,number] | null>(null)
+  const [evidence, setEvidence] = useState<PointEvidence[]>([])
+  const [evidenceState, setEvidenceState] = useState('')
+  const [visibleSources, setVisibleSources] = useState({sar:0,viirs:0})
   const [modelVisible, setModelVisible] = useState(false)
   const [modelOpacity, setModelOpacity] = useState(0.45)
 
@@ -161,9 +167,9 @@ export function FloodMap({ event, entry, focus, research, active = true }: Flood
     ): L.Map => {
       const map = L.map(container, {
         zoomControl: product === 'sar',
-        minZoom: 2,
+        minZoom: 6,
         maxZoom: 16,
-        worldCopyJump: true,
+        worldCopyJump: false,
         maxBounds: [
           [-85, -180],
           [85, 180],
@@ -221,6 +227,8 @@ export function FloodMap({ event, entry, focus, research, active = true }: Flood
         }
       })
     }
+    sar.on('click', (e: L.LeafletMouseEvent) => setPoint([e.latlng.lat,e.latlng.lng]))
+    viirs.on('click', (e: L.LeafletMouseEvent) => setPoint([e.latlng.lat,e.latlng.lng]))
     sar.on('mousemove', showLinkedPosition)
     viirs.on('mousemove', showLinkedPosition)
     const readyFrame = window.requestAnimationFrame(() => setMapsReady(true))
@@ -248,9 +256,10 @@ export function FloodMap({ event, entry, focus, research, active = true }: Flood
       // Keep the curated archive opening useful even with an older R2 catalog.
       const center: [number, number] = event.id === 'seattle-2025' ? [48, -122.35] : event.center
       const zoom = event.id === 'seattle-2025' ? 9 : event.zoom
-      mapsRef.current[product]?.setView(center, zoom, { animate: false })
+      mapsRef.current[product]?.setMinZoom(event.minZoom ?? 6)
+      mapsRef.current[product]?.setView(center, Math.max(6,zoom), { animate: false })
     })
-  }, [event.id, event.center, event.zoom, mapsReady])
+  }, [event.id, event.center, event.zoom, event.minZoom, mapsReady])
 
   useEffect(() => {
     if (!mapsReady || !focus) return
@@ -262,7 +271,7 @@ export function FloodMap({ event, entry, focus, research, active = true }: Flood
   }, [focus, mapsReady])
 
   useEffect(() => {
-    if (!mapsReady) return
+    if (!mapsReady || !active) return
     const controller = new AbortController()
     setLoadedObservation({ sar: '', viirs: '' })
     PRODUCTS.forEach((product) => {
@@ -272,6 +281,18 @@ export function FloodMap({ event, entry, focus, research, active = true }: Flood
       const map = mapsRef.current[product]
       const observation = observations[product]
       if (!map || !observation || observation.status === 'unavailable') return
+      if (observation.layers.some(layer => layer.kind === 'cog')) {
+        void import('../lib/cog-layer').then(({createCogLayer}) => {
+          if(controller.signal.aborted) return
+          const grid=createCogLayer(observation.layers,product,opacityRef.current[product])
+          let failed=false
+          grid.on('loading',()=>{failed=false;setLoadedObservation(current=>({...current,[product]:''}))})
+          grid.on('tileerror',()=>{failed=true;setLoadedObservation(current=>({...current,[product]:`error:${observation.id}`}))})
+          grid.on('load',()=>{if(!failed&&!controller.signal.aborted)setLoadedObservation(current=>({...current,[product]:observation.id}))})
+          group.addLayer(grid);group.addTo(map)
+        }).catch(()=>{if(!controller.signal.aborted)setLoadedObservation(current=>({...current,[product]:`error:${observation.id}`}))})
+        return
+      }
       addObservationLayers(
         map,
         observation,
@@ -303,12 +324,12 @@ export function FloodMap({ event, entry, focus, research, active = true }: Flood
         delete layersRef.current[product]
       })
     }
-  }, [mapsReady, observationKey, observations, retry])
+  }, [mapsReady, observationKey, observations, retry, active])
 
   useEffect(() => {
     PRODUCTS.forEach((product) => {
       layersRef.current[product]?.eachLayer((layer) => {
-        if (layer instanceof L.ImageOverlay || layer instanceof L.TileLayer) {
+        if (layer instanceof L.ImageOverlay || layer instanceof L.GridLayer) {
           layer.setOpacity(opacity[product])
         }
       })
@@ -348,6 +369,41 @@ export function FloodMap({ event, entry, focus, research, active = true }: Flood
     return () => window.clearTimeout(timeout)
   }, [mobileProduct, active])
 
+  useEffect(()=>{
+    if(!mapsReady)return
+    const map=mapsRef.current.sar!
+    const update=()=>{
+      const p=map.getCenter()
+      for(const m of Object.values(mapsRef.current))m.getContainer().dataset.zoom=String(m.getZoom())
+      onViewChange?.({eventId:event.id,center:[p.lat,p.lng],zoom:map.getZoom()})
+    }
+    map.on('moveend',update);update()
+    return()=>{map.off('moveend',update)}
+  },[mapsReady,event.id,onViewChange])
+
+  useEffect(() => {
+    if(!mapsReady) return
+    const map=mapsRef.current.sar!
+    const update=()=>{
+      const b=map.getBounds()
+      setVisibleSources(Object.fromEntries(PRODUCTS.map(p=>[p,(observations[p]?.layers??[]).filter(s=>s.bounds && b.intersects(leafletBounds(s.bounds))).length])) as Record<ProductKey,number>)
+    }
+    map.on('moveend',update);update()
+    return ()=>{map.off('moveend',update)}
+  },[mapsReady,observations])
+
+  useEffect(()=>{
+    const controller=new AbortController()
+    setEvidence([])
+    if(!point || event.mode!=='national') {setEvidenceState('');return}
+    setEvidenceState('Reading native source pixels…')
+    void import('../lib/cog-layer').then(async({inspectPoint})=>{
+      const rows=await Promise.all(PRODUCTS.map(p=>inspectPoint(observations[p]?.layers??[],p,point[0],point[1],controller.signal)))
+      if(!controller.signal.aborted){setEvidence(rows.flat());setEvidenceState('')}
+    }).catch(()=>{if(!controller.signal.aborted)setEvidenceState('Could not read source pixels. Select a point to retry.')})
+    return ()=>controller.abort()
+  },[point,event.mode,observations])
+
   const goToZone = (center: [number, number], zoom: number) => {
     PRODUCTS.forEach((product) =>
       mapsRef.current[product]?.setView(center, zoom, { animate: true }),
@@ -356,9 +412,7 @@ export function FloodMap({ event, entry, focus, research, active = true }: Flood
 
   const resetMaps = () => {
     PRODUCTS.forEach((product) =>
-      mapsRef.current[product]?.fitBounds(leafletBounds(event.bounds), {
-        padding: [12, 12],
-      }),
+      mapsRef.current[product]?.setView(event.center, Math.max(6,event.zoom), { animate: false }),
     )
   }
 
@@ -373,6 +427,10 @@ export function FloodMap({ event, entry, focus, research, active = true }: Flood
   return (
     <section className="comparison-card" aria-label="Linked flood map comparison">
       {observations.viirs?.status === 'available' && <p className="viirs-conditions-note">VIIRS: gray clouds block the optical view; white is snow and cyan is ice. Compare with SAR when clouds obscure the ground.</p>}
+      {event.mode==='national' && <div className="national-tools">
+        <span>{entry.date} archive · imagery loads as you explore · zoom in for detail</span>
+        <div>{event.zones.map(zone=><button key={zone.id} onClick={()=>goToZone(zone.center,zone.zoom)}>{zone.name}</button>)}</div>
+      </div>}
       <div className="comparison-toolbar">
         <div>
           <span className="linked-badge">
@@ -382,7 +440,7 @@ export function FloodMap({ event, entry, focus, research, active = true }: Flood
           <p>Colored pixels show the classifications. Move or zoom either map to compare.</p>
         </div>
         <button type="button" className="reset-button" onClick={resetMaps}>
-          Reset to {event.region}
+          {event.mode==='national'?'Reset view':`Reset to ${event.region}`}
         </button>
       </div>
 
@@ -515,6 +573,7 @@ export function FloodMap({ event, entry, focus, research, active = true }: Flood
                 />
                 <span>{Math.round(opacity[product] * 100)}%</span>
               </div>
+              {event.mode==='national' && <p className="source-count" role="status">{visibleSources[product] ? `${visibleSources[product]} source footprint${visibleSources[product]===1?'':'s'} in view` : `No ${product.toUpperCase()} source footprints in this view`} · {product==='sar'?'Individual acquisition times':'Daily composite intervals'}</p>}
               <div className="single-map-stage">
                 <div
                   ref={
@@ -554,6 +613,22 @@ export function FloodMap({ event, entry, focus, research, active = true }: Flood
           )
         })}
       </div>
+      {event.mode==='national' && <details className="point-evidence" open={Boolean(point)}>
+        <summary>Evidence at a point <span>Click either map to inspect source classes and times</span></summary>
+        <button onClick={()=>{const p=mapsRef.current.sar?.getCenter();if(p)setPoint([p.lat,p.lng])}}>Inspect map center</button>
+        {point && <p>{point[0].toFixed(5)}, {point[1].toFixed(5)} · native source pixels; no interpolated classes</p>}
+        {evidenceState && <p role="status">{evidenceState}</p>}
+        <div className="evidence-rows">{evidence.map((row,i)=><div key={`${row.product}-${i}`}>
+          <strong>{row.product.toUpperCase()} · {row.label}</strong>
+          <span>{row.acquiredAt ? `${row.acquiredAt.replace('T',' ').replace('Z',' UTC')}${row.periodEnd?' → '+row.periodEnd.replace('T',' ').replace('Z',' UTC'):''}`:'No acquisition'}{row.value!==null?` · class ${row.value}`:''}</span>
+          {row.sourceUrl && <a href={row.sourceUrl} target="_blank" rel="noreferrer" title={row.sourceFile}>Original source ↗</a>}
+        </div>)}</div>
+        {evidence.length>0 && <button onClick={()=>{
+          const blob=new Blob([JSON.stringify({schemaVersion:1,event:event.id,date:entry.date,point:{latitude:point?.[0],longitude:point?.[1]},observations:evidence,limitation:'Native pixel lookup only. Different sensor footprints and composite times; not an accuracy or agreement assessment.'},null,2)],{type:'application/json'})
+          const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`floodlens-evidence-${entry.date}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+        }}>Download point evidence</button>}
+        {evidence.length>0 && <p>{evidence.some(r=>r.status==='missing'||r.status==='obscured'||r.status==='unclassified')?'Some evidence is missing, obscured, or unclassified. An empty or obscured pixel is not evidence of dry ground.':'Both products report classes here. Their footprints, spatial resolutions, and acquisition times differ; this is not an accuracy assessment.'} VIIRS timestamps describe the composite interval, not the observation time of this individual pixel.</p>}
+      </details>}
     </section>
   )
 }

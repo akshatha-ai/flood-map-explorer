@@ -16,7 +16,14 @@ export interface LegendItem {
 }
 
 export interface ObservationLayer {
-  kind: 'image' | 'tilejson'
+  crs?: number
+  noData?: number | null
+  acquiredAt?: string | null
+  periodEnd?: string | null
+  sourceUrl?: string
+  sourceFile?: string
+  bytes?: number
+  kind: 'image' | 'tilejson' | 'cog'
   url: string
   bounds?: Bounds
   attribution?: string
@@ -64,6 +71,9 @@ export interface NewsItem {
 }
 
 export interface FloodEvent {
+  mode?: "national"
+  minZoom?: number
+  domains?: Bounds[]
   id: string
   name: string
   country: string

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { verifyRasterHost } from "./verify-raster-host.mjs";
 import { spawn } from "node:child_process";
 import { readdir } from "node:fs/promises";
 import { extname, join, relative, resolve } from "node:path";
@@ -13,6 +14,7 @@ const contentTypes = {
   ".json": "application/json; charset=utf-8",
   ".png": "image/png",
   ".webp": "image/webp",
+  ".tif": "image/tiff; application=geotiff; profile=cloud-optimized",
 };
 
 async function filesIn(directory) {
@@ -74,6 +76,7 @@ files.sort((first, second) => {
 
 for (const [index, file] of files.entries()) {
   console.log(`[${index + 1}/${files.length}] ${relative(sourceDirectory, file)}`);
+  if (file.endsWith("/catalog.json")) await verifyRasterHost();
   await putObject(file);
 }
 console.log(`Published ${files.length} artifacts to r2://${bucket}/${prefix}/`);

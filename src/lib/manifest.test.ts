@@ -32,7 +32,7 @@ const validCatalog = {
     {
       id: 'event-1',
       name: 'Example flood',
-      country: 'Nepal',
+      country: 'United States',
       region: 'Rasuwa',
       status: 'active',
       severity: 'orange',
@@ -76,8 +76,14 @@ const validCatalog = {
 }
 
 describe('parseCatalog', () => {
-  it('accepts a complete global event catalog', () => {
-    expect(parseCatalog(validCatalog).events[0].country).toBe('Nepal')
+  it('accepts a complete U.S. event catalog', () => {
+    expect(parseCatalog(validCatalog).events[0].country).toBe('United States')
+  })
+
+  it('rejects a catalog with no U.S. events', () => {
+    const foreign = structuredClone(validCatalog)
+    foreign.events[0].country = 'Nepal'
+    expect(() => parseCatalog(foreign)).toThrow('any U.S. events')
   })
 
   it('rejects duplicate event identifiers', () => {

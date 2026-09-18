@@ -19,7 +19,7 @@ export function eventAtPoint(
   longitude: number,
 ) {
   return events.find((event) =>
-    boundsContain(event.bounds, latitude, longitude),
+    (event.domains ?? [event.bounds]).some(bounds => boundsContain(bounds, latitude, longitude)),
   )
 }
 

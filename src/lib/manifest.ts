@@ -10,7 +10,7 @@ function isBounds(value: unknown): value is Bounds {
   return (
     Array.isArray(value) &&
     value.length === 4 &&
-    value.every((coordinate) => typeof coordinate === 'number')
+    value.every((coordinate) => typeof coordinate === 'number' && Number.isFinite(coordinate))
   )
 }
 
@@ -18,7 +18,7 @@ function isCenter(value: unknown): value is [number, number] {
   return (
     Array.isArray(value) &&
     value.length === 2 &&
-    value.every((coordinate) => typeof coordinate === 'number')
+    value.every((coordinate) => typeof coordinate === 'number' && Number.isFinite(coordinate))
   )
 }
 
@@ -46,9 +46,13 @@ function isObservation(value: unknown, product: ProductKey): value is Observatio
     Array.isArray(observation.layers) &&
     observation.layers.every(
       (layer) =>
-        (layer.kind === 'image' || layer.kind === 'tilejson') &&
+        (layer.kind === 'image' || layer.kind === 'tilejson' || layer.kind === 'cog') &&
         isSafeUrl(layer.url) &&
-        (!layer.bounds || isBounds(layer.bounds)),
+        (!layer.bounds || isBounds(layer.bounds)) &&
+        (!layer.sourceUrl || isSafeUrl(layer.sourceUrl)) &&
+        (layer.kind !== 'cog' || (isBounds(layer.bounds) && typeof layer.crs === 'number' && Number.isInteger(layer.crs) &&
+          (layer.crs === 4326 || layer.crs === 3857 || (layer.crs >= 32601 && layer.crs <= 32660)) &&
+          Number.isFinite(layer.noData))),
     ) &&
     Array.isArray(observation.legend)
   )
@@ -119,7 +123,9 @@ export function parseCatalog(value: unknown): FloodCatalog {
     }
     eventIds.add(event.id)
   }
-  return catalog as FloodCatalog
+  const events = catalog.events.filter(event => event.country === 'United States')
+  if (!events.length) throw new Error('The catalog does not contain any U.S. events.')
+  return { ...catalog, events } as FloodCatalog
 }
 
 export async function loadCatalog(signal?: AbortSignal): Promise<FloodCatalog> {
@@ -130,7 +136,20 @@ export async function loadCatalog(signal?: AbortSignal): Promise<FloodCatalog> {
   let remoteError = ''
   try {
     const response = await fetch(remoteUrl, { signal, cache: 'no-store' })
-    if (response.ok) return parseCatalog(await response.json())
+    if (response.ok) {
+      const remote = parseCatalog(await response.json())
+      // A new release's pinned national example must survive an older live catalog.
+      if (!remote.events.some(event => event.id === 'us-daily')) {
+        try {
+          const bundled = await fetch(localUrl, { signal })
+          if (bundled.ok) {
+            const national = parseCatalog(await bundled.json()).events.find(event => event.id === 'us-daily')
+            if (national) remote.events.push(national)
+          }
+        } catch (reason) { if (signal?.aborted) throw reason }
+      }
+      return remote
+    }
     remoteError = `HTTP ${response.status}`
   } catch (reason) {
     if (signal?.aborted) throw reason

@@ -72,6 +72,7 @@ jobs:
               *.json) content_type="application/json; charset=utf-8" ;;
               *.png) content_type="image/png" ;;
               *.webp) content_type="image/webp" ;;
+              *.tif) content_type="image/tiff; application=geotiff; profile=cloud-optimized" ;;
             esac
             if [[ "$file" == "public/data/health.json" ]]; then
               cache_control="no-cache, max-age=0"
@@ -91,6 +92,9 @@ jobs:
               ! -name catalog.json \
               -print0 | sort -z
           )
+
+      - name: Verify native raster hosting
+        run: node scripts/verify-raster-host.mjs
 
       # Publish the validated catalog only after every asset upload succeeds.
       # A failed build or upload therefore leaves the prior R2 catalog intact.

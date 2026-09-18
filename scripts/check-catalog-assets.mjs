@@ -75,6 +75,21 @@ if (catalog.events.some((event) => event.id === "seattle-2025")) {
   }
 }
 
+// Every bundled national asset must match its immutable processing record.
+for (const day of catalog.events.find(event=>event.id==='us-daily')?.dates??[]) {
+  let manifest;
+  try { manifest=JSON.parse(await readFile(resolve(dataDirectory,'national',day.date,'manifest.json'),'utf8')); }
+  catch (error) { if(error.code==='ENOENT' && Object.values(day.observations).every(o=>o.layers.every(l=>l.url.startsWith('https://'))))continue;errors.push(`${day.date}: missing national manifest`);continue; }
+  for (const source of Object.values(manifest.sources).flat()) {
+    const path=resolve(publicDirectory,source.url);
+    if(!path.startsWith(publicDirectory+'/')){errors.push('Invalid national asset path');continue;}
+    try {
+      const bytes=await readFile(path);
+      if(bytes.length!==source.bytes || createHash('sha256').update(bytes).digest('hex')!==source.sha256 || source.losslessVerified!==true)errors.push(`${source.sourceFile}: raster provenance mismatch`);
+    } catch {errors.push(`${source.sourceFile}: missing raster`);}
+  }
+}
+
 if (errors.length > 0) {
   throw new Error(`Catalog integrity failed:\n- ${errors.join("\n- ")}`);
 }

@@ -20,7 +20,9 @@
     "check:performance": "node scripts/check-performance.mjs",
     "test:watch": "vitest",
     "typecheck": "tsc -b --pretty false",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "national:build": "python3 scripts/build-national-day.py",
+    "national:catalog": "node scripts/attach-national-day.mjs"
   },
   "dependencies": {
     "geotiff": "^3.0.5",

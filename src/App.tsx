@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { NationalEvidence } from './components/NationalEvidence'
 import { FloodMap } from './components/FloodMap'
 import { GaugeHydrograph } from './components/GaugeHydrograph'
 import {
@@ -93,6 +94,7 @@ function App() {
     hasCoverage: boolean
   } | null>(null)
   const [section, setSection] = useState<Section>(initialSection)
+  const [mapView,setMapView] = useState<{eventId:string;center:[number,number];zoom:number}|null>(null)
   const [shareState, setShareState] = useState('Share event')
   const [error, setError] = useState('')
   const [research, setResearch] = useState<SeattleResearchPackage | null>(null)
@@ -122,6 +124,9 @@ function App() {
         const nextRange = validDate(from) && validDate(to) && from <= to ? { from, to } : defaultRange(event)
         setRange(nextRange)
         setSelectedDate(requestedDate || defaultDate(event))
+        const lat=Number(initialParameter('lat')),lon=Number(initialParameter('lon')),zoom=Number(initialParameter('zoom'))
+        if(initialParameter('lat')&&initialParameter('lon')&&Number.isFinite(lat)&&Number.isFinite(lon)&&Math.abs(lat)<=85&&Math.abs(lon)<=180)
+          setFocus({center:[lat,lon],zoom:Math.max(6,Math.min(16,zoom||9)),label:'Shared location',hasCoverage:true})
       })
       .catch((reason: unknown) => {
         if (controller.signal.aborted) return
@@ -178,17 +183,18 @@ function App() {
     url.searchParams.set('from', range.from)
     url.searchParams.set('to', range.to)
     if (url.hash === '#how-to-read' && section !== 'help') url.hash = ''
-    if (focus) {
-      url.searchParams.set('lat', focus.center[0].toFixed(5))
-      url.searchParams.set('lon', focus.center[1].toFixed(5))
-      url.searchParams.set('zoom', String(focus.zoom))
+    const sharedView=mapView?.eventId===selectedEvent.id?mapView:focus
+    if (sharedView) {
+      url.searchParams.set('lat', sharedView.center[0].toFixed(5))
+      url.searchParams.set('lon', sharedView.center[1].toFixed(5))
+      url.searchParams.set('zoom', String(sharedView.zoom))
     } else {
       url.searchParams.delete('lat')
       url.searchParams.delete('lon')
       url.searchParams.delete('zoom')
     }
     window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`)
-  }, [focus, selectedEntry, selectedEvent, section, range])
+  }, [focus, selectedEntry, selectedEvent, section, range, mapView])
 
   const selectEvent = useCallback((event: FloodEvent) => {
     setSection('maps')
@@ -203,11 +209,11 @@ function App() {
       if (!catalog) return
       setSection('maps')
       const matchingEvent = eventAtPoint(
-        catalog.events,
+        [...(selectedEvent?.mode === 'national' ? [selectedEvent] : []), ...catalog.events],
         center[0],
         center[1],
       )
-      if (matchingEvent) {
+      if (matchingEvent && matchingEvent.id !== selectedEvent?.id) {
         setSelectedEventId(matchingEvent.id)
         setSelectedDate(defaultDate(matchingEvent)); setRange(defaultRange(matchingEvent))
       }
@@ -218,7 +224,7 @@ function App() {
         hasCoverage: Boolean(matchingEvent),
       })
     },
-    [catalog],
+    [catalog, selectedEvent],
   )
 
   const selectSearchResult = useCallback(
@@ -230,7 +236,7 @@ function App() {
       if (result.kind === 'zone') {
         setSection('maps')
         setSelectedEventId(result.event.id)
-        setSelectedDate(defaultDate(result.event)); setRange(defaultRange(result.event))
+        if(result.event.id !== selectedEvent?.id) {setSelectedDate(defaultDate(result.event)); setRange(defaultRange(result.event))}
         setFocus({
           center: result.zone.center,
           zoom: result.zone.zoom,
@@ -241,7 +247,7 @@ function App() {
       }
       selectPlace(result.label, result.center)
     },
-    [selectEvent, selectPlace],
+    [selectEvent, selectPlace, selectedEvent?.id],
   )
 
   const navigate = useCallback((next: Section) => {
@@ -272,7 +278,7 @@ function App() {
   if (error) {
     return (
       <main className="fatal-state">
-        <span className="eyebrow">FloodLens global explorer</span>
+        <span className="eyebrow">FloodLens U.S. explorer</span>
         <h1>Flood data is unavailable</h1>
         <p>{error}</p>
         <button type="button" onClick={() => window.location.reload()}>
@@ -286,7 +292,7 @@ function App() {
     return (
       <main className="app-loading" aria-live="polite">
         <span className="brand-symbol">≈</span>
-        <p>Loading current global flood events…</p>
+        <p>Loading U.S. satellite observations…</p>
       </main>
     )
   }
@@ -307,6 +313,7 @@ function App() {
           <span><strong>FloodLens</strong><small>Satellite flood explorer</small></span>
         </a>
         <nav className="section-nav" aria-label="Main sections">
+          {catalog.events.find(e=>e.mode==='national') && <button onClick={()=>selectEvent(catalog.events.find(e=>e.mode==='national')!)}><NavIcon kind="map"/><span>U.S. daily view</span></button>}
           {SECTIONS.map((item) => (
             <button key={item.id} type="button" aria-current={section === item.id ? 'page' : undefined}
               onClick={() => navigate(item.id)}>
@@ -325,7 +332,7 @@ function App() {
         <main id="main-content" className="dashboard-content" tabIndex={-1}>
           {section !== 'help' && <header className="page-heading">
             <div>
-              {section !== 'events' && <div className="event-context"><span>{selectedEvent.country}</span><span> / </span><span>{selectedEvent.status === 'archive' ? 'Past event' : selectedEvent.status}</span></div>}
+              {section !== 'events' && <div className="event-context"><span>{selectedEvent.country}</span><span> / </span><span>{selectedEvent.mode === 'national' ? 'U.S. daily archive' : selectedEvent.status === 'archive' ? 'Past event' : selectedEvent.status}</span></div>}
               <h1>{section === 'maps' ? selectedEvent.name : sectionTitle}</h1>
               {section !== 'maps' && <p>{section === 'events' ? 'Flood events, newest first. Select an event to explore its map.' : selectedEvent.name}</p>}
             </div>
@@ -376,7 +383,7 @@ function App() {
 
           <div className="section-panel map-page" hidden={section !== 'maps'}>
             <FloodMap event={selectedEvent} entry={selectedEntry} focus={focus}
-              research={currentResearch} active={section === 'maps'} />
+              research={currentResearch} active={section === 'maps'} onViewChange={setMapView} />
             <div className="map-footnote">
               <span>Compare the same location and date. Transparent areas are not necessarily dry.</span>
               <button type="button" onClick={openGuide}>How to read the map ↗</button>
@@ -385,7 +392,7 @@ function App() {
 
           {section === 'research' && <div className="section-panel research-page">
             <p className="page-description">Connect the satellite observations to river conditions and comparable coverage.</p>
-            {currentResearch ? <>
+            {selectedEvent.mode === 'national' ? <NationalEvidence entry={selectedEntry} /> : currentResearch ? <>
               <GaugeHydrograph entry={selectedEntry} research={currentResearch} />
               <ResearchSummary entry={selectedEntry} research={currentResearch} />
             </> : <div className="section-empty" role="status">
@@ -401,6 +408,7 @@ function App() {
 
           {section === 'sources' && <div className="section-panel sources-page">
             <p className="page-description">Review the products, original files, processing steps, and event reports.</p>
+            {selectedEvent.mode === 'national' && <NationalEvidence entry={selectedEntry} />}
             <ProductGuide event={selectedEvent} entry={selectedEntry} onOpenGuide={openGuide} />
             {currentResearch && <ProcessingProvenance entry={selectedEntry} research={currentResearch} />}
             <section className="source-event-note">

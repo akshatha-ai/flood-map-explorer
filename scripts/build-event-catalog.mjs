@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { attachNational } from './lib/national-catalog.mjs';
 
 import { readFile, rm } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
@@ -966,6 +967,7 @@ async function main() {
     discovered,
     previous?.events,
   );
+  events = events.filter(event => event.country === 'United States' && event.id !== 'us-daily');
   events = await addNoaaObservations(
     events,
     now,
@@ -989,7 +991,7 @@ async function main() {
     schemaVersion: 1,
     generatedAt: now.toISOString(),
     health: healthForBuild(now, previous, diagnostics, messages),
-    events: normalizeEvents(events),
+    events: (await attachNational({events: [...normalizeEvents(events), ...(previous?.events??[]).filter(event=>event.id==='us-daily')]}, outputDirectory, now)).events,
   };
   const errors = validateCatalog(catalog);
   if (errors.length > 0) {

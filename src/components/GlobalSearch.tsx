@@ -80,6 +80,7 @@ async function geocodeWithOpenMeteo(
     count: '6',
     language: 'en',
     format: 'json',
+    countryCode: 'US',
   })
   const response = await fetch(
     `https://geocoding-api.open-meteo.com/v1/search?${params.toString()}`,
@@ -94,6 +95,7 @@ async function geocodeWithOpenMeteo(
   return (payload.results ?? [])
     .filter(
       (place) =>
+        place.country_code === 'US' &&
         Number.isFinite(place.latitude) &&
         Number.isFinite(place.longitude) &&
         place.latitude >= -90 &&
@@ -373,7 +375,7 @@ export function GlobalSearch({
           ))}
           {results.length === 0 && geocodingUnavailable && (
             <li className="global-search__empty">
-              No local matches. Try coordinates such as “51.5074, -0.1278”.
+              No local matches. Try coordinates such as “38.5816, -121.4944”.
             </li>
           )}
         </ul>

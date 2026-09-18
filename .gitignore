@@ -28,3 +28,7 @@ playwright-report/
 # Scheduled FloodLens ingestion output is published to R2, not Git.
 public/data/.preview-sources.json
 public/data/events/
+
+# Optional local geospatial build environment
+.venv-geo/
+__pycache__/

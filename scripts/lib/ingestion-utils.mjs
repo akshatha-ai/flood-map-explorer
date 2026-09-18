@@ -447,10 +447,19 @@ function validateObservation(observation, path, errors) {
   assert(Array.isArray(observation.layers), `${path}.layers`, "must be an array", errors);
   for (const [index, layer] of (observation.layers ?? []).entries()) {
     const layerPath = `${path}.layers[${index}]`;
-    validateKeys(layer, ["kind", "url", "bounds", "attribution"], layerPath, errors);
-    assert(["image", "tilejson"].includes(layer.kind), `${layerPath}.kind`, "is invalid", errors);
+    validateKeys(layer, ["kind", "url", "bounds", "attribution", "crs", "noData", "acquiredAt", "periodEnd", "sourceUrl", "sourceFile", "bytes"], layerPath, errors);
+    assert(["image", "tilejson", "cog"].includes(layer.kind), `${layerPath}.kind`, "is invalid", errors);
     validateLayerUrl(layer.url, `${layerPath}.url`, errors);
     if (layer.bounds) validateBounds(layer.bounds, `${layerPath}.bounds`, errors);
+    if (layer.kind === "cog") {
+      validateBounds(layer.bounds, `${layerPath}.bounds`, errors);
+      assert(Number.isInteger(layer.crs) && (layer.crs===4326 || layer.crs===3857 || (layer.crs>=32601&&layer.crs<=32660)), `${layerPath}.crs`, "unsupported native projection", errors);
+      assert(Number.isInteger(layer.noData) && layer.noData>=0 && layer.noData<=255, `${layerPath}.noData`, "must identify native missing data", errors);
+      assert(Number.isInteger(layer.bytes) && layer.bytes>0, `${layerPath}.bytes`, "must give source object length", errors);
+      validateUrl(layer.sourceUrl, `${layerPath}.sourceUrl`, errors);
+      assert(typeof layer.sourceFile === 'string' && layer.sourceFile.length>0, `${layerPath}.sourceFile`, "required", errors);
+      assert(Number.isFinite(Date.parse(layer.acquiredAt)) && Number.isFinite(Date.parse(layer.periodEnd)) && layer.acquiredAt<=layer.periodEnd, `${layerPath}.acquiredAt`, "invalid source interval", errors);
+    }
     if ("attribution" in layer) {
       assert(typeof layer.attribution === "string", `${layerPath}.attribution`, "must be text", errors);
     }
@@ -491,6 +500,9 @@ function validateEvent(event, path, errors) {
       "summary",
       "caveat",
       "zones",
+      "mode",
+      "minZoom",
+      "domains",
       "dates",
       "news",
     ],

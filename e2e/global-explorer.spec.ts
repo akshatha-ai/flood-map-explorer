@@ -89,22 +89,13 @@ test('discloses processing steps and the AI boundary by keyboard', async ({
   await expect(page.getByText('Reproducible code').first()).toBeVisible()
 })
 
-test('switches from Seattle to the active Nepal event using search', async ({
-  page,
-}) => {
+test('finds the preserved Yukon case and excludes international events', async ({page}) => {
   await page.goto('/')
-  const search = page.getByRole('combobox', {
-    name: 'Search flood events, zones, or places',
-  })
-  await search.fill('Nepal')
-  await page
-    .getByRole('option', {
-      name: 'Nepal floods — Bagmati Province, Nepal Flood event',
-      exact: true,
-    })
-    .click()
-  await expect(page.getByRole('heading', { name: 'Nepal floods' })).toBeVisible()
-  await expect(page).toHaveURL(/event=gdacs-fl-1104124/)
+  const search = page.getByRole('combobox', {name:'Search flood events, zones, or places'})
+  await search.fill('Yukon')
+  await page.getByRole('option', {name:/Downstream Yukon River.*Flood event/}).click()
+  await expect(page).toHaveURL(/event=yukon-2026/)
+  await expect(page.getByRole('heading', {name:'Downstream Yukon River',exact:true})).toBeVisible()
 })
 
 test('moves both maps without inventing coverage for an arbitrary place', async ({
@@ -159,7 +150,7 @@ test('sections retain the selected date and reveal only their own content', asyn
 })
 
 test('opens a shared section directly and handles events without research', async ({ page }) => {
-  await page.goto('/?event=gdacs-fl-1104124&view=research')
+  await page.goto('/?event=yukon-2026&view=research')
   await expect(page.getByRole('heading', { name: 'No research package for this event' })).toBeVisible()
   await page.getByRole('button', { name: 'View Seattle research' }).click()
   await expect(page.getByRole('heading', { name: 'Seattle research summary' })).toBeVisible()
