@@ -447,10 +447,14 @@ function validateObservation(observation, path, errors) {
   assert(Array.isArray(observation.layers), `${path}.layers`, "must be an array", errors);
   for (const [index, layer] of (observation.layers ?? []).entries()) {
     const layerPath = `${path}.layers[${index}]`;
-    validateKeys(layer, ["kind", "url", "bounds", "attribution", "crs", "noData", "acquiredAt", "periodEnd", "sourceUrl", "sourceFile", "bytes"], layerPath, errors);
+    validateKeys(layer, ["kind", "url", "bounds", "attribution", "crs", "noData", "acquiredAt", "periodEnd", "sourceUrl", "sourceFile", "bytes", "encoding"], layerPath, errors);
     assert(["image", "tilejson", "cog"].includes(layer.kind), `${layerPath}.kind`, "is invalid", errors);
     validateLayerUrl(layer.url, `${layerPath}.url`, errors);
     if (layer.bounds) validateBounds(layer.bounds, `${layerPath}.bounds`, errors);
+    if (layer.encoding !== undefined) {
+      const encodings = observation.product === "sar" ? ["siena-rgb-flood-2", "siena-rgb-flood-3"] : ["noaa-vfm-packed"];
+      assert(encodings.includes(layer.encoding), `${layerPath}.encoding`, "unsupported product encoding", errors);
+    }
     if (layer.kind === "cog") {
       validateBounds(layer.bounds, `${layerPath}.bounds`, errors);
       assert(Number.isInteger(layer.crs) && (layer.crs===4326 || layer.crs===3857 || (layer.crs>=32601&&layer.crs<=32660)), `${layerPath}.crs`, "unsupported native projection", errors);
@@ -543,7 +547,11 @@ function validateEvent(event, path, errors) {
   const eventDates = new Set();
   for (const [index, date] of (event.dates ?? []).entries()) {
     const datePath = `${path}.dates[${index}]`;
-    validateKeys(date, ["date", "label", "observations"], datePath, errors);
+    validateKeys(date, ["date", "label", "observations", "revision", "preparedAt", "manifestUrl", "provisional"], datePath, errors);
+    if (date.revision !== undefined) assert(/^[a-f0-9]{24}$/.test(date.revision), `${datePath}.revision`, "must be an immutable source fingerprint", errors);
+    if (date.preparedAt !== undefined) assert(ISO_DATETIME.test(date.preparedAt), `${datePath}.preparedAt`, "must be an ISO timestamp", errors);
+    if (date.manifestUrl !== undefined) validateLayerUrl(date.manifestUrl, `${datePath}.manifestUrl`, errors);
+    if (date.provisional !== undefined) assert(typeof date.provisional === "boolean", `${datePath}.provisional`, "must be boolean", errors);
     assert(ISO_DATE.test(date.date), `${datePath}.date`, "must be an ISO date", errors);
     assert(!eventDates.has(date.date), `${datePath}.date`, "must be unique within the event", errors);
     eventDates.add(date.date);

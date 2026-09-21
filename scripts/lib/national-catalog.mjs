@@ -104,7 +104,7 @@ export async function nationalEvent(dataDirectory, now = new Date()) {
     dates.push({
       date,
       revision: m.revision,
-      preparedAt: m.preparedAt,
+      preparedAt: m.preparedAt ? new Date(m.preparedAt).toISOString() : undefined,
       manifestUrl:
         m.sources.sar[0].url.slice(
           0,

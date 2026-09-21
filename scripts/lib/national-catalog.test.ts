@@ -79,3 +79,32 @@ it('ignores incomplete staging and preserves Seattle and Yukon', async () => {
     await rm(dir, { recursive: true, force: true })
   }
 })
+
+it('validates a generated revision through the complete catalog schema and rejects unknown encodings', async () => {
+  const { readFile, mkdtemp, mkdir, writeFile, rm } = await import('node:fs/promises')
+  const { tmpdir } = await import('node:os')
+  const { join } = await import('node:path')
+  // @ts-expect-error native ingestion module
+  const { validateCatalog } = await import('./ingestion-utils.mjs')
+  const original = JSON.parse(await readFile('public/data/catalog.json', 'utf8'))
+  const manifest = JSON.parse(await readFile('public/data/national/2026-01-14/manifest.json', 'utf8'))
+  const dir = await mkdtemp(join(tmpdir(), 'floodlens-schema-'))
+  try {
+    manifest.date = '2026-09-19'
+    manifest.revision = 'a'.repeat(24)
+    manifest.preparedAt = '2026-09-21T00:00:00.123456Z'
+    for (const product of ['sar', 'viirs']) {
+      manifest.sources[product] = manifest.sources[product].slice(0, 1)
+      manifest.sources[product][0].encoding = product === 'sar' ? 'siena-rgb-flood-3' : 'noaa-vfm-packed'
+    }
+    await mkdir(join(dir, 'national/2026-09-19'), {recursive:true})
+    await writeFile(join(dir, 'national/2026-09-19/manifest.json'), JSON.stringify(manifest))
+    const result = await attachNational(original, dir, new Date('2026-09-21'))
+    expect(validateCatalog(result)).toEqual([])
+    const day = result.events.find((e: {id:string}) => e.id === 'us-daily').dates.find((d: {date:string}) => d.date === '2026-09-19')
+    expect(day.revision).toBe(manifest.revision)
+    expect(day.preparedAt).toBe('2026-09-21T00:00:00.123Z')
+    day.observations.sar.layers[0].encoding = 'unknown-format'
+    expect(validateCatalog(result).join('\n')).toContain('unsupported product encoding')
+  } finally { await rm(dir, {recursive:true,force:true}) }
+})
