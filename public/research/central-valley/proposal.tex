@@ -94,18 +94,34 @@ Keep entire events in development or held-out evaluation sets. Compare the four 
 Before large batch runs, measure wall time, peak memory, and I/O on representative cases. Then design resumable jobs with per-case logs, verified source revisions, and a reusable ancillary cache. CPU parallelism and memory may be useful; this workflow does not establish a GPU requirement. Henry's UMD resources could support these later experiments if access is appropriate, but no HPC account or allocation has been obtained. The batch study has not yet been implemented or run.
 
 \newpage
-\section*{7. Questions for Henry}
+\section*{7. Planned extension: explainable disagreement models}
+The UF groundwater study combines hydrogeologic DRASTIC predictors, CNN/U-Net models, and SHAP~\cite{drastic2026}. Its abstract and UF research summary motivate combining domain knowledge with prediction and explanation. I have not reviewed the full methods and do not claim that the study lacks regional validation or explanation-stability tests. Groundwater vulnerability and flood-product disagreement are different targets.
+
+\textbf{Question.} Can environmental and observation context predict where SAR and VIIRS will disagree on unseen events and regions, and are the explanations stable enough to interpret? This extension is planned, not implemented. It follows the paired-data protocol and a multi-event cohort.
+
+\begin{enumerate}
+\item \textbf{Define the target.} Predict absolute SAR--VIIRS water-fraction difference on eligible pairs after resolving or explicitly varying clear-land semantics. This is disagreement, not which product is correct. Missing observations remain missing. An error model requires independent, time-matched reference labels.
+\item \textbf{Compare simple baselines first.} Compare fixed rules, a constant predictor, a regularized additive model, and boosted trees. Candidate inputs are timing, valid support, land cover, and, if suitably documented and resolved, terrain and antecedent rainfall. Exclude target fractions and their derived differences from predictors; record when inputs become available. Deep networks require evidence that the cohort and baseline results justify them.
+\item \textbf{Evaluate transfer.} Hold out entire events and, with multiple regions, a whole region. Fit models, imputers, and thresholds only on training events. Report held-out disagreement MAE and disagreement-versus-retained-coverage curves against fixed rules, regional/land-cover coverage, and event-bootstrap intervals. These measure consistency; accuracy needs independent labels. Report failed transfer without a general reliability score.
+\item \textbf{Test explanations.} Use additive effects and tree-model SHAP with a documented training-only background and treatment of correlated inputs. Across event-bootstrap refits and seeds, measure ranking agreement and local attribution variation on fixed held-out cases. Test plausible missing ancillary inputs and acquisition shifts within timing bounds; measure prediction degradation and attribution changes. Retrained feature-group ablations provide a separate check. SHAP describes the fitted disagreement model, not hydrologic causation or the internal reasoning of SIENA/VIIRS.
+\item \textbf{Translate only validated results.} A later map could show observed agreement, missing support, timing limits, context associated with predicted disagreement, and explanation stability. A learned score would enter the daily website only after validation for its intended use. Current maps remain observation displays.
+\end{enumerate}
+
+\textbf{Contribution to test.} Does learned context improve disagreement prediction and case selection beyond fixed rules across regions, and when do its explanations change? Adding SHAP alone is not the contribution. A simple baseline winning or explanations failing to transfer are informative results. Novelty and scope need a fuller literature review and mentor input.
+
+\newpage
+\section*{8. Questions for Henry}
 \begin{enumerate}
 \item Your message describes classified flood as 2. The supplied RGB rasters and current \texttt{quick\_look.py} use 3. Does this reflect different product types or versions? Can we cite a stable class specification?
 \item Which Central Valley dates, area, and independent reference labels would best extend your existing 23-date study without duplicating it? Should the primary target be open water or inundation relative to a shared reference mask?
 \item Does the 30--100\% range describe this product version's reporting floor, a detection threshold, or a display convention? How should clear-land classes be interpreted below it?
 \item Can VIIRS provide contributing-pixel times or compositing details, even if no separate uncertainty product exists? Is a conservative interval-based timing treatment appropriate meanwhile?
 \item For larger multi-event experiments, which UMD computing system do you use, and would sponsored access be possible for a high-school research collaborator? I can continue the initial work locally and measure resource needs first.
-\item Does this timing/support evaluation look like a useful publication direction? Which venue and collaborators would you recommend? I can refine this into a full proposal with your feedback.
+\item Would the explainable disagreement model strengthen the timing/support study, or should it follow as a separate project? Which venue and collaborators would you recommend?
 \end{enumerate}
 
-\section*{8. Reproducibility and next deliverables}
-The pilot notebook uses public, checksum-verified inputs and pinned SIENA utilities. Its cells were validated through the equivalent local Python workflow; a hosted Colab run has not been verified. The result file records source checksums, acquisition intervals, method limits, and the integrated processing path. The cell-level CSV records spatially eligible cells and land-cover context.
+\section*{9. Reproducibility and next deliverables}
+The notebook uses public, checksum-verified inputs and pinned SIENA utilities. It was validated locally, not on hosted Colab. The result file records provenance, timing, and method limits; the CSV records eligible cells and land-cover context.
 
 Public project resources (published outputs may lag this draft):
 \begin{itemize}[leftmargin=*,itemsep=3pt,topsep=3pt]
@@ -114,12 +130,13 @@ Public project resources (published outputs may lag this draft):
 \item \href{https://github.com/QingYang6/SIENA/tree/2efb16c7149b022608578429275e311c6cda7764}{SIENA utilities pinned to commit \texttt{2efb16c}}.
 \end{itemize}
 
-After feedback, the next deliverables would be an agreed date/area and reference-label manifest, a checked area-overlap implementation, a prespecified evaluation plan, and a resource estimate for the multi-event study. The September 17 FloodLens publication plan contains the earlier competitive and literature review. This proposal narrows that plan using Henry's September 20 guidance; it does not establish uniqueness.
+Next: agree on dates and reference labels, validate area overlap, prespecify the evaluation, and estimate computing needs. The September 17 publication plan contains the earlier competitive and literature review. This revision adds Henry's guidance and a planned AI extension; it does not establish novelty.
 
 \begin{thebibliography}{9}
 \small
 \bibitem{yang2026} Q. Yang (2026). Operational SAR flood mapping as a full-stack systems problem: an AI-enabled perspective. \textit{Frontiers in Water}, 8, 1871753. \href{https://doi.org/10.3389/frwa.2026.1871753}{doi:10.3389/frwa.2026.1871753}.
 \bibitem{li2018} S. Li et al. (2018). Automatic near real-time flood detection using Suomi-NPP/VIIRS data. \textit{Remote Sensing of Environment}, 204, 672--689. \href{https://doi.org/10.1016/j.rse.2017.09.032}{doi:10.1016/j.rse.2017.09.032}.
 \bibitem{noaa} NOAA (2021). \textit{VIIRS Flood Mapping: Algorithm Theoretical Basis Document}, v1.0, Sections 2.3.2.6--2.3.2.7. \href{https://www.star.nesdis.noaa.gov/jpss/documents/ATBD/ATBD_VIIRS_Flood_Mapping_v1.0.pdf}{NOAA ATBD}.
+\bibitem{drastic2026} \textit{Interpretable deep-learning DRASTIC for statewide nitrate-vulnerability mapping in Florida's surficial aquifer system} (2026). Progress in Disaster Science, 31, 100677. \href{https://doi.org/10.1016/j.pdisas.2026.100677}{doi:10.1016/j.pdisas.2026.100677} (abstract reviewed); \href{https://blogs.ifas.ufl.edu/swsdept/2026/08/28/groundwater-vulnerability/}{UF research summary}.
 \end{thebibliography}
 \end{document}
