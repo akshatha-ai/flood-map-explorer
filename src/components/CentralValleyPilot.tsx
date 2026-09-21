@@ -21,7 +21,7 @@ export function CentralValleyPilot() {
   const [failed, setFailed] = useState(false)
   useEffect(() => {
     const controller = new AbortController()
-    fetch(base + 'result.json', { signal: controller.signal })
+    fetch(base + 'result.json', { signal: controller.signal, cache: 'no-cache' })
       .then((r) => {
         if (!r.ok) throw Error('Pilot unavailable')
         return r.json()
