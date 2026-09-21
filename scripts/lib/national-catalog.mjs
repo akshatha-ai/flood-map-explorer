@@ -3,7 +3,11 @@ import { resolve } from 'node:path'
 import { SAR_LEGEND, VIIRS_LEGEND } from '../data/launch-events.mjs'
 export const PINNED_DATES = ['2026-01-14']
 export function retainDates(dates, now = new Date(), days = 7) {
-  const end = new Date(Date.parse(now.toISOString().slice(0, 10) + 'T00:00:00Z') - 86400000).toISOString().slice(0, 10)
+  const end = new Date(
+    Date.parse(now.toISOString().slice(0, 10) + 'T00:00:00Z') - 86400000,
+  )
+    .toISOString()
+    .slice(0, 10)
   const start = new Date(Date.parse(end + 'T00:00:00Z') - (days - 1) * 86400000)
     .toISOString()
     .slice(0, 10)
@@ -25,8 +29,12 @@ export async function nationalEvent(dataDirectory, now = new Date()) {
     now,
   )) {
     let text
-    try { text = await readFile(resolve(dir, date, 'manifest.json'), 'utf8') }
-    catch (error) { if (error.code === 'ENOENT') continue; throw error }
+    try {
+      text = await readFile(resolve(dir, date, 'manifest.json'), 'utf8')
+    } catch (error) {
+      if (error.code === 'ENOENT') continue
+      throw error
+    }
     const m = JSON.parse(text)
     if (m.date !== date || m.schemaVersion !== 1)
       throw new Error(`Invalid day manifest: ${date}`)
@@ -97,7 +105,11 @@ export async function nationalEvent(dataDirectory, now = new Date()) {
       date,
       revision: m.revision,
       preparedAt: m.preparedAt,
-      manifestUrl: m.sources.sar[0].url.slice(0, m.sources.sar[0].url.lastIndexOf('/') + 1) + 'manifest.json',
+      manifestUrl:
+        m.sources.sar[0].url.slice(
+          0,
+          m.sources.sar[0].url.lastIndexOf('/') + 1,
+        ) + 'manifest.json',
       label: 'Available U.S. satellite observations',
       observations,
     })
@@ -174,11 +186,19 @@ export async function attachNational(catalog, dataDirectory, now = new Date()) {
     merged.dates = retainDates([...entries.keys()], now).map((d) =>
       entries.get(d),
     )
-    merged.dates = merged.dates.map(d => ({ ...d, provisional: !PINNED_DATES.includes(d.date) && Date.parse(now.toISOString().slice(0,10)) - Date.parse(d.date) <= 2 * 86400000 }))
+    merged.dates = merged.dates.map((d) => ({
+      ...d,
+      provisional:
+        !PINNED_DATES.includes(d.date) &&
+        Date.parse(now.toISOString().slice(0, 10)) - Date.parse(d.date) <=
+          2 * 86400000,
+    }))
     if (merged.dates.length) {
       merged.startDate = merged.dates[0].date
       merged.endDate = merged.dates.at(-1).date
-      merged.status = merged.dates.some(d => !PINNED_DATES.includes(d.date)) ? 'monitoring' : 'archive'
+      merged.status = merged.dates.some((d) => !PINNED_DATES.includes(d.date))
+        ? 'monitoring'
+        : 'archive'
       events.push(merged)
     }
   }

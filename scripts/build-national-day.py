@@ -95,18 +95,29 @@ def convert(job, out, url_prefix=None):
                     raise ValueError(f"Non-lossless conversion: {name}")
                 counts += np.bincount(a.ravel(), minlength=256)[:256]
             overview_levels = dst.overviews(1)
-        encoding = 'noaa-vfm-packed'
-        if product == 'sar':
+        encoding = "noaa-vfm-packed"
+        if product == "sar":
             palette = src.colormap(1)
             # The delivered RGB archive uses 3; support documented 2 only when
             # the source palette corroborates it. Never reinterpret by email alone.
             red = lambda c: c[0] > 150 and c[1] < 100 and c[2] < 100
-            flood_class = 3 if red(palette.get(3, (0,0,0))) else 2 if red(palette.get(2, (0,0,0))) else None
-            if flood_class is None or any(counts[i] for i in range(256) if i not in [0,1,flood_class,255]):
-                raise ValueError(f'Unrecognized SIENA encoding: {name}')
-            encoding = f'siena-rgb-flood-{flood_class}'
-        elif any(counts[i] for i in range(256) if i not in [0,1,15,16,17,20,27,30,38,50,99,255,*range(100,201)]):
-            raise ValueError(f'Unrecognized VIIRS encoding: {name}')
+            flood_class = (
+                3
+                if red(palette.get(3, (0, 0, 0)))
+                else 2 if red(palette.get(2, (0, 0, 0))) else None
+            )
+            if flood_class is None or any(
+                counts[i] for i in range(256) if i not in [0, 1, flood_class, 255]
+            ):
+                raise ValueError(f"Unrecognized SIENA encoding: {name}")
+            encoding = f"siena-rgb-flood-{flood_class}"
+        elif any(
+            counts[i]
+            for i in range(256)
+            if i
+            not in [0, 1, 15, 16, 17, 20, 27, 30, 38, 50, 99, 255, *range(100, 201)]
+        ):
+            raise ValueError(f"Unrecognized VIIRS encoding: {name}")
         times = re.findall(r"(\d{8}T\d{6})", name)
         if product == "viirs":
             t = re.search(r"_s(\d{8})(\d{6})\d*_e(\d{8})(\d{6})", name)
@@ -150,8 +161,12 @@ def main():
     p.add_argument("--sar-id", default="1lUVcNB_ggyA7Sl2m_l342HJOmKEXwfQW")
     p.add_argument("--cache", default="/tmp/floodlens-national")
     p.add_argument("--output", default=str(ROOT / "public/data/national"))
-    p.add_argument("--revision", help="Immutable revision subdirectory for scheduled ingestion")
-    p.add_argument("--refresh", action="store_true", help="Recheck mutable provider bytes")
+    p.add_argument(
+        "--revision", help="Immutable revision subdirectory for scheduled ingestion"
+    )
+    p.add_argument(
+        "--refresh", action="store_true", help="Recheck mutable provider bytes"
+    )
     a = p.parse_args()
     if datetime.date.fromisoformat(a.date).isoformat() != a.date:
         raise ValueError("Invalid date")
@@ -160,11 +175,11 @@ def main():
     start = time.time()
     cache = Path(a.cache)
     cache.mkdir(parents=True, exist_ok=True)
-    if a.revision and not re.fullmatch(r'[a-f0-9]{24}', a.revision):
-        raise ValueError('Invalid revision')
+    if a.revision and not re.fullmatch(r"[a-f0-9]{24}", a.revision):
+        raise ValueError("Invalid revision")
     out = Path(a.output) / a.date
     if a.revision:
-        out = out / 'revisions' / a.revision
+        out = out / "revisions" / a.revision
     out.mkdir(parents=True, exist_ok=True)
     zip_path = cache / (a.date + "-" + a.sar_id + ".zip")
     sar_url = f"https://drive.google.com/file/d/{a.sar_id}/view"
@@ -181,7 +196,7 @@ def main():
                 # Do not extract archive paths: flatten known TIFF entries to avoid ZIP traversal.
                 path = cache / Path(n).name
                 if path.name in seen:
-                    raise ValueError(f'Duplicate source name: {path.name}')
+                    raise ValueError(f"Duplicate source name: {path.name}")
                 seen.add(path.name)
                 if a.date.replace("-", "") + "T" not in path.name:
                     raise ValueError(
@@ -228,7 +243,9 @@ def main():
         jobs.extend(pool.map(get_viirs, selected.values()))
     rows = {"sar": [], "viirs": []}
     for job in jobs:
-        prefix = f'data/national/{a.date}' + (f'/revisions/{a.revision}' if a.revision else '')
+        prefix = f"data/national/{a.date}" + (
+            f"/revisions/{a.revision}" if a.revision else ""
+        )
         result = convert(job, out, prefix)
         if result:
             rows[result[0]].append(result[1])
