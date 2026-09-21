@@ -12,8 +12,8 @@ This document describes the national-day implementation and its operating proced
 - [x] Add Sacramento/Alaska/Florida jumps and U.S. place search. Shared links now preserve the map position and zoom.
 - [x] Preserve original pixels, CRS, and no-data values with lossless compression; verify every full-resolution pixel against the input.
 - [x] Record file counts, source/prepared bytes, native dimensions, class counts, checksums and compression measurements in the processing manifest.
-- [x] Prepare a manual daily-ingestion workflow and rolling 14-day catalog policy, preserving the January case and existing event examples.
-- [ ] Enable unattended daily operation: requires a stable source index or delivery mechanism for each day's SIENA archive. The app explicitly labels the available package as historical.
+- [x] Prepare a manual daily-ingestion workflow and rolling seven-completed-UTC-day catalog policy, preserving the January case and existing event examples.
+- [x] Implement daily source discovery and ingestion using the public SIENA distribution folder and NOAA S3 inventory. Live execution is verified separately from configuration.
 
 Additional implemented features: native-pixel evidence inspector, independent source intervals, explicit missing/cloud/ice states, downloadable evidence JSON, full source inventory, failed-load/retry behavior, lossless/checksum checks, and pre-publication HTTP Range/CORS checks.
 
@@ -52,9 +52,15 @@ Then deploy the app through the existing Pages workflow and verify rendered over
 
 ## Retention and reproducibility
 
-`retainDates` keeps the current UTC day and preceding 13 days, plus the pinned January 14 demonstration. Seattle/Yukon are separate preserved events. A failed build leaves the previous published catalog intact. Concurrent publications share the same workflow concurrency group.
+The daily workflow (`rolling-national.yml`) runs at 10:43 UTC and can be dispatched manually. GitHub scheduling is best effort; this is not a delivery-time SLA. It discovers SIENA archives from the public folder listing and VIIRS one-day composites from NOAA S3. The listing parser validates dates/IDs and fails closed if access or markup changes. No Google account or Drive credential is stored.
 
-This is logical catalog retention. No existing objects are deleted automatically. For a true bounded-storage operational service, use a separate rolling-object prefix with a lifecycle policy that excludes pinned case files, then verify pinned examples remain readable. Source delivery, seasonal storage variability, processing failure alerts, and physical retention must be settled before describing this as an unattended daily service.
+The window is the seven completed UTC days (yesterday and the preceding six). January 14 is pinned separately, and Seattle/Yukon remain separate permanent events. Missing paired products appear as pending in Sources; another date is never substituted. Recent SIENA files are provisional for two days. All seven ZIPs are rechecked by content hash so updates under the same Drive ID are detected. NOAA keys/ETags also contribute to the immutable revision. Inventory changes during processing reject that build.
+
+Each changed day is fully verified before staging. A failed day keeps its last published revision while it remains in the window. Raster uploads and HTTP Range/CORS checks precede the catalog update. Workflow failures are visible in GitHub Actions; configure GitHub notification preferences for email alerts. Sources shows the last checked timestamp and individual pending/failed dates.
+
+Old rolling revisions leave the catalog immediately and enter a 48-hour deletion grace period for cached readers. Cleanup is restricted to pipeline-owned `national/YYYY-MM-DD/revisions/<hash>/` objects. January 14, Seattle/Yukon, and all provider originals are excluded. Failed uploads can leave unreferenced objects; these require operator review, never broad bucket deletion. All ingestion workflows use one concurrency group.
+
+The deployed architecture is GitHub Pages plus Cloudflare R2. The existing GitHub runner and Cloudflare secrets are sufficient for the current daily workload; no GCP scheduler is required. Revisit Cloud Run Jobs plus Cloud Scheduler if processing exceeds runner limits or a tighter operational SLA is needed.
 
 ## Research boundary
 

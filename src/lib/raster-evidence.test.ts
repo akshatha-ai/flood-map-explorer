@@ -47,3 +47,11 @@ describe('native raster evidence', () => {
     }
   })
 })
+
+it('uses the declared source encoding instead of silently changing class meanings', () => {
+  expect(evidenceStatus('sar', 2)).toBe('unclassified')
+  expect(evidenceStatus('sar', 2, 'siena-rgb-flood-2')).toBe('observed')
+  expect(classColor('sar', 2, 'siena-rgb-flood-2')).toEqual(classColor('sar', 3))
+  expect(classLabel('viirs', 130)).toContain('30%')
+  expect(classLabel('viirs', 30)).toMatch(/cloud/i)
+})

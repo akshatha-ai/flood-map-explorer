@@ -13,6 +13,7 @@ export function NationalEvidence({ entry }: { entry: EventDate }) {
       aria-label="National archive evidence"
     >
       <h2>What is available on {entry.date}</h2>
+      {entry.provisional && <p>Provisional source archive: SIENA may revise this date for one–two days.</p>}
       <p>
         {sar.length} SAR scenes · {viirs.length} VIIRS tiles ·{' '}
         {(bytes / 1e6).toFixed(1)} MB prepared imagery
@@ -58,9 +59,7 @@ export function NationalEvidence({ entry }: { entry: EventDate }) {
         cannot be treated as equivalent measurements.
       </p>
       <p>
-        The January archive is a historical demonstration. The ingestion tools
-        retain a rolling 14-day catalog plus pinned examples; automated daily
-        availability still depends on receiving each SIENA archive.
+        The scheduled pipeline keeps seven completed UTC days, with January 14, Seattle and Yukon retained permanently. Recent archives can be revised for one–two days. No independent accuracy or calibrated uncertainty is implied by these processing checks.
       </p>
     </section>
   )

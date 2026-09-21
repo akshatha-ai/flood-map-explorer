@@ -161,8 +161,8 @@ export async function inspectPoint(
       rows.push({
         product,
         value: v[0],
-        label: classLabel(product, v[0]),
-        status: evidenceStatus(product, v[0]),
+        label: classLabel(product, v[0], source.encoding),
+        status: evidenceStatus(product, v[0], source.encoding),
         acquiredAt: source.acquiredAt,
         periodEnd: source.periodEnd,
         sourceUrl: source.sourceUrl,
@@ -235,7 +235,7 @@ export function createCogLayer(
           )
           for (let i = 0; i < values.length; i++)
             if (values[i] !== 255 && values[i] !== source.noData)
-              rgba.set(classColor(product, values[i]), i * 4)
+              rgba.set(classColor(product, values[i], source.encoding), i * 4)
         }
         c.signal.throwIfAborted()
         tile.getContext('2d')!.putImageData(new ImageData(rgba, 256, 256), 0, 0)

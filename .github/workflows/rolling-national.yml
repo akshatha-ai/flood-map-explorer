@@ -1,0 +1,74 @@
+name: Update daily national satellite maps
+on:
+  schedule:
+    - cron: '43 10 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: floodlens-event-ingestion
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      R2_BUCKET: flood-map-data
+      FLOODLENS_ASSET_BASE: https://pub-f93f7d9aa0c645bdaff6605e5c450bdd.r2.dev/derived
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: scripts/requirements-geo.txt
+      - run: npm ci
+      - run: pip install -r scripts/requirements-geo.txt
+      - name: Test source discovery and publication boundaries
+        run: |
+          python -m unittest discover -s scripts/tests -v
+          npm test
+      - name: Restore last good published catalog
+        run: |
+          npx --yes wrangler@4 r2 object get flood-map-data/derived/catalog.json --file public/data/catalog.json --remote
+          cp public/data/catalog.json public/data/previous-catalog.json
+      - name: Discover and prepare seven completed UTC days
+        run: python scripts/prepare-rolling.py
+      - name: Attach validated days and preserve permanent examples
+        run: |
+          npm run national:catalog
+          npm run check:data
+      - name: Publish immutable assets then catalog and apply retention
+        run: node scripts/publish-rolling.mjs
+      - name: Record source availability and report processing failures
+        if: always()
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path('public/data/update-status.json')
+          if not p.exists():
+              raise SystemExit('No ingestion report: previous public catalog retained')
+          r=json.loads(p.read_text())
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+              f.write('## National satellite update\n\n')
+              for d in r['days']:
+                  f.write(f"- {d['date']}: {d['status']}. {d.get('reason','')}\n")
+              f.write('\nJanuary 14, Seattle and Yukon are permanent showcases. Pending sources are not replaced with another date.\n')
+          if any(d['status']=='failed' for d in r['days']):
+              raise SystemExit('One or more dates failed; see report. Previously published dates retained within window.')
+          PY
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: national-update-${{ github.run_id }}
+          path: |
+            public/data/update-status.json
+            public/data/catalog.json
+          retention-days: 14

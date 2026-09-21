@@ -2,8 +2,8 @@ import { readdir, readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { SAR_LEGEND, VIIRS_LEGEND } from '../data/launch-events.mjs'
 export const PINNED_DATES = ['2026-01-14']
-export function retainDates(dates, now = new Date(), days = 14) {
-  const end = now.toISOString().slice(0, 10)
+export function retainDates(dates, now = new Date(), days = 7) {
+  const end = new Date(Date.parse(now.toISOString().slice(0, 10) + 'T00:00:00Z') - 86400000).toISOString().slice(0, 10)
   const start = new Date(Date.parse(end + 'T00:00:00Z') - (days - 1) * 86400000)
     .toISOString()
     .slice(0, 10)
@@ -24,9 +24,10 @@ export async function nationalEvent(dataDirectory, now = new Date()) {
     names.filter((n) => /^\d{4}-\d{2}-\d{2}$/.test(n)),
     now,
   )) {
-    const m = JSON.parse(
-      await readFile(resolve(dir, date, 'manifest.json'), 'utf8'),
-    )
+    let text
+    try { text = await readFile(resolve(dir, date, 'manifest.json'), 'utf8') }
+    catch (error) { if (error.code === 'ENOENT') continue; throw error }
+    const m = JSON.parse(text)
     if (m.date !== date || m.schemaVersion !== 1)
       throw new Error(`Invalid day manifest: ${date}`)
     const observations = {}
@@ -48,6 +49,7 @@ export async function nationalEvent(dataDirectory, now = new Date()) {
             'sourceUrl',
             'sourceFile',
             'bytes',
+            'encoding',
           ]
             .filter((k) => s[k] !== undefined)
             .map((k) => [
@@ -93,6 +95,9 @@ export async function nationalEvent(dataDirectory, now = new Date()) {
     }
     dates.push({
       date,
+      revision: m.revision,
+      preparedAt: m.preparedAt,
+      manifestUrl: m.sources.sar[0].url.slice(0, m.sources.sar[0].url.lastIndexOf('/') + 1) + 'manifest.json',
       label: 'Available U.S. satellite observations',
       observations,
     })
@@ -122,9 +127,9 @@ export async function nationalEvent(dataDirectory, now = new Date()) {
     center: [38.5816, -121.4944],
     zoom: 8,
     summary:
-      'Available SIENA SAR and NOAA VIIRS products for a full UTC day across CONUS and Alaska, loaded on demand. January 14 is a fixed historical demonstration; this is not a live feed.',
+      'Available SIENA SAR and NOAA VIIRS daily composites across CONUS and Alaska, loaded on demand. Seven completed UTC days are refreshed daily; January 14 remains a permanent showcase.',
     caveat:
-      'No classification is generated for unobserved areas. Optical composites combine observations over a time interval. Source footprints extend outside the U.S.; this study view is not a political-boundary mask. A daily update requires a supplied SIENA archive and successful processing of both products. Pinned examples are retained alongside a 14-day rolling catalog policy.',
+      'No classification is generated for unobserved areas. Optical composites combine observations over a time interval. Source footprints extend outside the U.S.; this study view is not a political-boundary mask. Only successfully processed paired days are published. Recent SIENA files can change for one–two days. Seattle, Yukon and January 14 remain permanent showcases alongside the seven-day window.',
     zones: [
       {
         id: 'sacramento',
@@ -169,9 +174,11 @@ export async function attachNational(catalog, dataDirectory, now = new Date()) {
     merged.dates = retainDates([...entries.keys()], now).map((d) =>
       entries.get(d),
     )
+    merged.dates = merged.dates.map(d => ({ ...d, provisional: !PINNED_DATES.includes(d.date) && Date.parse(now.toISOString().slice(0,10)) - Date.parse(d.date) <= 2 * 86400000 }))
     if (merged.dates.length) {
       merged.startDate = merged.dates[0].date
       merged.endDate = merged.dates.at(-1).date
+      merged.status = merged.dates.some(d => !PINNED_DATES.includes(d.date)) ? 'monitoring' : 'archive'
       events.push(merged)
     }
   }

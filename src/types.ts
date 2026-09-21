@@ -16,6 +16,7 @@ export interface LegendItem {
 }
 
 export interface ObservationLayer {
+  encoding?: string
   crs?: number
   noData?: number | null
   acquiredAt?: string | null
@@ -47,6 +48,10 @@ export interface Observation {
 }
 
 export interface EventDate {
+  revision?: string
+  preparedAt?: string
+  manifestUrl?: string
+  provisional?: boolean
   date: string
   label: string
   observations: Partial<Record<ProductKey, Observation>>

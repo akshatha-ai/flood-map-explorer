@@ -1,3 +1,5 @@
+import { SourceReferences } from './components/SourceReferences'
+import { DailyUpdateStatus } from './components/DailyUpdateStatus'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { NationalEvidence } from './components/NationalEvidence'
 import { FloodMap } from './components/FloodMap'
@@ -409,6 +411,8 @@ function App() {
           {section === 'sources' && <div className="section-panel sources-page">
             <p className="page-description">Review the products, original files, processing steps, and event reports.</p>
             {selectedEvent.mode === 'national' && <NationalEvidence entry={selectedEntry} />}
+            <SourceReferences />
+            {selectedEvent.mode === 'national' && <DailyUpdateStatus />}
             <ProductGuide event={selectedEvent} entry={selectedEntry} onOpenGuide={openGuide} />
             {currentResearch && <ProcessingProvenance entry={selectedEntry} research={currentResearch} />}
             <section className="source-event-note">

@@ -1,9 +1,10 @@
 import type { ProductKey } from '../types'
 import colors from '../../scripts/data/viirs-colors.json'
 
-export function classLabel(product: ProductKey, value: number | null): string {
+export function classLabel(product: ProductKey, value: number | null, encoding?: string): string {
   if (value === null || value === 255 || !Number.isFinite(value))
     return 'No observation'
+  if (product === 'sar' && encoding === 'siena-rgb-flood-2' && value === 2) return 'Observed flood'
   if (product === 'sar')
     return (
       (
@@ -37,11 +38,11 @@ export function classLabel(product: ProductKey, value: number | null): string {
     )[value] ?? `Unclassified (${value})`
   )
 }
-export function classColor(product: ProductKey, value: number): number[] {
+export function classColor(product: ProductKey, value: number, encoding?: string): number[] {
   if (product === 'sar')
     return value === 1
       ? [37, 93, 245, 125]
-      : value === 3
+      : value === (encoding === 'siena-rgb-flood-2' ? 2 : 3)
         ? [255, 58, 78, 255]
         : [0, 0, 0, 0]
   return [15, 20, 27, 30, 38, 50, 99].includes(value) ||
@@ -49,7 +50,7 @@ export function classColor(product: ProductKey, value: number): number[] {
     ? (colors as Record<number, number[]>)[value]
     : [0, 0, 0, 0]
 }
-export function evidenceStatus(product: ProductKey, value: number | null) {
+export function evidenceStatus(product: ProductKey, value: number | null, encoding?: string) {
   if (
     value === null ||
     value === 255 ||
@@ -59,7 +60,7 @@ export function evidenceStatus(product: ProductKey, value: number | null) {
     return 'missing'
   if (product === 'viirs' && [20, 27, 30, 38, 50].includes(value))
     return 'obscured'
-  if (product === 'sar' && ![1, 3].includes(value)) return 'unclassified'
+  if (product === 'sar' && ![1, encoding === 'siena-rgb-flood-2' ? 2 : 3].includes(value)) return 'unclassified'
   if (
     product === 'viirs' &&
     ![15, 16, 17, 99, 100].includes(value) &&

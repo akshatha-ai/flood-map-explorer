@@ -428,7 +428,7 @@ export function FloodMap({ event, entry, focus, research, active = true, onViewC
     <section className="comparison-card" aria-label="Linked flood map comparison">
       {observations.viirs?.status === 'available' && <p className="viirs-conditions-note">VIIRS: gray clouds block the optical view; white is snow and cyan is ice. Compare with SAR when clouds obscure the ground.</p>}
       {event.mode==='national' && <div className="national-tools">
-        <span>{entry.date} archive · imagery loads as you explore · zoom in for detail</span>
+        <span>{entry.date}{entry.provisional ? ' · provisional' : ''} · imagery loads as you explore · zoom in for detail</span>
         <div>{event.zones.map(zone=><button key={zone.id} onClick={()=>goToZone(zone.center,zone.zoom)}>{zone.name}</button>)}</div>
       </div>}
       <div className="comparison-toolbar">

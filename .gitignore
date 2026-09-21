@@ -32,3 +32,8 @@ public/data/events/
 # Optional local geospatial build environment
 .venv-geo/
 __pycache__/
+public/data/update-status.json
+public/data/previous-catalog.json
+public/data/retention-queue.json
+public/data/national/*/revisions/
+public/data/national/*/manifest.json
