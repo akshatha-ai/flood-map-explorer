@@ -1,0 +1,104 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx,booktabs,enumitem,xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\parskip}{6pt}
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=3pt}
+\hypersetup{pdftitle={FloodLens research proposal},pdfauthor={Akshatha Arunkumar}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries FloodLens: when is a SAR--VIIRS\\[3pt] flood comparison interpretable?}\par
+\vspace{7pt}
+{\large Akshatha Arunkumar}\par
+Draft for discussion with Qing (Henry) Yang\quad |\quad September 20, 2026
+\end{center}
+\vspace{2pt}
+\textbf{Research question.} Can explicit rules for spatial support, water definitions, and acquisition timing reduce misleading SAR--VIIRS comparisons while retaining useful coverage?
+
+\section*{1. Proposed contribution}
+I would like to test a reproducible comparison protocol and measure its error-versus-coverage tradeoff. The aim is to determine when two satellite flood products can support a meaningful comparison, and when the available observations should lead us to withhold a summary score.
+
+Neither the viewer nor a simple Central Valley product comparison is a novelty claim. Henry's SIENA paper already reports a 23-date Central Valley evaluation~\cite{yang2026}. The proposed extension is to isolate the effects of spatial support, water definitions, and timing, with independent reference labels where available. A broader literature review is still needed before claiming originality. VIIRS flood detection provides an established starting point for understanding the optical product~\cite{li2018}.
+
+\section*{2. A small, reproducible starting experiment}
+Start with a fixed Central Valley area of interest, $[-121.80,\,38.50,\,-121.45,\,38.85]$ in longitude/latitude degrees (west, south, east, north), and a short sequence of wet and dry dates selected with Henry. The implemented feasibility case uses January 14, 2026:
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Input or check & Pilot value \\
+\midrule
+Raw SIENA SAR acquisition & 02:08:01--02:08:26 UTC \\
+NOAA VIIRS one-day composite interval & 19:54:54--22:49:51 UTC \\
+Complete native VIIRS cells & 10,609 \\
+Cells passing the spatial/observability mask & 9,667 (91.1\%) \\
+Gap from SAR end to VIIRS interval start & 17.77 hours \\
+Illustrative temporal exclusion threshold & 6 hours \\
+\bottomrule
+\end{tabular}
+\end{center}
+The workflow exercises SIENA's crop, merge, and nearest-neighbor reprojection helpers. It also reads a small ESA WorldCover sample through SIENA's ancillary tile index. No detector is run; land cover supplies context, not reference truth.
+
+Binary SAR water is aggregated onto the native VIIRS grid. VIIRS is not upsampled to manufacture independent 30\,m observations. The pilot requires at least 99\% valid SAR support, excludes cells with more than 1\% SIENA reference water, and excludes VIIRS cloud, ice, shadow, unknown fractions, and normal-water classes.
+
+\textbf{What this establishes.} The inputs can be aligned and audited on a common grid. It does not establish flood-mapping accuracy or general validity. The 17.77-hour gap exceeds the illustrative six-hour gate, so the pilot withholds a headline agreement score. This threshold is a testable choice, not a calibrated confidence probability.
+
+\newpage
+\section*{3. Pilot visualization and remaining limitations}
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.9\linewidth]{comparison.png}
+\caption{January 14 Central Valley feasibility case. SAR water fraction is aggregated onto the VIIRS grid; the right panel shows spatially eligible support. Excluded cells are gray. These maps illustrate spatial processing only. The 17.77-hour timing gap prevents a headline comparison under the illustrative six-hour rule.}
+\end{figure}
+
+The GDAL weighted-average implementation is a numerical prototype, not exact geodesic polygon intersection. Before a paper experiment, it should be validated against or replaced by exact area overlap, including tests at scene edges and under grid shifts. Pixel-level VIIRS contributing times and calibrated quality products are unavailable. Exported per-cell differences are diagnostic quantities; neither product is treated as ground truth.
+
+\section*{4. Experiment after the pilot}
+Compare four progressively more controlled approaches:
+\begin{enumerate}
+\item \textbf{Date-matched baseline:} naive binary overlap for products assigned to the same date.
+\item \textbf{Common support:} shared valid observations and consistent water definitions.
+\item \textbf{Native-footprint aggregation:} aggregate SAR water fraction over the VIIRS observation footprint.
+\item \textbf{Timing and observability rules:} add prespecified exclusion rules to the native-footprint method.
+\end{enumerate}
+
+Evaluate methods at matched retained coverage so that removing difficult observations alone does not appear to be a methodological improvement. Test sensitivity to timing thresholds, reference-water masks, geolocation shifts, and the weighted-average approximation. Freeze thresholds before held-out evaluation and keep whole events together; neighboring pixels are not independent samples.
+
+\textbf{With independent labels:} use time-stamped aerial imagery or manually reviewed optical reference labels to measure flood-area and classification error versus retained cells and event-days. Report event-level or spatial-block uncertainty intervals, with the sampling unit stated explicitly.
+
+\textbf{Without independent labels:} report inter-product agreement, retained coverage, and timing sensitivity only. Such an analysis can reveal where interpretation is difficult, but cannot establish which product is more accurate.
+
+\textbf{Staged scope:} review the Central Valley workflow and reference labels first. Extend to Yukon, Lower Mississippi, and South Florida only after those choices are settled. The small feasibility case is a starting point, not a completed paper result.
+
+\newpage
+\section*{5. Questions for Henry}
+\begin{enumerate}
+\item Your message describes classified flood as 2. The supplied RGB rasters and current \texttt{quick\_look.py} use 3. Does this reflect different product types or versions? Can we cite a stable class specification?
+\item Which Central Valley dates, area, and independent reference labels would best extend your existing 23-date study without duplicating it? Should the primary target be open water or inundation relative to a shared reference mask?
+\item Can VIIRS provide contributing-pixel times or compositing details, even if no separate uncertainty product exists? Is a conservative interval-based timing treatment appropriate meanwhile?
+\item Does this timing/support evaluation look like a useful publication direction? Which venue and collaborators would you recommend? I can refine this into a full proposal with your feedback.
+\end{enumerate}
+
+\section*{6. Reproducibility and next deliverables}
+The pilot notebook uses public, checksum-verified inputs and pinned SIENA utilities. Its cells were validated through the equivalent local Python workflow; a hosted Colab run has not been verified. The result file records source checksums, acquisition intervals, method limits, and utility checks. The cell-level CSV records the spatially eligible cells.
+
+\begin{itemize}[leftmargin=*,itemsep=3pt,topsep=3pt]
+\item \href{https://akshatha-ai.github.io/flood-map-explorer/}{FloodLens website} and \href{https://akshatha-ai.github.io/flood-map-explorer/research/central-valley/central-valley.ipynb}{reproducible Central Valley notebook}.
+\item \href{https://akshatha-ai.github.io/flood-map-explorer/research/central-valley/result.json}{Pilot result and provenance} and \href{https://akshatha-ai.github.io/flood-map-explorer/research/central-valley/pairs.csv}{eligible-cell CSV}.
+\item \href{https://github.com/QingYang6/SIENA/tree/2efb16c7149b022608578429275e311c6cda7764}{SIENA utilities pinned to commit \texttt{2efb16c}}.
+\end{itemize}
+
+After feedback, the next deliverables would be an agreed date/area and reference-label manifest, a checked area-overlap implementation, and a prespecified evaluation plan. The September 17 FloodLens publication plan contains the earlier competitive and literature review. This proposal narrows that plan using Henry's September 20 guidance; it does not establish uniqueness.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{yang2026} Q. Yang (2026). Operational SAR flood mapping as a full-stack systems problem: an AI-enabled perspective. \textit{Frontiers in Water}, 8, 1871753. \href{https://doi.org/10.3389/frwa.2026.1871753}{doi:10.3389/frwa.2026.1871753}.
+\bibitem{li2018} S. Li et al. (2018). Automatic near real-time flood detection using Suomi-NPP/VIIRS data. \textit{Remote Sensing of Environment}, 204, 672--689. \href{https://doi.org/10.1016/j.rse.2017.09.032}{doi:10.1016/j.rse.2017.09.032}.
+\end{thebibliography}
+\end{document}

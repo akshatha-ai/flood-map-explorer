@@ -2,6 +2,8 @@
 
 Draft for discussion with Qing (Henry) Yang · September 20, 2026 · Akshatha Arunkumar
 
+[Typeset proposal (PDF)](proposal.pdf) · [LaTeX source](proposal.tex)
+
 ## Question and contribution to test
 
 Can explicit rules for spatial support, water definitions and acquisition timing reduce misleading SAR–VIIRS comparisons while retaining useful coverage? The proposed contribution is a reproducible comparison protocol and a measured error-versus-coverage tradeoff. Neither the viewer nor a simple Central Valley product comparison is a novelty claim: Henry's 2026 SIENA paper already reports a 23-date Central Valley evaluation. A broader literature check is still needed before claiming originality.
