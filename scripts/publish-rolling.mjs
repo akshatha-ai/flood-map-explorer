@@ -39,11 +39,15 @@ if(JSON.stringify(live)!==JSON.stringify(catalog))throw Error('Catalog readback 
 // Retention only touches revisions this pipeline previously published. A grace
 // period protects readers still using a cached catalog. Permanent examples and
 // provider originals can never pass ownedRevisionPath.
-const now=Date.now();let queue=[]
-try {const r=await fetch(base+'/retention-queue.json',{cache:'no-store'});if(r.ok)queue=(await r.json()).objects??[];else if(r.status!==404)throw Error('Cannot read retention queue')}catch(e){throw Error('Retention read failed: '+e.message)}
-const existing=new Set(queue.map(x=>x.path))
-for(const path of retiredObjects(previous,catalog,base))if(!existing.has(path))queue.push({path,after:new Date(now+48*3600000).toISOString()})
+const now=Date.now();let queue=[],known=[]
+try {const r=await fetch(base+'/retention-queue.json',{cache:'no-store'});if(r.ok){const ledger=await r.json();queue=ledger.objects??[];known=ledger.publishedPaths??[]}else if(r.status!==404)throw Error('Cannot read retention queue')}catch(e){throw Error('Retention read failed: '+e.message)}
+if(!Array.isArray(queue)||!Array.isArray(known))throw Error('Invalid retention ledger')
 const referenced=new Set(rasterLayers(catalog).flatMap(l=>{const p=ownedRevisionPath(l.url,base);return p?[p,p.slice(0,p.lastIndexOf('/')+1)+'manifest.json']:[]}))
+// Other catalog refreshes may already have hidden expired dates. Keep our own
+// published-path inventory so those objects still enter the deletion grace period.
+const existing=new Set(queue.map(x=>x.path))
+for(const path of new Set([...retiredObjects(previous,catalog,base),...known.filter(p=>!referenced.has(p))]))
+  if(ownedRevisionPath(base+'/'+path,base)&&!existing.has(path))queue.push({path,after:new Date(now+48*3600000).toISOString()})
 const keep=[]
 for(const item of queue){
   if(!ownedRevisionPath(base+'/'+item.path,base)||referenced.has(item.path))continue
@@ -51,5 +55,5 @@ for(const item of queue){
   if(Date.parse(item.after)>now){keep.push(item);continue}
   try {await wrangler(['delete',`${bucket}/derived/${item.path}`,'--remote'])}catch{keep.push(item)}
 }
-await writeFile(resolve(dir,'retention-queue.json'),JSON.stringify({objects:keep},null,2)+'\n');await put('retention-queue.json')
+await writeFile(resolve(dir,'retention-queue.json'),JSON.stringify({objects:keep,publishedPaths:[...referenced].sort()},null,2)+'\n');await put('retention-queue.json')
 console.log(`Published ${files.length} new artifacts; ${report.days.filter(d=>['prepared','unchanged'].includes(d.status)).length} recent days checked; ${keep.length} objects in retention grace period.`)

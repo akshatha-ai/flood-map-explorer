@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-01-14",
+  "aoi": [
+    -121.8,
+    38.5,
+    -121.45,
+    38.85
+  ],
+  "sienaCommit": "2efb16c7149b022608578429275e311c6cda7764",
+  "sourceArchiveSha256": "9dbb11647f2276b2b1a9ec2fc3f096585f980d458e2952f8ca96d10713c94bf7",
+  "rawSha256": "168b1143208e6e7888a31823f6ee80c6746b3084c15953b305fe04765255e780",
+  "sar": {
+    "sourceUrl": "https://drive.google.com/file/d/1lUVcNB_ggyA7Sl2m_l342HJOmKEXwfQW/view",
+    "acquiredAt": "2026-01-14T02:08:01Z",
+    "periodEnd": "2026-01-14T02:08:26Z"
+  },
+  "viirs": {
+    "sourceUrl": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/01/14/VIIRS-Flood-1day-GLB017_v2r1_blend_s202601141954543_e202601142249514_c202601150305190.tif",
+    "sha256": "424eb2f1db9ca250cff63d10563e23c3d73714c2df914cf966979c1ba2c2c7fb",
+    "acquiredAt": "2026-01-14T19:54:54Z",
+    "periodEnd": "2026-01-14T22:49:51Z"
+  },
+  "statistics": {
+    "nativeCells": 10609,
+    "sarCoverageAtLeast99Percent": 10609,
+    "opticalValidCells": 10271,
+    "eligibleCells": 9667,
+    "eligiblePercent": 91.12074653596002,
+    "meanAbsoluteFractionDifference": 0.10773363226199696,
+    "meanSignedFractionDifference": -0.09170538080882382
+  },
+  "timing": {
+    "gapToCompositeHours": 17.774444444444445,
+    "contributingPixelTimeAvailable": false,
+    "illustrativeGateHours": 6,
+    "headlineComparisonEligible": false
+  },
+  "utilityChecks": {
+    "crop": true,
+    "mergeReconstructsCrop": true,
+    "reprojectClassPreservation": true
+  },
+  "ancillary": {
+    "indexUrl": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/esa_worldcover_2020_grid.geojson",
+    "intersectingTiles": [
+      "N36W123"
+    ],
+    "sampleUrl": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36W123_Map.tif",
+    "sampleShape": [
+      120,
+      120
+    ],
+    "classes": [
+      10,
+      20,
+      30,
+      40,
+      60,
+      80,
+      90
+    ],
+    "usedAsIndependentTruth": false
+  },
+  "method": "GDAL weighted-average binary SAR on native VIIRS cells, >=99% SAR coverage, <=1% reference water. Optical cloud/ice/shadow/unknown and normal-water classes excluded. This numerical prototype is not exact geodesic polygon overlap. One acquisition, one small AOI, one day; cell differences are diagnostic, not accuracy or independent statistical samples. No provider quality probabilities are available."
+}

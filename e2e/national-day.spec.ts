@@ -168,3 +168,24 @@ test('does not present aggregate national timestamps as a paired acquisition gap
   await expect(page.getByText(/Observations are .*hours apart/)).toHaveCount(0)
   await expect(page.getByRole('region',{name:'National archive evidence'})).toContainText('68 SAR scenes')
 })
+
+test('explains pending daily sources and keeps the historical pilot scientifically qualified', async ({ page }) => {
+  await page.route('**/derived/update-status.json', route => route.fulfill({ json: {
+    checkedAt: '2026-09-21T01:00:00Z', windowStart: '2026-09-14', windowEnd: '2026-09-20',
+    days: [{ date: '2026-09-20', status: 'pending', reason: 'VIIRS daily composite not yet distributed' }],
+  } }))
+  await page.goto('/?event=us-daily&date=2026-01-14&view=sources')
+  await expect(page.getByRole('heading', { name: 'Scientific sources & credits' })).toBeVisible()
+  await page.getByText('Daily updates & permanent examples', { exact: true }).click()
+  await expect(page.getByText(/2026-09-20: awaiting source data/)).toBeVisible()
+  await expect(page.getByText(/January 14, 2026, Seattle and Yukon remain permanent/)).toBeVisible()
+  await page.getByRole('button', { name: 'Research', exact: true }).click()
+  await expect(page.getByRole('heading', { name: /Central Valley: compare/ })).toBeVisible()
+  await expect(page.getByText(/Headline comparison withheld:/)).toBeVisible()
+  await page.getByText('Explore the pilot, methods and proposal', { exact: true }).click()
+  const notebook = page.getByRole('link', { name: 'Download the reproducible notebook' })
+  await expect(notebook).toHaveAttribute('href', /central-valley.ipynb$/)
+  const figure = page.getByRole('img', { name: /Exploratory SAR and VIIRS/ })
+  await expect(figure).toBeVisible()
+  await expect.poll(() => figure.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0)
+})

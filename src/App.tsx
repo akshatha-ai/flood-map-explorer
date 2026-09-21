@@ -12,6 +12,7 @@ import { LearningCenter } from './components/LearningCenter'
 import { NewsPanel } from './components/NewsPanel'
 import { ProcessingProvenance } from './components/ProcessingProvenance'
 import { ProductGuide } from './components/ProductGuide'
+import { CentralValleyPilot } from './components/CentralValleyPilot'
 import { ResearchSummary } from './components/ResearchSummary'
 import { eventAtPoint } from './lib/geography'
 import { loadCatalog } from './lib/manifest'
@@ -334,7 +335,7 @@ function App() {
         <main id="main-content" className="dashboard-content" tabIndex={-1}>
           {section !== 'help' && <header className="page-heading">
             <div>
-              {section !== 'events' && <div className="event-context"><span>{selectedEvent.country}</span><span> / </span><span>{selectedEvent.mode === 'national' ? 'U.S. daily archive' : selectedEvent.status === 'archive' ? 'Past event' : selectedEvent.status}</span></div>}
+              {section !== 'events' && <div className="event-context"><span>{selectedEvent.country}</span><span> / </span><span>{selectedEvent.mode === 'national' ? 'Daily satellite observations' : selectedEvent.status === 'archive' ? 'Past event' : selectedEvent.status}</span></div>}
               <h1>{section === 'maps' ? selectedEvent.name : sectionTitle}</h1>
               {section !== 'maps' && <p>{section === 'events' ? 'Flood events, newest first. Select an event to explore its map.' : selectedEvent.name}</p>}
             </div>
@@ -394,7 +395,7 @@ function App() {
 
           {section === 'research' && <div className="section-panel research-page">
             <p className="page-description">Connect the satellite observations to river conditions and comparable coverage.</p>
-            {selectedEvent.mode === 'national' ? <NationalEvidence entry={selectedEntry} /> : currentResearch ? <>
+            {selectedEvent.mode === 'national' ? <><CentralValleyPilot /><NationalEvidence entry={selectedEntry} /></> : currentResearch ? <>
               <GaugeHydrograph entry={selectedEntry} research={currentResearch} />
               <ResearchSummary entry={selectedEntry} research={currentResearch} />
             </> : <div className="section-empty" role="status">

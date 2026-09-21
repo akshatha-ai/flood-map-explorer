@@ -1,5 +1,7 @@
 # FloodLens: competitive review and a testable publication direction
 
+**Historical September 17 snapshot.** Daily operation, seven-day retention and the Central Valley pilot were added on September 20. See `../national-day-operations.md` and `../../public/research/central-valley/proposal.md` for the current implementation and narrower proposal.
+
 Review date: 17 September 2026. This is a focused literature review, not a systematic review or a claim of established novelty. The software is an implementation; the research hypotheses below have not been validated.
 
 ## Recommendation

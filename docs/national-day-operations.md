@@ -77,3 +77,9 @@ See `docs/research/2026-09-17-publication-plan.md` for the competitive review, r
 - Type checking, lint, production build, bundle/asset performance budgets, and the research canvas TypeScript check passed.
 
 The raw raster-transfer measurements are in `docs/research/2026-09-17-validation.json`. They were collected from fresh local Chromium contexts, with mobile device emulation rather than real mobile hardware. They exclude basemap requests and application bytes, and are not production speed or availability guarantees. Final live-host verification remains part of publication.
+
+## September 20 research pilot
+
+`public/research/central-valley/` contains the proposal, reproducible notebook, figure, diagnostic native-cell pairs and source/utility-check record. The Research page for the U.S. daily view exposes these separately from the selected map date. The example deliberately withholds a headline comparison because the SAR–VIIRS gap exceeds an illustrative six-hour gate. Fractions are not probabilities and pair differences are not accuracy.
+
+To reproduce locally, install `scripts/requirements-research.txt`, clone SIENA at `2efb16c7149b022608578429275e311c6cda7764`, and run `python scripts/central-valley-pilot.py --siena /path/to/SIENA --archive /path/to/2026-01-14.zip`. The notebook embeds equivalent commands and downloads public inputs with checksum verification. No hosted Colab execution is claimed. The utility tests use crop, merge, and nearest-neighbor reprojection; fractional aggregation uses the separate masked-area prototype with explicit missing-support tests.
