@@ -71,7 +71,7 @@ export function DailyUpdateStatus() {
         target="_blank"
         rel="noreferrer"
       >
-        Update history ↗
+        Maintainer update history (GitHub access required) ↗
       </a>
     </details>
   )
