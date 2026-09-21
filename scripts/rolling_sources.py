@@ -11,6 +11,24 @@ import requests
 
 FOLDER = "1FOCIJxbiSSTJyViNOcZHk8pth8aN6kRA"
 BASE = "https://noaa-jpss.s3.amazonaws.com/"
+DOMAINS = [[-125, 24, -66, 50], [-180, 51, -129, 72], [172, 51, 180, 54]]
+
+
+class IncompleteNoaaDay(ValueError):
+    """The provider has not posted the complete study-domain tile inventory."""
+
+
+def expected_noaa_tiles():
+    footprints = json.loads(
+        (Path(__file__).parent / "data/viirs-tile-footprints.json").read_text()
+    )
+    return {
+        name
+        for name, *b in footprints
+        if any(
+            b[0] < d[2] and b[2] > d[0] and b[1] < d[3] and b[3] > d[1] for d in DOMAINS
+        )
+    }
 
 
 class FolderParser(HTMLParser):
@@ -81,7 +99,7 @@ def noaa_sources(date):
             (Path(__file__).parent / "data/viirs-tile-footprints.json").read_text()
         )
     )
-    domains = [[-125, 24, -66, 50], [-180, 51, -129, 72], [172, 51, 180, 54]]
+    expected = expected_noaa_tiles()
     ns = {"s": "http://s3.amazonaws.com/doc/2006-03-01/"}
     token = None
     selected = {}
@@ -103,7 +121,7 @@ def noaa_sources(date):
             b = footprints[m[1]]
             if not any(
                 b[0] < d[2] and b[2] > d[0] and b[1] < d[3] and b[3] > d[1]
-                for d in domains
+                for d in DOMAINS
             ):
                 continue
             row = {
@@ -119,4 +137,10 @@ def noaa_sources(date):
         if not token or token in visited:
             raise ValueError("Incomplete NOAA pagination")
         visited.add(token)
+    missing = expected - selected.keys()
+    if missing:
+        raise IncompleteNoaaDay(
+            f"VIIRS daily composite incomplete: {len(selected)}/{len(expected)} "
+            "required tiles available; awaiting " + ", ".join(sorted(missing))
+        )
     return [selected[k] for k in sorted(selected)]

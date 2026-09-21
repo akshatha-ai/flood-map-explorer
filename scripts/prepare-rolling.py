@@ -3,7 +3,7 @@
 
 import argparse, datetime as dt, hashlib, importlib.util, json, shutil, subprocess, sys, time
 from pathlib import Path
-from rolling_sources import drive_days, window_dates, noaa_sources
+from rolling_sources import drive_days, window_dates, noaa_sources, IncompleteNoaaDay
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location(
@@ -96,7 +96,8 @@ def main():
                 zip_path,
                 refresh=True,
             )
-            rev = fingerprint(national.digest(zip_path), sources)
+            zip_sha = national.digest(zip_path)
+            rev = fingerprint(zip_sha, sources)
             row["revision"] = rev
             old = entries.get(date)
             if old and old.get("revision") == rev:
@@ -124,7 +125,7 @@ def main():
                 cwd=ROOT,
             )
             manifest = json.loads((out / "manifest.json").read_text())
-            if manifest["sarArchiveSha256"] != national.digest(zip_path):
+            if manifest["sarArchiveSha256"] != zip_sha:
                 raise ValueError("Source revision changed during build")
             # Reject a NOAA inventory that changed between discovery and build.
             actual = sorted(
@@ -150,6 +151,10 @@ def main():
                 status="prepared",
                 processingSeconds=round(time.monotonic() - start, 2),
                 statistics=manifest["statistics"],
+            )
+        except IncompleteNoaaDay as e:
+            row.update(
+                status="pending", reason=str(e), retainedPrevious=date in entries
             )
         except Exception as e:
             row.update(

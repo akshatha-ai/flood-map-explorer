@@ -54,11 +54,10 @@ export function SourceReferences() {
           water definitions.
         </p>
         <p>
-          The delivered SIENA RGB archives and the current provider code encode
-          reference water as 1 and flood as 3. A separate provider description
-          specifies flood as 2; the ingestion checks each file’s palette and
-          records its encoding. Raw SIENA masks use 1 for water and 0 for
-          non-water. Background/no-data in a display layer is not evidence of
+          SIENA class values depend on the product encoding. For each RGB file,
+          ingestion verifies the palette and records the supported flood class
+          (2 or 3); reference water is kept separate. Raw SIENA masks use 1 for
+          water and 0 for non-water. Background/no-data in a display layer is not evidence of
           dry ground.
         </p>
         <p>

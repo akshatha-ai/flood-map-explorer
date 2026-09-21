@@ -1,0 +1,13 @@
+name: floodlens-research
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - gdal=3.12.3
+  - rasterio=1.4.4
+  - numpy=2.4.6
+  - requests=2.34.2
+  - psutil=7.2.2
+  - shapely=2.1.2
+  - pyproj=3.7.2
+  - matplotlib=3.11.2

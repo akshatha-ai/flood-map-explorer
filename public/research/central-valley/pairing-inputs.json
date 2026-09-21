@@ -1,0 +1,35 @@
+{
+  "sarDate": "2026-01-14",
+  "tile": "GLB017",
+  "candidates": [
+    {
+      "date": "2026-01-13",
+      "sourceUrl": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/01/13/VIIRS-Flood-1day-GLB017_v2r1_blend_s202601131943580_e202601132308468_c202601140305193.tif",
+      "acquiredAt": "2026-01-13T19:43:58Z",
+      "periodEnd": "2026-01-13T23:08:46.800000Z",
+      "createdAt": "2026-01-14T03:05:19.300000Z",
+      "etag": "\"b9a575c3afdf18bdb5418e8b1f825fcb\"",
+      "sourceBytes": 19852547,
+      "sha256": "fc9f6d3a938d4b86af78da16fa81f4a3516e71325442c9c4aa9e1e0f306ccba5"
+    },
+    {
+      "date": "2026-01-14",
+      "sourceUrl": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/01/14/VIIRS-Flood-1day-GLB017_v2r1_blend_s202601141954543_e202601142249514_c202601150305190.tif",
+      "acquiredAt": "2026-01-14T19:54:54.300000Z",
+      "periodEnd": "2026-01-14T22:49:51.400000Z",
+      "createdAt": "2026-01-15T03:05:19Z",
+      "etag": "\"2a93a02719aa869982bb8daffc44db55\"",
+      "sourceBytes": 19852547,
+      "sha256": "b0c7f4b2787411791e133f590fb85f4f8a0c5936aea4925dda1993d586f429e3"
+    },
+    {
+      "date": "2026-01-15",
+      "sourceUrl": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/01/15/VIIRS-Flood-1day-GLB017_v2r1_blend_s202601151937241_e202601152300486_c202601160305085.tif",
+      "acquiredAt": "2026-01-15T19:37:24.100000Z",
+      "periodEnd": "2026-01-15T23:00:48.600000Z",
+      "createdAt": "2026-01-16T03:05:08.500000Z",
+      "etag": "\"23c52ccb0be7b9bdd8e1310f16a28e37\"",
+      "sourceBytes": 19852547
+    }
+  ]
+}

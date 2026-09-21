@@ -9,6 +9,7 @@ from pathlib import Path
 import requests, numpy as np, rasterio
 from rasterio.shutil import copy as rio_copy
 from rasterio.warp import transform_bounds
+from rolling_sources import noaa_sources
 
 ROOT = Path(__file__).resolve().parents[1]
 DOMAINS = [[-125, 24, -66, 50], [-180, 51, -129, 72], [172, 51, 180, 54]]
@@ -205,38 +206,18 @@ def main():
                 path.write_bytes(archive.read(n))
                 jobs.append((path, "sar", sar_url, path.stem))
     sar_candidates = len(jobs)
-    prefix = "JPSS_Blended_Products/VFM_1day_GLB/TIF/" + a.date.replace("-", "/") + "/"
-    r = requests.get(
-        "https://noaa-jpss.s3.amazonaws.com/",
-        params={"list-type": "2", "prefix": prefix},
-        timeout=60,
-    )
-    r.raise_for_status()
-    if "<IsTruncated>true</IsTruncated>" in r.text:
-        raise ValueError("NOAA listing requires pagination; refuse incomplete day")
-    keys = re.findall("<Key>(.*?)</Key>", r.text)
-    footprints = {
-        r[0]: r[1:]
-        for r in json.loads(
-            (ROOT / "scripts/data/viirs-tile-footprints.json").read_text()
-        )
+    # Share the complete-inventory gate with the scheduled source discovery.
+    inventory = noaa_sources(a.date)
+    selected = {
+        re.search(r"-(GLB\d{3})_", row["key"])[1]: row["key"] for row in inventory
     }
-    selected = {}
-    for key in keys:
-        m = re.search(r"-(GLB\d{3})_", key)
-        if (
-            m
-            and key.endswith(".tif")
-            and any(overlap(footprints[m[1]], d) for d in DOMAINS)
-        ):
-            selected[m[1]] = max(
-                key, selected.get(m[1], "")
-            )  # latest provider processing version, one product per tile
 
     def get_viirs(key):
         url = "https://noaa-jpss.s3.amazonaws.com/" + key
         path = cache / key.split("/")[-1]
-        download(url, path, refresh=a.refresh)
+        # A killed earlier run can leave stale bytes under the same NOAA key.
+        # Changed rolling revisions must fetch current data, not trust that cache.
+        download(url, path, refresh=a.refresh or bool(a.revision))
         return path, "viirs", url, path.stem
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
@@ -268,7 +249,7 @@ def main():
         "sarArchiveScenes": sar_candidates,
         "sarArchiveBytes": zip_path.stat().st_size,
         "sarArchiveSha256": digest(zip_path),
-        "noaaListingCount": len(keys),
+        "noaaSelectedCount": len(inventory),
         "noaaSelectedTiles": sorted(selected),
         "processingSeconds": round(time.time() - start, 2),
         "method": "Native CRS and native class values; DEFLATE COG, 256px blocks, nearest-neighbor overviews; every full-resolution pixel verified equal. Full intersecting source tiles retained; boundaries are not a U.S. land mask.",

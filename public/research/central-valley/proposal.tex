@@ -26,7 +26,7 @@ I would like to test a reproducible comparison protocol and measure its error-ve
 Neither the viewer nor a simple Central Valley product comparison is a novelty claim. Henry's SIENA paper already reports a 23-date Central Valley evaluation~\cite{yang2026}. The proposed extension is to isolate the effects of spatial support, water definitions, and timing, with independent reference labels where available. A broader literature review is still needed before claiming originality. VIIRS flood detection provides an established starting point for understanding the optical product~\cite{li2018}.
 
 \section*{2. A small, reproducible starting experiment}
-Start with a fixed Central Valley area of interest, $[-121.80,\,38.50,\,-121.45,\,38.85]$ in longitude/latitude degrees (west, south, east, north), and a short sequence of wet and dry dates selected with Henry. The implemented feasibility case uses January 14, 2026:
+Start with a fixed Central Valley area of interest, $[-121.80,\,38.50,\,-121.45,\,38.85]$ in longitude/latitude degrees (west, south, east, north), and a short sequence of wet and dry dates selected with Henry. The pilot pairs the January 14, 2026 SAR pass with the nearest available daily composite among January 13--15:
 
 \begin{center}
 \small
@@ -35,29 +35,29 @@ Start with a fixed Central Valley area of interest, $[-121.80,\,38.50,\,-121.45,
 Input or check & Pilot value \\
 \midrule
 Raw SIENA SAR acquisition & 02:08:01--02:08:26 UTC \\
-NOAA VIIRS one-day composite interval & 19:54:54--22:49:51 UTC \\
+VIIRS composite on January 13 & 19:43:58--23:08:46.8 UTC \\
 Complete native VIIRS cells & 10,609 \\
-Cells passing the spatial/observability mask & 9,667 (91.1\%) \\
-Gap from SAR end to VIIRS interval start & 17.77 hours \\
+Cells passing the spatial/observability mask & 9,650 (91.0\%) \\
+Possible separation across reported intervals & 2.99--6.41 hours \\
 Illustrative temporal exclusion threshold & 6 hours \\
 \bottomrule
 \end{tabular}
 \end{center}
-The workflow exercises SIENA's crop, merge, and nearest-neighbor reprojection helpers. It also reads a small ESA WorldCover sample through SIENA's ancillary tile index. No detector is run; land cover supplies context, not reference truth.
+SIENA cropping and mosaicking now feed the comparison directly. Its ancillary discovery and raster utilities supply WorldCover 2020 cell-center land-cover context across the study grid. No detector is run; land cover is not reference truth. Section 5 describes the integration.
 
 Binary SAR water is aggregated onto the native VIIRS grid. VIIRS is not upsampled to manufacture independent 30\,m observations. The pilot requires at least 99\% valid SAR support, excludes cells with more than 1\% SIENA reference water, and excludes VIIRS cloud, ice, shadow, unknown fractions, and normal-water classes.
 
-\textbf{What this establishes.} The inputs can be aligned and audited on a common grid. It does not establish flood-mapping accuracy or general validity. The 17.77-hour gap exceeds the illustrative six-hour gate, so the pilot withholds a headline agreement score. This threshold is a testable choice, not a calibrated confidence probability.
+\textbf{What this establishes.} The inputs can be aligned and audited on a common grid. It does not establish flood-mapping accuracy or general validity. Although the minimum separation is 2.99 hours, the maximum is 6.41 hours. The illustrative six-hour gate uses that maximum and still withholds a headline score. This threshold is a testable choice, not a calibrated confidence probability.
 
 \newpage
 \section*{3. Pilot visualization and remaining limitations}
 \begin{figure}[h!]
 \centering
 \includegraphics[width=0.9\linewidth]{comparison.png}
-\caption{January 14 Central Valley feasibility case. SAR water fraction is aggregated onto the VIIRS grid; the right panel shows spatially eligible support. Excluded cells are gray. These maps illustrate spatial processing only. The 17.77-hour timing gap prevents a headline comparison under the illustrative six-hour rule.}
+\caption{Central Valley: January 14 SAR and January 13 VIIRS daily composite. SAR water fraction is aggregated onto the VIIRS grid; the right panel shows spatially eligible support. Excluded cells are gray. These maps illustrate spatial processing only. Possible separation is 2.99--6.41 hours; the maximum exceeds the illustrative six-hour rule.}
 \end{figure}
 
-The GDAL weighted-average implementation is a numerical prototype, not exact geodesic polygon intersection. Before a paper experiment, it should be validated against or replaced by exact area overlap, including tests at scene edges and under grid shifts. Pixel-level VIIRS contributing times and calibrated quality products are unavailable. Exported per-cell differences are diagnostic quantities; neither product is treated as ground truth.
+The GDAL weighted-average implementation is a numerical prototype, not exact geodesic polygon intersection. Before a paper experiment, it should be validated against or replaced by exact area overlap, including tests at scene edges and under grid shifts. Pixel-level VIIRS times and calibrated quality products are unavailable. Daily maximum-fraction compositing also differs from an instantaneous SAR observation. Exported per-cell differences are diagnostic quantities; neither product is treated as ground truth.
 
 \section*{4. Experiment after the pilot}
 Compare four progressively more controlled approaches:
@@ -74,31 +74,52 @@ Evaluate methods at matched retained coverage so that removing difficult observa
 
 \textbf{Without independent labels:} report inter-product agreement, retained coverage, and timing sensitivity only. Such an analysis can reveal where interpretation is difficult, but cannot establish which product is more accurate.
 
-\textbf{Staged scope:} review the Central Valley workflow and reference labels first. Extend to Yukon, Lower Mississippi, and South Florida only after those choices are settled. The small feasibility case is a starting point, not a completed paper result.
+\newpage
+\section*{5. Implemented research workflow}
+The pilot now imports unchanged SIENA utilities at a pinned commit, rather than using them only as separate demonstrations. Raw SAR and reference-water rasters pass through \texttt{cropfile} and \texttt{mergelist} before the padded native-grid read that feeds fraction aggregation. Crops snap outward to pixel boundaries; missing support outside a scene stays no-data. The present case contains one SAR scene, so the mosaic stage is a pass-through. Tests with adjacent tiles check the multi-input path, no-data gaps, and first-valid overlap priority. Different acquisition times must be processed separately.
+
+SIENA's \texttt{getLCC} discovers ESA WorldCover 2020 v100 tiles. Its crop, merge, and nearest-neighbor reprojection utilities provide a land-cover category at each VIIRS cell center. Range reads retrieve the study-area crop, not a full global tile. The CSV now includes these categories, and the result file records descriptive per-class differences, source URLs, crop checksums, and the ancillary-index checksum. This replaces the earlier small WorldCover 2021 sample with the version selected by the pinned SIENA loader.
+
+\textbf{Interpretation limits.} A cell-center category is not the dominant land cover or a land-cover area fraction. The 2020 map may differ from conditions in 2026; it supplies context, not current flood truth, and does not affect the eligibility mask. Elevation, drainage height, and the full SIENA detector are not added in this step.
+
+\textbf{Regression and pairing checks.} On the original same-date case, utility integration preserves all 9,667 rows exactly. Adjacent-day matching now selects January 13 VIIRS and retains 9,650 cells. Frozen candidate intervals and selected-source hashes are replayed by default; the same-date case remains an optional baseline. Land-cover context covers all 10,609 cells. Fraction estimation still uses GDAL weighted averaging; nearest-neighbor is reserved for categorical context. Research utilities remain separate from website ingestion.
+
+\textbf{Fraction-reporting sensitivity.} Henry described a 30--100\% range; the selected crop contains reported fractions of 31--100\%. NOAA's ATBD describes a broader range and maximum-fraction compositing~\cite{noaa}. A naive diagnostic treats clear-land classes as zero. A separate sensitivity scenario lets them range from 0 to 30\% and measures distance to that interval. This is an assumption, not a verified bound or accuracy result. Lower reported fractions are retained if encountered. Product-specific semantics need confirmation.
+
+\section*{6. Planned multi-event study and computing}
+The intended research scope is larger than this one-date pilot. After agreeing on the initial Central Valley dates and reference labels, define a manifest of independent events, dates, regions, product revisions, and acquisition intervals. Expand to contrasting regions only after the processing choices and evaluation targets are reviewed. Choose the cohort size according to independent event coverage and label availability, rather than treating a large pixel count as a large sample.
+
+Keep entire events in development or held-out evaluation sets. Compare the four approaches in Section 4 at matched retained coverage, with prespecified timing and mask sensitivities and descriptive land-cover strata. Validate the area-overlap approximation before interpreting small differences as scientific effects. The independent-reference requirement remains necessary for accuracy claims.
+
+Before large batch runs, measure wall time, peak memory, and I/O on representative cases. Then design resumable jobs with per-case logs, verified source revisions, and a reusable ancillary cache. CPU parallelism and memory may be useful; this workflow does not establish a GPU requirement. Henry's UMD resources could support these later experiments if access is appropriate, but no HPC account or allocation has been obtained. The batch study has not yet been implemented or run.
 
 \newpage
-\section*{5. Questions for Henry}
+\section*{7. Questions for Henry}
 \begin{enumerate}
 \item Your message describes classified flood as 2. The supplied RGB rasters and current \texttt{quick\_look.py} use 3. Does this reflect different product types or versions? Can we cite a stable class specification?
 \item Which Central Valley dates, area, and independent reference labels would best extend your existing 23-date study without duplicating it? Should the primary target be open water or inundation relative to a shared reference mask?
+\item Does the 30--100\% range describe this product version's reporting floor, a detection threshold, or a display convention? How should clear-land classes be interpreted below it?
 \item Can VIIRS provide contributing-pixel times or compositing details, even if no separate uncertainty product exists? Is a conservative interval-based timing treatment appropriate meanwhile?
+\item For larger multi-event experiments, which UMD computing system do you use, and would sponsored access be possible for a high-school research collaborator? I can continue the initial work locally and measure resource needs first.
 \item Does this timing/support evaluation look like a useful publication direction? Which venue and collaborators would you recommend? I can refine this into a full proposal with your feedback.
 \end{enumerate}
 
-\section*{6. Reproducibility and next deliverables}
-The pilot notebook uses public, checksum-verified inputs and pinned SIENA utilities. Its cells were validated through the equivalent local Python workflow; a hosted Colab run has not been verified. The result file records source checksums, acquisition intervals, method limits, and utility checks. The cell-level CSV records the spatially eligible cells.
+\section*{8. Reproducibility and next deliverables}
+The pilot notebook uses public, checksum-verified inputs and pinned SIENA utilities. Its cells were validated through the equivalent local Python workflow; a hosted Colab run has not been verified. The result file records source checksums, acquisition intervals, method limits, and the integrated processing path. The cell-level CSV records spatially eligible cells and land-cover context.
 
+Public project resources (published outputs may lag this draft):
 \begin{itemize}[leftmargin=*,itemsep=3pt,topsep=3pt]
 \item \href{https://akshatha-ai.github.io/flood-map-explorer/}{FloodLens website} and \href{https://akshatha-ai.github.io/flood-map-explorer/research/central-valley/central-valley.ipynb}{reproducible Central Valley notebook}.
 \item \href{https://akshatha-ai.github.io/flood-map-explorer/research/central-valley/result.json}{Pilot result and provenance} and \href{https://akshatha-ai.github.io/flood-map-explorer/research/central-valley/pairs.csv}{eligible-cell CSV}.
 \item \href{https://github.com/QingYang6/SIENA/tree/2efb16c7149b022608578429275e311c6cda7764}{SIENA utilities pinned to commit \texttt{2efb16c}}.
 \end{itemize}
 
-After feedback, the next deliverables would be an agreed date/area and reference-label manifest, a checked area-overlap implementation, and a prespecified evaluation plan. The September 17 FloodLens publication plan contains the earlier competitive and literature review. This proposal narrows that plan using Henry's September 20 guidance; it does not establish uniqueness.
+After feedback, the next deliverables would be an agreed date/area and reference-label manifest, a checked area-overlap implementation, a prespecified evaluation plan, and a resource estimate for the multi-event study. The September 17 FloodLens publication plan contains the earlier competitive and literature review. This proposal narrows that plan using Henry's September 20 guidance; it does not establish uniqueness.
 
 \begin{thebibliography}{9}
 \small
 \bibitem{yang2026} Q. Yang (2026). Operational SAR flood mapping as a full-stack systems problem: an AI-enabled perspective. \textit{Frontiers in Water}, 8, 1871753. \href{https://doi.org/10.3389/frwa.2026.1871753}{doi:10.3389/frwa.2026.1871753}.
 \bibitem{li2018} S. Li et al. (2018). Automatic near real-time flood detection using Suomi-NPP/VIIRS data. \textit{Remote Sensing of Environment}, 204, 672--689. \href{https://doi.org/10.1016/j.rse.2017.09.032}{doi:10.1016/j.rse.2017.09.032}.
+\bibitem{noaa} NOAA (2021). \textit{VIIRS Flood Mapping: Algorithm Theoretical Basis Document}, v1.0, Sections 2.3.2.6--2.3.2.7. \href{https://www.star.nesdis.noaa.gov/jpss/documents/ATBD/ATBD_VIIRS_Flood_Mapping_v1.0.pdf}{NOAA ATBD}.
 \end{thebibliography}
 \end{document}

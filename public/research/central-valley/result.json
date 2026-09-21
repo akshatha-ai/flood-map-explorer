@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 3,
   "date": "2026-01-14",
   "aoi": [
     -121.8,
@@ -16,51 +16,153 @@
     "periodEnd": "2026-01-14T02:08:26Z"
   },
   "viirs": {
-    "sourceUrl": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/01/14/VIIRS-Flood-1day-GLB017_v2r1_blend_s202601141954543_e202601142249514_c202601150305190.tif",
-    "sha256": "424eb2f1db9ca250cff63d10563e23c3d73714c2df914cf966979c1ba2c2c7fb",
-    "acquiredAt": "2026-01-14T19:54:54Z",
-    "periodEnd": "2026-01-14T22:49:51Z"
+    "date": "2026-01-13",
+    "sourceUrl": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/01/13/VIIRS-Flood-1day-GLB017_v2r1_blend_s202601131943580_e202601132308468_c202601140305193.tif",
+    "sha256": "fc9f6d3a938d4b86af78da16fa81f4a3516e71325442c9c4aa9e1e0f306ccba5",
+    "acquiredAt": "2026-01-13T19:43:58Z",
+    "periodEnd": "2026-01-13T23:08:46.800000Z"
   },
   "statistics": {
     "nativeCells": 10609,
     "sarCoverageAtLeast99Percent": 10609,
-    "opticalValidCells": 10271,
-    "eligibleCells": 9667,
-    "eligiblePercent": 91.12074653596002,
-    "meanAbsoluteFractionDifference": 0.10773363226199696,
-    "meanSignedFractionDifference": -0.09170538080882382
+    "opticalValidCells": 10267,
+    "eligibleCells": 9650,
+    "eligiblePercent": 90.9605052314073,
+    "naiveMeanAbsoluteFractionDifference": 0.11627371949413161,
+    "naiveMeanSignedFractionDifference": -0.09988582231856602,
+    "clearLandSensitivityMeanDistance": 0.11260313142222493,
+    "byLandCoverContext": [
+      {
+        "class": 10,
+        "eligibleCells": 813,
+        "naiveMeanAbsoluteFractionDifference": 0.07966287878593849
+      },
+      {
+        "class": 30,
+        "eligibleCells": 1243,
+        "naiveMeanAbsoluteFractionDifference": 0.09887372888445689
+      },
+      {
+        "class": 40,
+        "eligibleCells": 5405,
+        "naiveMeanAbsoluteFractionDifference": 0.1472140101049201
+      },
+      {
+        "class": 50,
+        "eligibleCells": 1399,
+        "naiveMeanAbsoluteFractionDifference": 0.026848096338729324
+      },
+      {
+        "class": 60,
+        "eligibleCells": 740,
+        "naiveMeanAbsoluteFractionDifference": 0.11745533310209805
+      },
+      {
+        "class": 90,
+        "eligibleCells": 50,
+        "naiveMeanAbsoluteFractionDifference": 0.2841253954298794
+      }
+    ]
   },
   "timing": {
-    "gapToCompositeHours": 17.774444444444445,
+    "minimumIntervalSeparationHours": 2.987277777777778,
+    "maximumIntervalSeparationHours": 6.407777777777778,
+    "selection": "nearest interval among SAR UTC date +/- one day; max separation and URL break ties",
+    "candidates": [
+      {
+        "date": "2026-01-13",
+        "sourceUrl": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/01/13/VIIRS-Flood-1day-GLB017_v2r1_blend_s202601131943580_e202601132308468_c202601140305193.tif",
+        "acquiredAt": "2026-01-13T19:43:58Z",
+        "periodEnd": "2026-01-13T23:08:46.800000Z",
+        "createdAt": "2026-01-14T03:05:19.300000Z",
+        "etag": "\"b9a575c3afdf18bdb5418e8b1f825fcb\"",
+        "sourceBytes": 19852547,
+        "sha256": "fc9f6d3a938d4b86af78da16fa81f4a3516e71325442c9c4aa9e1e0f306ccba5",
+        "minimumSeparationHours": 2.987277777777778,
+        "maximumSeparationHours": 6.407777777777778
+      },
+      {
+        "date": "2026-01-14",
+        "sourceUrl": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/01/14/VIIRS-Flood-1day-GLB017_v2r1_blend_s202601141954543_e202601142249514_c202601150305190.tif",
+        "acquiredAt": "2026-01-14T19:54:54.300000Z",
+        "periodEnd": "2026-01-14T22:49:51.400000Z",
+        "createdAt": "2026-01-15T03:05:19Z",
+        "etag": "\"2a93a02719aa869982bb8daffc44db55\"",
+        "sourceBytes": 19852547,
+        "sha256": "b0c7f4b2787411791e133f590fb85f4f8a0c5936aea4925dda1993d586f429e3",
+        "minimumSeparationHours": 17.774527777777777,
+        "maximumSeparationHours": 20.697333333333333
+      },
+      {
+        "date": "2026-01-15",
+        "sourceUrl": "https://noaa-jpss.s3.amazonaws.com/JPSS_Blended_Products/VFM_1day_GLB/TIF/2026/01/15/VIIRS-Flood-1day-GLB017_v2r1_blend_s202601151937241_e202601152300486_c202601160305085.tif",
+        "acquiredAt": "2026-01-15T19:37:24.100000Z",
+        "periodEnd": "2026-01-15T23:00:48.600000Z",
+        "createdAt": "2026-01-16T03:05:08.500000Z",
+        "etag": "\"23c52ccb0be7b9bdd8e1310f16a28e37\"",
+        "sourceBytes": 19852547,
+        "minimumSeparationHours": 41.48280555555556,
+        "maximumSeparationHours": 44.87988888888889
+      }
+    ],
+    "inputMode": "frozen candidate replay with selected-source SHA-256 verification",
     "contributingPixelTimeAvailable": false,
     "illustrativeGateHours": 6,
-    "headlineComparisonEligible": false
+    "headlineComparisonEligible": false,
+    "gateInterpretation": "maximum possible separation across reported intervals; passing is not an accuracy or pixel-quality claim",
+    "compositeLimitation": "Daily maximum-water-fraction composite is not an instantaneous observation; contributing-pixel times unavailable"
   },
-  "utilityChecks": {
-    "crop": true,
-    "mergeReconstructsCrop": true,
-    "reprojectClassPreservation": true
+  "processing": {
+    "sarPreparation": "SIENA cropfile -> mergelist -> padded native-grid read -> GDAL weighted-average",
+    "mosaicOverlapRule": "first valid input; same acquisition and grid required",
+    "sarInputScenes": 1,
+    "ancillaryContext": "SIENA getLCC -> cropfile -> mergelist -> nearest categorical reprojection",
+    "fractionResampling": "GDAL average; not nearest-neighbor",
+    "detectorRun": false
   },
   "ancillary": {
+    "product": "ESA WorldCover 2020 v100",
     "indexUrl": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/esa_worldcover_2020_grid.geojson",
-    "intersectingTiles": [
-      "N36W123"
+    "indexSha256": "6d3dc7bea6a4fb8b61dffad358be7c086637549429e7091db2895111a1ad814b",
+    "sources": [
+      {
+        "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map/ESA_WorldCover_10m_2020_v100_N36W123_Map.tif",
+        "cropSha256": "ed86ddfcc7eab54db0c11449b1421a42aa54fc7c39b877e90cd805bb4f7edaf7"
+      }
     ],
-    "sampleUrl": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36W123_Map.tif",
-    "sampleShape": [
-      120,
-      120
+    "shape": [
+      103,
+      103
     ],
     "classes": [
       10,
-      20,
       30,
       40,
+      50,
       60,
       80,
       90
     ],
-    "usedAsIndependentTruth": false
+    "missingCells": 0,
+    "sampling": "nearest cell-center category, not dominant class or area fraction",
+    "usedAsIndependentTruth": false,
+    "usedInEligibilityMask": false,
+    "utilities": [
+      "ancillarydata_merge.getLCC",
+      "utils.cropfile",
+      "utils.mergelist",
+      "utils.reproject_clip_direct"
+    ]
   },
-  "method": "GDAL weighted-average binary SAR on native VIIRS cells, >=99% SAR coverage, <=1% reference water. Optical cloud/ice/shadow/unknown and normal-water classes excluded. This numerical prototype is not exact geodesic polygon overlap. One acquisition, one small AOI, one day; cell differences are diagnostic, not accuracy or independent statistical samples. No provider quality probabilities are available."
+  "fractionInterpretation": {
+    "reportedPercentRangeObservedInAOI": [
+      31,
+      100
+    ],
+    "clearLandCellsEligible": 6476,
+    "sensitivityAssumption": "For clear-land codes16/17, compare SAR to [0,0.30] as a sensitivity scenario only. This is not a verified measurement bound or universal VIIRS detection threshold.",
+    "naiveDiagnostic": "Treats clear-land codes as exact zero; differences below a product reporting floor are not evidence of classification error.",
+    "providerQuestion": "Confirm whether30-100% is a version-specific reporting floor, detection threshold or display convention; fraction codes100-129 are retained if encountered."
+  },
+  "method": "GDAL weighted-average binary SAR on native VIIRS cells, >=99% SAR coverage, <=1% reference water. Optical cloud/ice/shadow/unknown and normal-water classes excluded. This numerical prototype is not exact geodesic polygon overlap. One SAR acquisition, one small AOI, one selected daily composite; cell differences are diagnostic, not accuracy or independent statistical samples. No provider quality probabilities are available."
 }
