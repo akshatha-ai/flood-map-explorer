@@ -1,5 +1,5 @@
 \documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.8in]{geometry}
+\usepackage[margin=0.75in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,microtype,graphicx,booktabs,enumitem,xcolor}
 \usepackage[hidelinks]{hyperref}
@@ -7,136 +7,200 @@
 \captionsetup{font=small,labelfont=bf}
 \setlength{\parindent}{0pt}
 \setlength{\emergencystretch}{1em}
-\setlength{\parskip}{6pt}
+\setlength{\parskip}{4pt}
 \setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=3pt}
 \hypersetup{pdftitle={FloodLens research proposal},pdfauthor={Akshatha Arunkumar}}
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
 \begin{document}
 \begin{center}
-{\LARGE\bfseries FloodLens: when is a SAR--VIIRS\\[3pt] flood comparison interpretable?}\par
-\vspace{7pt}
-{\large Akshatha Arunkumar}\par
-Draft for discussion with Qing (Henry) Yang\quad |\quad September 20, 2026
+{\Large\bfseries FloodLens: interpreting SIENA SAR--VIIRS differences}\par
+\vspace{4pt}
+Akshatha Arunkumar\quad |\quad Mentor brief for Qing (Henry) Yang\quad |\quad September 21, 2026
 \end{center}
-\vspace{2pt}
-\textbf{Research question.} Can explicit rules for spatial support, water definitions, and acquisition timing reduce misleading SAR--VIIRS comparisons while retaining useful coverage?
+\textbf{Question.} Where do SIENA SAR and VIIRS daily water fractions disagree, and how do spatial support, water definitions and acquisition timing affect the interpretation?
 
-\section*{1. Proposed contribution}
-I would like to test a reproducible comparison protocol and measure its error-versus-coverage tradeoff. The aim is to determine when two satellite flood products can support a meaningful comparison, and when the available observations should lead us to withhold a summary score.
+\section*{1. What I want to study}
+Your SIENA paper evaluates the Central Valley over 23 dates~\cite{yang2026}. I would like to start with a small area and a few dates, then check how resolution, water definitions and timing change the comparison. VIIRS combines observations over a day, while SAR records a short pass~\cite{li2018,noaa}. Neither product can serve as ground truth for the other. To measure accuracy, I would need independent reference labels.
 
-Neither the viewer nor a simple Central Valley product comparison is a novelty claim. Henry's SIENA paper already reports a 23-date Central Valley evaluation~\cite{yang2026}. The proposed extension is to isolate the effects of spatial support, water definitions, and timing, with independent reference labels where available. A broader literature review is still needed before claiming originality. VIIRS flood detection provides an established starting point for understanding the optical product~\cite{li2018}.
+\section*{2. What the pilot shows}
+The area is $[-121.80,\,38.50,\,-121.45,\,38.85]$ (west, south, east, north) near Sacramento. The January 14, 2026 SAR pass at 02:08 UTC is paired with the nearest reported daily-composite interval among January 13--15: January 13 VIIRS, 19:44--23:09 UTC. Selection uses timing, not flood agreement.
 
-\section*{2. A small, reproducible starting experiment}
-Start with a fixed Central Valley area of interest, $[-121.80,\,38.50,\,-121.45,\,38.85]$ in longitude/latitude degrees (west, south, east, north), and a short sequence of wet and dry dates selected with Henry. The pilot pairs the January 14, 2026 SAR pass with the nearest available daily composite among January 13--15:
+I use SIENA's \texttt{cropfile} and \texttt{mergelist} utilities to prepare the rasters, then GDAL weighted averaging to estimate SAR water fractions on the original VIIRS grid. The pilot uses existing classifications. Keeping cells with at least 99\% valid SAR coverage, at most 1\% reference water, and a usable VIIRS land/fraction code leaves \textbf{9,650 of 10,609 cells (91.0\%)}. Cloud, ice, shadow, unknown fractions and normal-water classes are excluded.
 
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.72\linewidth]{comparison.png}
+\caption{Native-grid pilot: SAR fraction, VIIRS daily fraction and eligible support. VIIRS clear-land codes are plotted as zero. These are diagnostic observations, not accuracy estimates.}
+\end{figure}
+
+\textbf{Initial results.} With VIIRS clear-land codes treated as zero, the mean absolute fraction difference is \textbf{11.63 percentage points}; VIIRS is \textbf{9.99 points higher} on average. Descriptive groups based on WorldCover 2020 at each cell center show:
 \begin{center}
 \small
-\begin{tabular}{@{}ll@{}}
+\begin{tabular}{@{}lrr@{}}
 \toprule
-Input or check & Pilot value \\
+Cell-center context & Cells & Mean absolute difference (percentage points) \\
 \midrule
-Raw SIENA SAR acquisition & 02:08:01--02:08:26 UTC \\
-VIIRS composite on January 13 & 19:43:58--23:08:46.8 UTC \\
-Complete native VIIRS cells & 10,609 \\
-Cells passing the spatial/observability mask & 9,650 (91.0\%) \\
-Possible separation across reported intervals & 2.99--6.41 hours \\
-Illustrative temporal exclusion threshold & 6 hours \\
+Built-up & 1,399 & 2.68 \\
+Cropland & 5,405 & 14.72 \\
+Herbaceous wetland & 50 & 28.41 \\
 \bottomrule
 \end{tabular}
 \end{center}
-SIENA cropping and mosaicking now feed the comparison directly. Its ancillary discovery and raster utilities supply WorldCover 2020 cell-center land-cover context across the study grid. No detector is run; land cover is not reference truth. Section 5 describes the integration.
-
-Binary SAR water is aggregated onto the native VIIRS grid. VIIRS is not upsampled to manufacture independent 30\,m observations. The pilot requires at least 99\% valid SAR support, excludes cells with more than 1\% SIENA reference water, and excludes VIIRS cloud, ice, shadow, unknown fractions, and normal-water classes.
-
-\textbf{What this establishes.} The inputs can be aligned and audited on a common grid. It does not establish flood-mapping accuracy or general validity. Although the minimum separation is 2.99 hours, the maximum is 6.41 hours. The illustrative six-hour gate uses that maximum and still withholds a headline score. This threshold is a testable choice, not a calibrated confidence probability.
+This pattern is worth checking on more dates. Nearby cells are related, only 50 wetland cells remain, and the 2020 land-cover map may not describe conditions in 2026. The linked results include every group and cell. Vegetation, managed water, changes between passes, daily compositing and product errors could all contribute; this pilot does not tell us which explanation is right.
 
 \newpage
-\section*{3. Pilot visualization and remaining limitations}
-\begin{figure}[h!]
-\centering
-\includegraphics[width=0.9\linewidth]{comparison.png}
-\caption{Central Valley: January 14 SAR and January 13 VIIRS daily composite. SAR water fraction is aggregated onto the VIIRS grid; the right panel shows spatially eligible support. Excluded cells are gray. These maps illustrate spatial processing only. Possible separation is 2.99--6.41 hours; the maximum exceeds the illustrative six-hour rule.}
-\end{figure}
+\textbf{What still needs checking.} The possible separation is \textbf{2.99--6.41 hours}. The script flags pairs whose maximum possible gap exceeds six hours, so this pair fails that check. Six hours is a trial setting, not a validated cutoff. I report the differences above as diagnostics. Source-granule metadata may narrow the timing, but orbit coverage alone cannot tell us which observation supplied each composite pixel.
 
-The GDAL weighted-average implementation is a numerical prototype, not exact geodesic polygon intersection. Before a paper experiment, it should be validated against or replaced by exact area overlap, including tests at scene edges and under grid shifts. Pixel-level VIIRS times and calibrated quality products are unavailable. Daily maximum-fraction compositing also differs from an instantaneous SAR observation. Exported per-cell differences are diagnostic quantities; neither product is treated as ground truth.
+This crop reports fractions of 31--100\%. I still need to confirm what the stated 30--100\% range means for clear-land codes. The initial calculation sets clear land to zero. A second calculation allows 0--30\% to see how much that assumption matters; it is not a confirmed measurement range. These questions affect how we interpret disagreement.
 
-\section*{4. Experiment after the pilot}
-Compare four progressively more controlled approaches:
-\begin{enumerate}
-\item \textbf{Date-matched baseline:} naive binary overlap for products assigned to the same date.
-\item \textbf{Common support:} shared valid observations and consistent water definitions.
-\item \textbf{Native-footprint aggregation:} aggregate SAR water fraction over the VIIRS observation footprint.
-\item \textbf{Timing and observability rules:} add prespecified exclusion rules to the native-footprint method.
+\section*{3. Next steps}
+\begin{enumerate}[leftmargin=*,itemsep=2pt,topsep=2pt]
+\item \textbf{Start with several wet and dry Central Valley dates.} Choose dates and independent reference data with you, then check whether the pattern repeats.
+\item \textbf{Compare four approaches using the same amount of usable area:} same-date binary overlap; shared coverage and water definitions; SAR fractions on the VIIRS grid; and that approach with timing and observation checks. Choose thresholds before testing on held-out events.
+\item \textbf{Check how the choices affect the result:} timing, reference-water masks, fraction interpretation and small location shifts. Compare GDAL's weighted average with exact area overlap, including scene edges. The current calculation approximates that overlap.
+\item \textbf{Use independent labels close in time where available.} Report errors alongside the area kept, with uncertainty intervals based on events or spatial blocks. Without labels, report agreement and sensitivity only. After reviewing the workflow, add a contrasting region and keep whole events separate for development and testing.
 \end{enumerate}
 
-Evaluate methods at matched retained coverage so that removing difficult observations alone does not appear to be a methodological improvement. Test sensitivity to timing thresholds, reference-water masks, geolocation shifts, and the weighted-average approximation. Freeze thresholds before held-out evaluation and keep whole events together; neighboring pixels are not independent samples.
+\textbf{Later ideas.} I am also interested in model explanations, missing observations and generated imagery. I would first finish the comparison study and use its findings to choose a useful next question.
 
-\textbf{With independent labels:} use time-stamped aerial imagery or manually reviewed optical reference labels to measure flood-area and classification error versus retained cells and event-days. Report event-level or spatial-block uncertainty intervals, with the sampling unit stated explicitly.
+\section*{4. Three questions for Henry}
+\begin{enumerate}[leftmargin=*,itemsep=2pt,topsep=2pt]
+\item Which Central Valley dates and independent labels would best extend your 23-date study? Should the target be open water or inundation relative to shared reference water?
+\item What does VIIRS's 30--100\% range mean for clear-land codes? Can source-granule metadata and compositing rules narrow the observation times over this area?
+\item Your email describes classified flood as 2; supplied classified/RGB products and \texttt{quick\_look.py} use 3. Do these codes belong to different products or versions? Which class specification should I follow?
+\end{enumerate}
 
-\textbf{Without independent labels:} report inter-product agreement, retained coverage, and timing sensitivity only. Such an analysis can reveal where interpretation is difficult, but cannot establish which product is more accurate.
+\textbf{Reproducibility.} \href{https://akshatha-ai.github.io/flood-map-explorer/research/central-valley/central-valley.ipynb}{Notebook}, \href{https://akshatha-ai.github.io/flood-map-explorer/research/central-valley/result.json}{results/provenance} and \href{https://akshatha-ai.github.io/flood-map-explorer/research/central-valley/pairs.csv}{per-cell CSV}; \href{https://github.com/QingYang6/SIENA/tree/2efb16c7149b022608578429275e311c6cda7764}{SIENA utilities pinned to \texttt{2efb16c}}. Processing was checked locally, not in hosted Colab. Overleaf is the working source; exported PDFs are dated snapshots.
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{3pt}
+\setlength{\parskip}{0pt}
+\bibitem{yang2026} Q. Yang (2026). Operational SAR flood mapping as a full-stack systems problem: an AI-enabled perspective. \textit{Frontiers in Water}, 8, 1871753. \href{https://doi.org/10.3389/frwa.2026.1871753}{doi:10.3389/frwa.2026.1871753}.
+\bibitem{li2018} S. Li et al. (2018). Automatic near real-time flood detection using Suomi-NPP/VIIRS data. \textit{Remote Sensing of Environment}, 204, 672--689. \href{https://doi.org/10.1016/j.rse.2017.09.032}{doi:10.1016/j.rse.2017.09.032}.
+\bibitem{noaa} NOAA (2021). \textit{VIIRS Flood Mapping: Algorithm Theoretical Basis Document}, v1.0, Sections 2.3.2.6--2.3.2.7. \href{https://www.star.nesdis.noaa.gov/jpss/documents/ATBD/ATBD_VIIRS_Flood_Mapping_v1.0.pdf}{NOAA ATBD}.
+\end{thebibliography}
 
-\newpage
-\section*{5. Implemented research workflow}
-The pilot now imports unchanged SIENA utilities at a pinned commit, rather than using them only as separate demonstrations. Raw SAR and reference-water rasters pass through \texttt{cropfile} and \texttt{mergelist} before the padded native-grid read that feeds fraction aggregation. Crops snap outward to pixel boundaries; missing support outside a scene stays no-data. The present case contains one SAR scene, so the mosaic stage is a pass-through. Tests with adjacent tiles check the multi-input path, no-data gaps, and first-valid overlap priority. Different acquisition times must be processed separately.
+\clearpage
+\section*{Further detail and possible research directions}
+The first two pages cover the initial study. The sections below explain the processing and describe possible follow-up experiments. I have not run the AI model experiments.
+
+\section*{A. Processing details and a larger study}
+The pilot imports unchanged SIENA utilities from a fixed commit. Raw SAR and reference-water rasters pass through \texttt{cropfile} and \texttt{mergelist} before the padded native-grid read that feeds fraction aggregation. Crops snap outward to pixel boundaries; missing support outside a scene stays no-data. The present case contains one SAR scene, so the mosaic stage is a pass-through. Tests with adjacent tiles check the multi-input path, no-data gaps, and first-valid overlap priority. Different acquisition times must be processed separately.
 
 SIENA's \texttt{getLCC} discovers ESA WorldCover 2020 v100 tiles. Its crop, merge, and nearest-neighbor reprojection utilities provide a land-cover category at each VIIRS cell center. Range reads retrieve the study-area crop, not a full global tile. The CSV now includes these categories, and the result file records descriptive per-class differences, source URLs, crop checksums, and the ancillary-index checksum. This replaces the earlier small WorldCover 2021 sample with the version selected by the pinned SIENA loader.
 
 \textbf{Interpretation limits.} A cell-center category is not the dominant land cover or a land-cover area fraction. The 2020 map may differ from conditions in 2026; it supplies context, not current flood truth, and does not affect the eligibility mask. Elevation, drainage height, and the full SIENA detector are not added in this step.
 
-\textbf{Regression and pairing checks.} On the original same-date case, utility integration preserves all 9,667 rows exactly. Adjacent-day matching now selects January 13 VIIRS and retains 9,650 cells. Frozen candidate intervals and selected-source hashes are replayed by default; the same-date case remains an optional baseline. Land-cover context covers all 10,609 cells. Fraction estimation still uses GDAL weighted averaging; nearest-neighbor is reserved for categorical context. Research utilities remain separate from website ingestion.
+\textbf{Checks on the implementation.} On the original same-date case, utility integration preserves all 9,667 rows exactly. Adjacent-day matching now selects January 13 VIIRS and retains 9,650 cells. Frozen candidate intervals and selected-source hashes are replayed by default; the same-date case remains an optional baseline. Land-cover context covers all 10,609 cells. Fraction estimation still uses GDAL weighted averaging; nearest-neighbor is reserved for categorical context. Research utilities remain separate from website ingestion.
 
 \textbf{Fraction-reporting sensitivity.} Henry described a 30--100\% range; the selected crop contains reported fractions of 31--100\%. NOAA's ATBD describes a broader range and maximum-fraction compositing~\cite{noaa}. A naive diagnostic treats clear-land classes as zero. A separate sensitivity scenario lets them range from 0 to 30\% and measures distance to that interval. This is an assumption, not a verified bound or accuracy result. Lower reported fractions are retained if encountered. Product-specific semantics need confirmation.
 
-\section*{6. Planned multi-event study and computing}
-The intended research scope is larger than this one-date pilot. After agreeing on the initial Central Valley dates and reference labels, define a manifest of independent events, dates, regions, product revisions, and acquisition intervals. Expand to contrasting regions only after the processing choices and evaluation targets are reviewed. Choose the cohort size according to independent event coverage and label availability, rather than treating a large pixel count as a large sample.
+\subsection*{Extending the study to more events}
+I plan to test more than one date. After choosing the first Central Valley cases and reference labels, I will record each event, region, product version and observation interval. I will add other regions once we have checked the processing and agreed on what to measure. The number of independent events and available labels will determine the study size; thousands of nearby pixels do not provide thousands of independent tests.
 
-Keep entire events in development or held-out evaluation sets. Compare the four approaches in Section 4 at matched retained coverage, with prespecified timing and mask sensitivities and descriptive land-cover strata. Validate the area-overlap approximation before interpreting small differences as scientific effects. The independent-reference requirement remains necessary for accuracy claims.
+I will keep entire events separate for development and testing, compare the four approaches in Section 3 at the same retained coverage, and check the timing and mask assumptions within each land-cover group. I need to check the area-overlap approximation before interpreting small differences and obtain independent labels before making accuracy claims.
 
-Before large batch runs, measure wall time, peak memory, and I/O on representative cases. Then design resumable jobs with per-case logs, verified source revisions, and a reusable ancillary cache. CPU parallelism and memory may be useful; this workflow does not establish a GPU requirement. Henry's UMD resources could support these later experiments if access is appropriate, but no HPC account or allocation has been obtained. The batch study has not yet been implemented or run.
+Before scaling, measure runtime, memory and I/O. Use resumable jobs, verified source revisions and an ancillary cache. CPU parallelism may help; a GPU is not yet justified. Henry's UMD resources could support later experiments if appropriate, but no account or allocation is assumed. The batch study has not been implemented or run.
 
 \newpage
-\section*{7. Planned extension: explainable disagreement models}
+\section*{B. When could an explanatory model help?}
 The UF groundwater study combines hydrogeologic DRASTIC predictors, CNN/U-Net models, and SHAP~\cite{drastic2026}. Its abstract and UF research summary motivate combining domain knowledge with prediction and explanation. I have not reviewed the full methods and do not claim that the study lacks regional validation or explanation-stability tests. Groundwater vulnerability and flood-product disagreement are different targets.
 
-\textbf{Question.} Can environmental and observation context predict where SAR and VIIRS will disagree on unseen events and regions, and are the explanations stable enough to interpret? This extension is planned, not implemented. It follows the paired-data protocol and a multi-event cohort.
+\textbf{Question.} Can context help anticipate a mismatch before one product arrives, estimate independently labeled error risk, or prioritize expert review on unseen events? When both fractions are available, their difference is directly calculable. Predicting that known difference needs a specific purpose. I would try this after building a checked set of paired observations from several events.
 
 \begin{enumerate}
-\item \textbf{Define the target.} Predict absolute SAR--VIIRS water-fraction difference on eligible pairs after resolving or explicitly varying clear-land semantics. This is disagreement, not which product is correct. Missing observations remain missing. An error model requires independent, time-matched reference labels.
+\item \textbf{Define the target and availability cutoff.} For advance mismatch prediction, specify which product and ancillary inputs exist at prediction time; use the later observed difference as the target. For error risk or review selection, obtain independent, time-matched labels and define review yield. Resolve or vary clear-land semantics first. Disagreement cannot establish which product is correct; missing observations remain missing.
 \item \textbf{Compare simple baselines first.} Compare fixed rules, a constant predictor, a regularized additive model, and boosted trees. Candidate inputs are timing, valid support, land cover, and, if suitably documented and resolved, terrain and antecedent rainfall. Exclude target fractions and their derived differences from predictors; record when inputs become available. Deep networks require evidence that the cohort and baseline results justify them.
-\item \textbf{Evaluate transfer.} Hold out entire events and, with multiple regions, a whole region. Fit models, imputers, and thresholds only on training events. Report held-out disagreement MAE and disagreement-versus-retained-coverage curves against fixed rules, regional/land-cover coverage, and event-bootstrap intervals. These measure consistency; accuracy needs independent labels. Report failed transfer without a general reliability score.
+\item \textbf{Evaluate transfer.} Hold out entire events and, with multiple regions, a whole region. Fit models, imputers, and thresholds only on training events. For mismatch forecasting, report held-out disagreement MAE and consistency-versus-coverage; for independently labeled targets, report error-versus-coverage or review yield. Compare fixed rules, regional/land-cover coverage, and event-bootstrap intervals. Disagreement metrics measure consistency; accuracy needs independent labels. Report failed transfer without a general reliability score.
 \item \textbf{Test explanations.} Use additive effects and tree-model SHAP with a documented training-only background and treatment of correlated inputs. Across event-bootstrap refits and seeds, measure ranking agreement and local attribution variation on fixed held-out cases. Test plausible missing ancillary inputs and acquisition shifts within timing bounds; measure prediction degradation and attribution changes. Retrained feature-group ablations provide a separate check. SHAP describes the fitted disagreement model, not hydrologic causation or the internal reasoning of SIENA/VIIRS.
 \item \textbf{Translate only validated results.} A later map could show observed agreement, missing support, timing limits, context associated with predicted disagreement, and explanation stability. A learned score would enter the daily website only after validation for its intended use. Current maps remain observation displays.
 \end{enumerate}
 
-\textbf{Contribution to test.} Does learned context improve disagreement prediction and case selection beyond fixed rules across regions, and when do its explanations change? Adding SHAP alone is not the contribution. A simple baseline winning or explanations failing to transfer are informative results. Novelty and scope need a fuller literature review and mentor input.
+\textbf{What I would look for.} Does learned context improve advance mismatch prediction, independently labeled error estimation, or review selection beyond fixed rules across regions, and when do its explanations change? I would use SHAP to investigate that question, rather than treat the explanation plots as the result. A simple model doing better, or explanations changing between regions, would also be useful findings. I still need to compare the closest papers and discuss the scope with a mentor.
+
 
 \newpage
-\section*{8. Questions for Henry}
+\section*{C. Possible follow-up studies}
+These ideas follow the comparison study in Sections 1--3. I have not run them yet. I would start by considering generated imagery, treat reporting as a possible separate study, and explore graphs or ground photographs only if the data and simpler methods suggest they would help. Overleaf holds the working version of this document.
+
+\subsection*{Idea 1: when does generated imagery help or mislead?}
+This is the follow-up I would consider first. Can we identify when a model's generated inputs make flood estimates worse? I would test whether recording where inputs came from, when they were observed and how much of an area they cover helps decide which predictions to keep on new events.
+
+TerraMind already generates auxiliary Earth-observation representations for flood mapping~\cite{terramind}. A FloodsNet study evaluates TerraMind on multiple events~\cite{floodsnet}; a 2026 thesis already examines missing modalities, uncertainty and geographic transfer~\cite{tariq}. Diffusion-based cloud completion also exists~\cite{diffusion}. These papers already cover much of the basic idea, so simply applying a generative model or removing inputs would not answer a new question. Flood-specific conformal prediction and abstention are also established directions~\cite{konidakis,li2026}.
+
+\textbf{Hypothesis.} Generated optical or land-cover information can inherit an error from its source SAR. Agreement between them is not independent sensor confirmation. A policy using provenance, timing and support may identify misleading confidence better than raw confidence or timing rules alone. This is a hypothesis, not an observed result.
+
 \begin{enumerate}
-\item Your message describes classified flood as 2. The supplied RGB rasters and current \texttt{quick\_look.py} use 3. Does this reflect different product types or versions? Can we cite a stable class specification?
-\item Which Central Valley dates, area, and independent reference labels would best extend your existing 23-date study without duplicating it? Should the primary target be open water or inundation relative to a shared reference mask?
-\item Does the 30--100\% range describe this product version's reporting floor, a detection threshold, or a display convention? How should clear-land classes be interpreted below it?
-\item Can VIIRS provide contributing-pixel times or compositing details, even if no separate uncertainty product exists? Is a conservative interval-based timing treatment appropriate meanwhile?
-\item For larger multi-event experiments, which UMD computing system do you use, and would sponsored access be possible for a high-school research collaborator? I can continue the initial work locally and measure resource needs first.
-\item Would the explainable disagreement model strengthen the timing/support study, or should it follow as a separate project? Which venue and collaborators would you recommend?
+\item \textbf{Data and baselines.} Acquire raw calibrated Sentinel inputs and event-separated reference labels. SIENA/VIIRS classifications are not substitutes for raw radar or optical bands. Start with pretrained TerraMind and an existing generated-land-cover configuration. Compare a strong observation-only model, the same multimodal backbone with masks/modality dropout, Thinking-in-Modalities, and that model with a separately calibrated acceptance policy. Include fixed timing/support rules and simple risk predictors. Ablate representation, fusion, generation and rejection with comparable data and tuning budgets.
+\item \textbf{Stress tests.} Test whole-sensor removal, spatial cloud masks, genuinely older imagery and plausible registration/resolution shifts. Analyze natural missingness separately from artificial masking. Changing only a timestamp tests metadata sensitivity, not stale-image performance. Hidden clear pixels support controlled tests but do not perfectly represent storm-cloud conditions.
+\item \textbf{Evaluation.} Measure flood omission, false alarms, area error, calibration and high-confidence false-dry predictions. Compare risk-versus-coverage at matched retained area, including regional and land-cover coverage. Separate training, tuning/calibration and final test events; add region holdout when feasible. Use event-level uncertainty intervals. Prefer independent, time-matched labels and identify labels sharing SAR evidence with the inputs.
 \end{enumerate}
 
-\section*{9. Reproducibility and next deliverables}
-The notebook uses public, checksum-verified inputs and pinned SIENA utilities. It was validated locally, not on hosted Colab. The result file records provenance, timing, and method limits; the CSV records eligible cells and land-cover context.
+\textbf{What would justify continuing?} I would compare a rule for accepting predictions with existing uncertainty methods, accounting for timing, spatial coverage and dependence between generated and observed inputs. Calibration based on exchangeable data does not automatically hold in a new region~\cite{missingconformal}. I would continue only with enough independent events and a repeatable finding beyond the closest studies. If generation does not help, I would keep the simpler method.
 
-Public project resources (published outputs may lag this draft):
-\begin{itemize}[leftmargin=*,itemsep=3pt,topsep=3pt]
-\item \href{https://akshatha-ai.github.io/flood-map-explorer/}{FloodLens website} and \href{https://akshatha-ai.github.io/flood-map-explorer/research/central-valley/central-valley.ipynb}{reproducible Central Valley notebook}.
-\item \href{https://akshatha-ai.github.io/flood-map-explorer/research/central-valley/result.json}{Pilot result and provenance} and \href{https://akshatha-ai.github.io/flood-map-explorer/research/central-valley/pairs.csv}{eligible-cell CSV}.
-\item \href{https://github.com/QingYang6/SIENA/tree/2efb16c7149b022608578429275e311c6cda7764}{SIENA utilities pinned to commit \texttt{2efb16c}}.
-\end{itemize}
+\newpage
+\subsection*{Idea 2: can a model explain what the flood data actually support?}
+This could be a separate study. Can a language or vision-language model answer useful questions while recognizing when the flood data do not support an answer?
 
-Next: agree on dates and reference labels, validate area overlap, prespecify the evaluation, and estimate computing needs. The September 17 publication plan contains the earlier competitive and literature review. This revision adds Henry's guidance and a planned AI extension; it does not establish novelty.
+DisasTeller already uses language models and tools for disaster reports; DisasterM3 and MONITRS evaluate disaster interpretation and temporal questions~\cite{disasteller,disasterm3,monitrs}. Remote-sensing hallucination evaluation also exists~\cite{ddfav}. I would need to test a specific failure that these studies do not already resolve.
 
-\begin{thebibliography}{9}
+\textbf{System.} Supply machine-computed fractions, masks, acquisition intervals, composite semantics, source versions and observed/generated status. Deterministic tools calculate timing and areas; the model interprets the question and communicates evidence. Map crops provide context, not justification for unsupported depth, property-level safety or causal claims.
+
+\begin{enumerate}
+\item \textbf{Benchmark.} Include answerable questions and cases involving incompatible acquisition times, cloud mistaken for dry land, property-level claims from coarse VIIRS cells, generated optical treated as independent SAR confirmation, and revised class semantics. Annotate atomic claims as supported, contradicted or insufficiently evidenced, with source references.
+\item \textbf{Baselines.} Compare deterministic templates, screenshot VLMs, an LLM receiving structured facts, document retrieval, and tools plus claim verification. Keep the language model fixed where possible. Test the value of provenance and temporal checks separately from model size.
+\item \textbf{Evaluation.} Measure unsupported claims, citation entailment, numerical/temporal/resolution errors, useful answer coverage, correct abstention and omitted supported facts. Use blinded human double annotation and adjudication; an LLM judge is secondary. Hold out events, test paraphrases and source order, freeze model versions and repeat stochastic runs.
+\end{enumerate}
+
+\textbf{What would justify continuing?} I would test whether the model handles spatial resolution, time intervals and source history better than templates or document retrieval. I need to read the closest papers in full before claiming this is new. If templates work equally well, I would use them. This study could stand alone or focus on how a report describes generated imagery.
+
+\subsection*{Idea 3: do drainage relationships improve the estimates?}
+I would try a graph model if simpler methods leave errors that follow drainage or floodplain relationships. Could those relationships help estimate errors against independent labels or help a reviewer find mistakes?
+
+Nodes could represent native footprints, terrain units or river reaches; edges encode independently derived drainage/floodplain relationships at a justified scale. Compare boosted trees with neighborhood features, simple spatial regularization, a spatial neural baseline and a small GNN using equivalent information. Ablate drainage, Euclidean, shuffled and absent edges. Hold out basins/events, exclude test labels from graph construction and tuning, and state whether inference uses unlabeled test-region structure.
+
+Drainage graphs can mislead in urban, leveed, coastal, backwater and pluvial floods; evaluate these strata. mSWE-GNN and its probabilistic extension predict hydraulic states from simulations~\cite{mswe,gnnhazard}. Classified water rasters cannot establish depth, discharge or mass conservation. A hydraulic surrogate requires a different dataset and boundary conditions. Add a GNN only if simpler methods leave useful spatial structure and multiple basins have adequate labels.
+
+\newpage
+\subsection*{Idea 4: can ground photographs fill useful gaps?}
+This would depend on access to suitable photographs. Could images matched by time and location help review areas where satellite observations are missing or unreliable? BayFlood already combines ground-level VLM interpretation, human annotation and Bayesian spatial inference~\cite{bayflood}. Our question would need to focus on added value and failure modes in satellite observation gaps.
+
+First establish licensed access, timestamps, geographic coverage and annotation feasibility. A photograph observes a viewpoint, not an entire VIIRS footprint. No photograph does not mean dry land; camera routes and visibility introduce bias. Compare satellite-only review with matched ground evidence, measuring verified added information, false corroboration and review effort. This requires a new data effort.
+
+\subsection*{Data and practical checks}
+Preserve native-footprint aggregation, water definitions, fraction-reporting sensitivity and acquisition intervals. Learned uncertainty cannot repair incompatible targets: a daily maximum composite and an instantaneous SAR pass remain different measurements. SHAP describes the fitted predictor, not hydrologic causation.
+
+Build a frozen manifest of acquisitions, retrieval dates, revisions, checksums, missingness and reference-label provenance. The rolling seven-day website window is not a research archive. Historical revision states are recoverable only if archived; collect as-of snapshots prospectively where needed. GEOID-Flood offers a useful multi-event dataset, but pre-event optical context is not simultaneous flood evidence, and labels need a shared-source audit~\cite{geoid}. ZeroFlood's modeled hazard target differs from observed event inundation~\cite{zeroflood}.
+
+Use pretrained weights, frozen features or modest adapters where appropriate. Measure GPU memory, runtime, storage and labeling effort on a small experiment. HPC could support preprocessing, feature caching, held-out folds and repeated seeds; no access or resource budget is assumed. Select one primary extension after the data audit and baseline results. A simpler model winning is informative.
+
+\textbf{Reading so far.} The September 20 literature review covered 16 related works on generative Earth observation, flood uncertainty, disaster language/vision models and graphs. The notes below record which methods were accessible and which sources are preprints, a thesis or abstracts only. This was a focused review, not an exhaustive survey or a reproduction. I still need to read the closest conformal flood studies in full before deciding what would be new.
+\clearpage
+\renewcommand{\refname}{Additional references and reading notes}
+\begin{thebibliography}{99}
+\setcounter{enumiv}{3}
 \small
-\bibitem{yang2026} Q. Yang (2026). Operational SAR flood mapping as a full-stack systems problem: an AI-enabled perspective. \textit{Frontiers in Water}, 8, 1871753. \href{https://doi.org/10.3389/frwa.2026.1871753}{doi:10.3389/frwa.2026.1871753}.
-\bibitem{li2018} S. Li et al. (2018). Automatic near real-time flood detection using Suomi-NPP/VIIRS data. \textit{Remote Sensing of Environment}, 204, 672--689. \href{https://doi.org/10.1016/j.rse.2017.09.032}{doi:10.1016/j.rse.2017.09.032}.
-\bibitem{noaa} NOAA (2021). \textit{VIIRS Flood Mapping: Algorithm Theoretical Basis Document}, v1.0, Sections 2.3.2.6--2.3.2.7. \href{https://www.star.nesdis.noaa.gov/jpss/documents/ATBD/ATBD_VIIRS_Flood_Mapping_v1.0.pdf}{NOAA ATBD}.
+\setlength{\itemsep}{3pt}
+\setlength{\parskip}{0pt}
 \bibitem{drastic2026} \textit{Interpretable deep-learning DRASTIC for statewide nitrate-vulnerability mapping in Florida's surficial aquifer system} (2026). Progress in Disaster Science, 31, 100677. \href{https://doi.org/10.1016/j.pdisas.2026.100677}{doi:10.1016/j.pdisas.2026.100677} (abstract reviewed); \href{https://blogs.ifas.ufl.edu/swsdept/2026/08/28/groundwater-vulnerability/}{UF research summary}.
+
+\bibitem{terramind} Jakubik et al. \textit{TerraMind: Large-Scale Generative Multimodality for Earth Observation}. ICCV 2025. \href{https://arxiv.org/html/2504.11171v1}{Accessible preprint}; \href{https://github.com/IBM/terramind}{official code}. Preprint methods/results and configurations reviewed; final-version details may differ.
+\bibitem{floodsnet} Tulbure et al. FloodsNet/TerraMind flood-mapping study. 2025 preprint, \href{https://arxiv.org/abs/2512.02055}{arXiv:2512.02055}. Relevant methods/evaluation reviewed. The dataset contains 85 events; reported experiments exclude its UNOSAT subset. Overlapping test subsets are not independent cross-dataset evidence.
+\bibitem{tariq} A. Tariq. \textit{AI-Based Flood Detection Using TerraMind and Sentinel Data}. Master's thesis, February 2026. \href{https://run.unl.pt/bitstreams/93fa391a-63c6-4193-a380-c7b3f33e36ba/download}{Institutional text}. Relevant methods, missing-modality and transfer sections reviewed; not a journal article.
+\bibitem{diffusion} Bhattarai et al. Diffusion-based cloud completion for flood mapping. June 2026 preprint, \href{https://arxiv.org/html/2606.02310v1}{arXiv:2606.02310}. Methods and reconstruction/segmentation evaluation reviewed. Reconstruction quality alone does not verify hidden flood extent.
+\bibitem{konidakis} Konidakis et al. \textit{Uncertainty-Aware Flood Segmentation from Sentinel-2 Observations with Conformal Prediction}. IGARSS 2025. \href{https://doi.org/10.1109/IGARSS55030.2025.11242848}{doi:10.1109/IGARSS55030.2025.11242848}. Abstract and venue record reviewed; full methods pending.
+\bibitem{li2026} Li, Matgen and Chini. \textit{Quantifying and Communicating Uncertainty in SAR-Based Flood Mapping via Density-Aware Neural Networks and Conformal Risk Control}. IEEE TGRS, 2026. \href{https://doi.org/10.1109/TGRS.2026.3661208}{doi:10.1109/TGRS.2026.3661208}. Institutional abstract reviewed; full methods pending. Close prior work on out-of-distribution handling and abstention.
+\bibitem{missingconformal} \textit{Conformal Fusion Under Missing Modalities}. August 2026 preprint, \href{https://arxiv.org/html/2608.07183v1}{arXiv:2608.07183}. Methods and assumptions reviewed; non-EO benchmarks. Calibration assumptions do not ensure arbitrary regional transfer.
+\bibitem{disasteller} \textit{DisasTeller}. Nature Communications, 2026. \href{https://www.nature.com/articles/s41467-025-68216-z}{Published article}; \href{https://arxiv.org/pdf/2411.01511}{earlier preprint}; \href{https://github.com/zche3016/DisasTeller}{official code}. Earlier preprint methods/evaluation and repository reviewed; full final text inaccessible. Early experimental details may differ from the journal version.
+\bibitem{disasterm3} \textit{DisasterM3}. NeurIPS 2025, Datasets and Benchmarks. \href{https://papers.nips.cc/paper_files/paper/2025/hash/ec80d18205e39d42a27192d5f3ddd688-Abstract-Datasets_and_Benchmarks_Track.html}{Proceedings}. Relevant methods, evaluation and limitations reviewed. Disaster VLM benchmarking already exists; imagery differs from coarse VIIRS observations.
+\bibitem{monitrs} \textit{MONITRS}. NeurIPS 2025, Datasets and Benchmarks, per \href{https://www.cs.cornell.edu/~revankar/monitrs}{author project page}. \href{https://arxiv.org/html/2507.16228v1}{Preprint}. Data/evaluation sections reviewed. News-derived descriptions need separate checking before treating them as visual proof.
+\bibitem{ddfav} DDFAV / RSPOPE remote-sensing VLM hallucination study. Remote Sensing 17(4), 719, 2025. \href{https://www.mdpi.com/2072-4292/17/4/719}{Publisher}. Abstract and indexed methods excerpts reviewed; full-page access was rate-limited.
+\bibitem{mswe} Bentivoglio et al. mSWE-GNN. NHESS 25, 335, 2025. \href{https://nhess.copernicus.org/articles/25/335/2025/}{Paper}; \href{https://github.com/RBTV1/mSWE-GNN}{code}. Methods/limitations reviewed. Hydraulic simulation targets differ from classified-product agreement.
+\bibitem{gnnhazard} GNN-based probabilistic flood-hazard assessment for dike-breach scenarios. NHESS 26, 2089, 2026. \href{https://nhess.copernicus.org/articles/26/2089/2026/}{Paper}. Selected methods/results reviewed. Physical plausibility checks do not guarantee local accuracy.
+\bibitem{bayflood} \textit{BayFlood}. Nature Communications, July 2026. \href{https://www.nature.com/articles/s41467-026-75938-1}{Published article}. Relevant methods reviewed. Imagery access, classifier error, sampling and visibility need explicit treatment.
+\bibitem{geoid} \textit{GEOID-Flood}. August 2026 preprint, \href{https://arxiv.org/html/2608.02315v1}{arXiv:2608.02315}; \href{https://github.com/links-ads/geoid-flood}{official code}. Dataset/evaluation reviewed. 219 events across 65 countries; pre-event optical composites and shared-source labels require care.
+\bibitem{zeroflood} \textit{ZeroFlood}. October 2025 preprint, \href{https://arxiv.org/html/2510.23364v1}{arXiv:2510.23364}. Relevant methods reviewed. Modeled hazard labels are not time-stamped observed event inundation.
 \end{thebibliography}
 \end{document}

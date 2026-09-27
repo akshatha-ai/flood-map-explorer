@@ -1,0 +1,12 @@
+Hi Henry,
+
+Thank you, and yes, I'd be glad for you to share FloodLens with your NOAA STAR colleagues. It's public and needs no account: https://akshatha-ai.github.io/flood-map-explorer/
+
+Daily updates are running through a scheduled GitHub Actions job at 10:43 UTC. It keeps seven completed UTC days plus January 14 as a permanent showcase, rechecks SIENA files for two days, and waits for all 22 U.S. VIIRS tiles before publishing a day. Your permission note, the SIENA paper, and the VIIRS paper are now cited on the site. One choice for you: when the newest day is still pending, should the window show six recent days, or keep the last seven published?
+
+The attached two-page proposal uses your crop and merge utilities for a small Central Valley pilot. Pairing the January 14 SAR pass with the closer January 13 composite, the two products differ most over cropland and wetland, with VIIRS reading wetter. I'd like to understand why.
+
+My three questions are at the end of the PDF. The most useful one for me is which dates and reference labels would extend your 23-date study without repeating it.
+
+Best,
+Akshatha

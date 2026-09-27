@@ -1,0 +1,100 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,enumitem,amsmath,titlesec}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=3pt}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\titlespacing*{\subsection}{0pt}{7pt}{3pt}
+\hypersetup{pdftitle={FloodLens: useful warning time when observations arrive late},pdfauthor={Akshatha Arunkumar}}
+\begin{document}
+\begin{center}
+{\Large\bfseries FloodLens: useful warning time\protect\\when observations arrive late}\par
+\vspace{5pt}
+Akshatha Arunkumar\quad |\quad Research proposal for discussion\par
+September 21, 2026
+\end{center}
+
+\textbf{Question.} Can a model that accounts for the age of local gauge observations give earlier, reliable notice of a river crossing flood stage, without increasing false alarms?
+
+\section*{1. Why I want to study this}
+I want to move from showing where flooding has happened toward helping people prepare before it reaches them. Earlier notice could give a local agency more time to inspect a road, prepare equipment or contact residents. This study would measure the warning time available for those actions. It would not, by itself, demonstrate fewer injuries or deaths.
+
+Flood forecasting already has strong operational systems and substantial AI research. Recent studies cover missing inputs, data delays, generative forecasts and response decisions~\cite{gauch,dubey,ou,sun}. I would not claim that adding AI or handling missing data is new. My proposed contribution is narrower: \textbf{an evaluation against observed flood-stage crossings that measures how much warning survives realistic data delays, and whether a small correction model improves it.} The literature supports testing this question; it does not yet establish that the proposed combination is novel or will work.
+
+\section*{2. The first experiment}
+I would begin with 5--10 gauges in one connected river basin, selected with a hydrologist after checking data access. The Sacramento basin is a candidate because of the existing FloodLens work, but its reservoir operations need careful treatment. I would choose sites with documented flood-stage thresholds, usable stage records and enough separate events. This is a river-flooding study; urban drainage floods, coastal flooding and dam failures would require different models and data.
+
+At each hourly forecast issue, predict the probability of a \textbf{first crossing of the local flood-stage threshold within the next 6 or 12 hours}. These are trial forecast horizons, not promised warning times. Cases already above flood stage would be reported separately. Historical thresholds and gauge datums must be checked; a high-flow percentile alone is not an impact-based flood threshold.
+
+The inputs would be the latest available National Water Model (NWM) forecast, recent local and upstream gauge observations, their ages and missing-data flags. NWM supplies discharge; the target is observed stage. A fitted probability model can use discharge as a predictor without pretending that discharge and stage have the same units. Direct threshold comparisons require a documented, period-appropriate rating relationship. Reservoir and backwater effects would be recorded rather than assumed away.
+
+\textbf{Working hypothesis.} A correction model trained with observation ages and plausible delays will lose less warning skill during local feed outages than the same model trained on complete inputs. It must also remain competitive when inputs arrive normally. A null result would be useful if it identifies when the original forecast is the better choice.
+
+\newpage
+\section*{3. How I would test it fairly}
+\textbf{Start with simple comparisons.} Compare (a) a stage-trend forecast, (b) a calibrated model using NWM alone, (c) the same model with recent gauges and ordinary missing-value handling, and (d) that model with observation age, missingness and training under delays. Logistic regression and gradient-boosted trees are the first candidates. Include archived official NWS stage forecasts as a separate operational reference wherever the issue times and target sites can be matched. A small masked-input LSTM is a later robustness baseline, informed by Gauch et al.~\cite{gauch}.
+
+\textbf{Replay what was available.} Separate measurement time, forecast issue time and publication time. Use only data available by each issue. Keep whole storms and later years out of model fitting and threshold selection; add a separate basin only after the pilot works. Finalized observations can verify outcomes, but revised historical inputs cannot be described as the original real-time feed~\cite{usgs}. Report authentic archived outages separately from imposed 1-, 3- and 6-hour delays and contiguous outages. Those durations are sensitivity settings, not measured failure rates.
+
+\textbf{Measure warning performance.} Select alert thresholds on validation data under an agreed false-alert budget, then freeze them for testing. Report the fraction of floods warned at least 1, 3 and 6 hours before onset, missed floods, false alert episodes per site-month, total time under alert and probability calibration. Show achieved test false-alert rates, not just the intended budget. Count each flood once; do not inflate results with many hourly predictions from the same storm. Report uncertainty by resampling storm groups, preserving linked gauges.
+
+\textbf{Check feasibility before scaling.} NOAA's standard AWS feed advertises four weeks of forecasts, and the NWPS API provides a three-day rolling NWM archive~\cite{aws,nwps}. A USGS release contains older operational runs, but it is a candidate resource, not confirmed coverage for this study~\cite{archive}. I first need to verify a longer archive, threshold history, site mappings and the number of independent floods. If only historical finalized inputs are available, the pilot becomes an explicitly simulated-delay study. If issued forecasts are unavailable, I would arrange prospective archiving or a documented reforecast experiment rather than substitute a reanalysis and call it an operational replay.
+
+\section*{4. What would make this worth continuing?}
+The first deliverable would be a reproducible event replay, baseline results and a short account of data limitations. I would expand only if the intervals around the results can distinguish a practically useful improvement from noise. With a prospective agency collaborator, I would agree on a preparation action, its required notice and an acceptable false-alert burden before judging practical value. No collaborator or operational deployment is assumed.
+
+The satellite comparison remains useful for studying observed extent and post-event checks. SIENA is not a required forecasting input here, and daily composites would not serve as exact flood-onset labels. FloodLens could eventually show research replays with observation ages and forecast uncertainty. Public alerts would require a separate validation and operational partnership.
+
+\textbf{Questions for Henry.} Is this a useful next question alongside the satellite comparison? Which basin and forecast archive would make a credible pilot? Could you suggest a forecasting researcher or local practitioner who could help define a meaningful warning-time target?
+
+\newpage
+\section*{Supporting notes: what recent research changes}
+\textit{Targeted literature review through September 21, 2026. These notes explain the study choices; they are not a claim to have exhausted the literature.}
+
+\textbf{Missing inputs and delays already have close precedents.}
+Gauch et al. (2025) compare input replacement, masked averaging and attention on daily meteorological inputs, including both timestep and sequence dropout~\cite{gauch}. Dubey et al. (2025, preprint) study latency and outages while emulating GloFAS, with GloFAS discharge as the target~\cite{dubey}. Their daily peak matching allows a one-day tolerance. These are essential comparisons: the proposed distinction is observed local flood-stage onset, hourly warning episodes and information availability at issue time, rather than a new claim about outage robustness itself.
+
+\textbf{Better national models are useful starting points.}
+Cohen et al. (April 2026, preprint) evaluate Google's version 2 across 1,223 basins and use a missing-input-aware architecture~\cite{cohen}. Their reported horizon gain is defined relative to an NSE benchmark; it is not a measured gain in evacuation time. Yang et al. (September 2026, preprint) report improved hourly U.S. streamflow simulation using a physics-embedded model~\cite{yang2026}. Its AORC forcing makes it relevant to simulation quality, but not direct evidence of warning time from an issued weather forecast. These studies favor improving and evaluating existing forecasts before training a new national model.
+
+\textbf{Generative AI has a real hydrological role, but is optional.}
+Ou et al. (2025) use diffusion to generate runoff distributions and evaluate flood forecasts with ECMWF reforecasts~\cite{ou}. Yang et al. (2025, preprint) generate hourly hydrographs and incorporate sparse observations through diffusion inpainting~\cite{yang2025}. A later experiment could ask whether such ensembles improve threshold-crossing probabilities under delays beyond a simpler probabilistic model. It would need issued forecast inputs and explicit tests for leakage from future daily discharge or future observations. Generated values must remain model estimates, never replacement measurements in the verification record.
+
+\textbf{Graphs and decision-focused learning are also established.}
+Sun et al. (BuildSys 2025) combine a graph model, sensor placement and response optimization in a HEC-RAS simulation of the 2019 Offutt flood~\cite{sun}. A river-network model could help if upstream observations add information across connected sites. It should first beat simple upstream lag features on separate storm and basin tests. An LLM has no necessary role in estimating flood probabilities in this pilot. Explaining outputs in prose would be a separate, later communication study.
+
+\textbf{Local adaptation is a baseline, not a novelty claim.}
+Ryd and Nearing (2025) show that basin-specific fine-tuning can improve a globally trained model~\cite{ryd}. Therefore, improvement from adding local training data would not by itself establish a new contribution. Saunders et al. (2025) connect data quality and uncertainty with the wider warning and response process~\cite{saunders}. This motivates measuring actionable notice and working with users, while keeping model performance separate from evidence of real-world harm reduction.
+
+\section*{Two details that could otherwise overstate the result}
+\textbf{Outage scope.} NWM initialization already uses assimilated observations~\cite{nwm}. Hiding a gauge from our correction model does not remove it from NWM. The initial claim would therefore concern loss of the \emph{local downstream data feed, conditional on the published NWM forecast}. Testing failure of the whole observing system would require a separate experiment.
+
+\textbf{Event accounting.} Define onset, recovery, repeated-alert merging and alert expiry on development data. Match alerts only to subsequent onsets within the forecast horizon; count unmatched alerts as false episodes. Missing forecasts are reported as unavailable, and any flood without timely notice remains a miss in the full event denominator. Report lead time among detected events alongside this denominator so that dropping difficult floods cannot create an apparent improvement.
+
+\newpage
+\begingroup
+\small
+\setlength{\parskip}{0pt}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{5pt}
+\bibitem{gauch} M. Gauch, F. Kratzert, D. Klotz, G. Nearing, D. Cohen and O. Gilon (2025). How to deal w\_\_\_ missing input data. \textit{Hydrology and Earth System Sciences}, 29, 6221--6235. \href{https://doi.org/10.5194/hess-29-6221-2025}{doi:10.5194/hess-29-6221-2025}.
+\bibitem{dubey} S. Dubey, S. Ghosh and U. Bhatia (2025). Physics-guided Emulators Reveal Resilience and Fragility under Operational Latencies and Outages. \textit{Preprint}, arXiv:2510.18535v1. \href{https://arxiv.org/abs/2510.18535}{Paper}.
+\bibitem{ou} Z. Ou, C. Nai, B. Pan, Y. Zheng, C. Shen, P. Jiang, X. Liu, Q. Tang, W. Li and M. Pan (2025). Probabilistic Diffusion Models Advance Extreme Flood Forecasting. \textit{Geophysical Research Letters}, 52, e2025GL115705. \href{https://doi.org/10.1029/2025GL115705}{doi:10.1029/2025GL115705}.
+\bibitem{sun} Q. Sun, G. Hults and S. Xu (2025). Decision-focused Sensing and Forecasting for Adaptive and Rapid Flood Response: An Implicit Learning Approach. \textit{BuildSys '25}. \href{https://doi.org/10.1145/3736425.3770102}{doi:10.1145/3736425.3770102}. Author manuscript: \href{https://arxiv.org/abs/2510.16015}{arXiv:2510.16015}.
+\bibitem{cohen} D. Cohen et al. (2026). Extending Medium-Range Global Flood Forecasts: The Google Global Flood Forecasting Model Version 2. \textit{EGUsphere preprint}, discussion started April 29. \href{https://doi.org/10.5194/egusphere-2026-2283}{doi:10.5194/egusphere-2026-2283}.
+\bibitem{yang2026} W. Yang, L. Lonzarich, Y. Song, H. Ji, M. Pan, K. Lawson and C. Shen (2026). Hourly U.S.-wide flood simulation beyond the limits of traditional and data-driven models. \textit{Preprint}, September 6, arXiv:2609.06794v1. \href{https://arxiv.org/abs/2609.06794}{Paper}.
+\bibitem{yang2025} W. Yang, H. Ji, L. Lonzarich, Y. Song and C. Shen (2025). Diffusion-Based Probabilistic Modeling for Hourly Streamflow Prediction and Assimilation. \textit{Preprint}, arXiv:2510.08488. \href{https://arxiv.org/abs/2510.08488}{Paper}.
+\bibitem{ryd} E. Ryd and G. Nearing (2025). Fine Flood Forecasts: Incorporating local data into global models through fine-tuning. arXiv:2504.12559v1. \href{https://arxiv.org/abs/2504.12559}{Paper}.
+\bibitem{saunders} K. R. Saunders et al. (2025). Data-driven recommendations for enhancing real-time natural hazard warnings. \textit{One Earth}, 8(5), 101274. \href{https://doi.org/10.1016/j.oneear.2025.101274}{doi:10.1016/j.oneear.2025.101274}.
+\bibitem{usgs} U.S. Geological Survey. \textit{Provisional Data Statement}. \href{https://water.usgs.gov/data/provisional.html}{USGS documentation}. Accessed September 21, 2026.
+\bibitem{aws} NOAA / Registry of Open Data on AWS. \textit{NOAA National Water Model Short-Range Forecast}. \href{https://registry.opendata.aws/noaa-nwm-pds/}{Dataset and retention policy}. Accessed September 21, 2026.
+\bibitem{nwps} NOAA. \textit{NWPS API information}. \href{https://water.noaa.gov/about/api}{API coverage and rolling archive}. Accessed September 21, 2026.
+\bibitem{archive} U.S. Geological Survey (2019). \textit{National Water Model V1.2 Retrospective and Operational Model Run Archive for Selected NWIS Gage Locations}. \href{https://www.usgs.gov/data/national-water-model-v12-retrospective-and-operational-model-run-archive-selected-nwis-gage}{Data release}. Accessed September 21, 2026.
+\bibitem{nwm} NOAA. \textit{About the National Water Model}. \href{https://water.noaa.gov/about/nwm}{Configurations, assimilation and forecast horizons}. Accessed September 21, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,84 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx,booktabs,enumitem,xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\parskip}{4pt}
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=3pt}
+\hypersetup{pdftitle={FloodLens mentor brief},pdfauthor={Akshatha Arunkumar}}
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries FloodLens: interpreting SIENA SAR--VIIRS differences}\par
+\vspace{4pt}
+Akshatha Arunkumar\quad |\quad Mentor brief for Qing (Henry) Yang\quad |\quad September 21, 2026
+\end{center}
+\textbf{Question.} Where do SIENA SAR and VIIRS daily water fractions disagree, and how do spatial support, water definitions and acquisition timing affect the interpretation?
+
+\section*{1. What I want to study}
+Your SIENA paper evaluates the Central Valley over 23 dates~\cite{yang2026}. I would like to start with a small area and a few dates, then check how resolution, water definitions and timing change the comparison. VIIRS combines observations over a day, while SAR records a short pass~\cite{li2018,noaa}. Neither product can serve as ground truth for the other. To measure accuracy, I would need independent reference labels.
+
+\section*{2. What the pilot shows}
+The area is $[-121.80,\,38.50,\,-121.45,\,38.85]$ (west, south, east, north) near Sacramento. The January 14, 2026 SAR pass at 02:08 UTC is paired with the nearest reported daily-composite interval among January 13--15: January 13 VIIRS, 19:44--23:09 UTC. Selection uses timing, not flood agreement.
+
+I use SIENA's \texttt{cropfile} and \texttt{mergelist} utilities to prepare the rasters, then GDAL weighted averaging to estimate SAR water fractions on the original VIIRS grid. The pilot uses existing classifications. Keeping cells with at least 99\% valid SAR coverage, at most 1\% reference water, and a usable VIIRS land/fraction code leaves \textbf{9,650 of 10,609 cells (91.0\%)}. Cloud, ice, shadow, unknown fractions and normal-water classes are excluded.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.72\linewidth]{comparison.png}
+\caption{Native-grid pilot: SAR fraction, VIIRS daily fraction and eligible support. VIIRS clear-land codes are plotted as zero. These are diagnostic observations, not accuracy estimates.}
+\end{figure}
+
+\textbf{Initial results.} With VIIRS clear-land codes treated as zero, the mean absolute fraction difference is \textbf{11.63 percentage points}; VIIRS is \textbf{9.99 points higher} on average. Descriptive groups based on WorldCover 2020 at each cell center show:
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Cell-center context & Cells & Mean absolute difference (percentage points) \\
+\midrule
+Built-up & 1,399 & 2.68 \\
+Cropland & 5,405 & 14.72 \\
+Herbaceous wetland & 50 & 28.41 \\
+\bottomrule
+\end{tabular}
+\end{center}
+This pattern is worth checking on more dates. Nearby cells are related, only 50 wetland cells remain, and the 2020 land-cover map may not describe conditions in 2026. The linked results include every group and cell. Vegetation, managed water, changes between passes, daily compositing and product errors could all contribute; this pilot does not tell us which explanation is right.
+
+\newpage
+\textbf{What still needs checking.} The possible separation is \textbf{2.99--6.41 hours}. The script flags pairs whose maximum possible gap exceeds six hours, so this pair fails that check. Six hours is a trial setting, not a validated cutoff. I report the differences above as diagnostics. Source-granule metadata may narrow the timing, but orbit coverage alone cannot tell us which observation supplied each composite pixel.
+
+This crop reports fractions of 31--100\%. I still need to confirm what the stated 30--100\% range means for clear-land codes. The initial calculation sets clear land to zero. A second calculation allows 0--30\% to see how much that assumption matters; it is not a confirmed measurement range. These questions affect how we interpret disagreement.
+
+\section*{3. Next steps}
+\begin{enumerate}[leftmargin=*,itemsep=2pt,topsep=2pt]
+\item \textbf{Start with several wet and dry Central Valley dates.} Choose dates and independent reference data with you, then check whether the pattern repeats.
+\item \textbf{Compare four approaches using the same amount of usable area:} same-date binary overlap; shared coverage and water definitions; SAR fractions on the VIIRS grid; and that approach with timing and observation checks. Choose thresholds before testing on held-out events.
+\item \textbf{Check how the choices affect the result:} timing, reference-water masks, fraction interpretation and small location shifts. Compare GDAL's weighted average with exact area overlap, including scene edges. The current calculation approximates that overlap.
+\item \textbf{Use independent labels close in time where available.} Report errors alongside the area kept, with uncertainty intervals based on events or spatial blocks. Without labels, report agreement and sensitivity only. After reviewing the workflow, add a contrasting region and keep whole events separate for development and testing.
+\end{enumerate}
+
+\textbf{Later ideas.} I am also interested in model explanations, missing observations and generated imagery. I would first finish the comparison study and use its findings to choose a useful next question.
+
+\section*{4. Three questions for Henry}
+\begin{enumerate}[leftmargin=*,itemsep=2pt,topsep=2pt]
+\item Which Central Valley dates and independent labels would best extend your 23-date study? Should the target be open water or inundation relative to shared reference water?
+\item What does VIIRS's 30--100\% range mean for clear-land codes? Can source-granule metadata and compositing rules narrow the observation times over this area?
+\item Your email describes classified flood as 2; supplied classified/RGB products and \texttt{quick\_look.py} use 3. Do these codes belong to different products or versions? Which class specification should I follow?
+\end{enumerate}
+
+\textbf{Reproducibility.} \href{https://akshatha-ai.github.io/flood-map-explorer/research/central-valley/central-valley.ipynb}{Notebook}, \href{https://akshatha-ai.github.io/flood-map-explorer/research/central-valley/result.json}{results/provenance} and \href{https://akshatha-ai.github.io/flood-map-explorer/research/central-valley/pairs.csv}{per-cell CSV}; \href{https://github.com/QingYang6/SIENA/tree/2efb16c7149b022608578429275e311c6cda7764}{SIENA utilities pinned to \texttt{2efb16c}}. Processing was checked locally, not in hosted Colab. Overleaf is the working source; exported PDFs are dated snapshots.
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{3pt}
+\setlength{\parskip}{0pt}
+\bibitem{yang2026} Q. Yang (2026). Operational SAR flood mapping as a full-stack systems problem: an AI-enabled perspective. \textit{Frontiers in Water}, 8, 1871753. \href{https://doi.org/10.3389/frwa.2026.1871753}{doi:10.3389/frwa.2026.1871753}.
+\bibitem{li2018} S. Li et al. (2018). Automatic near real-time flood detection using Suomi-NPP/VIIRS data. \textit{Remote Sensing of Environment}, 204, 672--689. \href{https://doi.org/10.1016/j.rse.2017.09.032}{doi:10.1016/j.rse.2017.09.032}.
+\bibitem{noaa} NOAA (2021). \textit{VIIRS Flood Mapping: Algorithm Theoretical Basis Document}, v1.0, Sections 2.3.2.6--2.3.2.7. \href{https://www.star.nesdis.noaa.gov/jpss/documents/ATBD/ATBD_VIIRS_Flood_Mapping_v1.0.pdf}{NOAA ATBD}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,88 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx,booktabs,enumitem,xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\parskip}{4pt}
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{7pt}{2pt}
+\setlist[enumerate]{leftmargin=*,itemsep=3pt,topsep=2pt}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=2pt}
+\hypersetup{pdftitle={FloodLens research proposal},pdfauthor={Akshatha Arunkumar}}
+\begin{document}
+\begin{center}
+{\Large\bfseries FloodLens: where and why do SIENA SAR and VIIRS disagree?}\par
+\vspace{5pt}
+Akshatha Arunkumar\quad |\quad Draft for discussion with Qing (Henry) Yang\quad |\quad September 2026
+\end{center}
+
+\textbf{Question.} When SIENA SAR and the VIIRS daily composite describe the same place, where do they disagree, and how much of that disagreement comes from spatial support, water definitions, and timing rather than from the flood itself?
+
+\section*{1. Why this question}
+Your SIENA paper already reports a 23-date Central Valley evaluation~\cite{yang2026}, so a plain product comparison is not new. What I would like to add is a comparison protocol that separates three effects before any score is reported: a 375\,m fractional pixel versus a 30\,m categorical one, different meanings of ``water,'' and an instantaneous SAR pass versus a daily composite~\cite{li2018,noaa}. Neither product is treated as truth. Accuracy claims would need independent reference labels.
+
+\section*{2. Pilot: one date, one small area}
+Area: $[-121.80,\,38.50,\,-121.45,\,38.85]$ (Yolo Bypass, Natomas, north Sacramento). The January 14, 2026 SAR pass (02:08 UTC) is paired with the nearest daily composite, which is January 13 (19:44--23:09 UTC), not the same-date one.
+
+Binary SIENA water is area-averaged onto the native VIIRS grid using your \texttt{cropfile} and \texttt{mergelist} utilities at a pinned commit. VIIRS is never upsampled. A cell is eligible with at least 99\% valid SAR support, at most 1\% SIENA reference water, and a clear VIIRS class (no cloud, ice, shadow, or normal water). That keeps 9,650 of 10,609 cells (91\%).
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.74\linewidth]{comparison.png}
+\caption{SAR water fraction aggregated to the VIIRS grid, VIIRS daily water fraction, and eligible cells. Gray cells are excluded.}
+\end{figure}
+
+\textbf{What the pilot shows (diagnostic, not accuracy).} Over eligible cells the mean absolute fraction difference is 0.12, and VIIRS reads wetter than SAR by 0.10 on average. The difference is not uniform across WorldCover land cover sampled at each cell center:
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Land cover (WorldCover 2020) & Eligible cells & Mean abs.\ difference \\
+\midrule
+Built-up & 1,399 & 0.03 \\
+Tree cover & 813 & 0.08 \\
+Grassland & 1,243 & 0.10 \\
+Bare / sparse & 740 & 0.12 \\
+Cropland & 5,405 & 0.15 \\
+Herbaceous wetland & 50 & 0.28 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Disagreement concentrates in cropland and wetland. One hypothesis I would like to test: in January much of this area is shallow managed water (winter-flooded rice, the bypass), which SAR can miss under emergent vegetation, while a daily maximum-fraction composite with a 30\% reporting floor tends to read high. With one date, one scene, and spatially correlated cells, this is a lead, not a finding.
+
+\textbf{Timing.} The reported composite interval gives a possible separation of 2.99--6.41 hours. That interval covers the whole VIIRS tile across several orbits. I plan to estimate the actual overpass times over this small area from public orbit data, which should narrow the range considerably.
+
+\section*{3. Proposed study}
+\begin{enumerate}
+\item \textbf{More dates, same area.} A short sequence of wet and dry Central Valley dates chosen with you, so the land-cover pattern can be checked across conditions.
+\item \textbf{Four methods, compared at matched retained coverage:} same-date binary overlap; common valid support with consistent water definitions; native-footprint aggregation; and the same with prespecified timing and observability rules.
+\item \textbf{Sensitivity.} Timing threshold, reference-water mask, geolocation shift, the 30\% VIIRS floor, and the GDAL weighted-average approximation checked against exact area overlap.
+\item \textbf{Independent labels where they exist} (NOAA Emergency Response Imagery or reviewed optical scenes). With labels: error versus retained coverage, with event-level uncertainty. Without labels: agreement, coverage, and timing sensitivity only.
+\item \textbf{Then one contrasting region} (Yukon, Lower Mississippi, or South Florida), keeping whole events in either development or held-out sets.
+\end{enumerate}
+
+I have notes on possible later directions (learned disagreement prediction, reliability of generative flood models). I would rather settle this core study first and can share those separately if useful.
+
+\section*{4. Questions for Henry}
+\begin{enumerate}
+\item Which Central Valley dates and independent reference labels would best extend your 23-date study without repeating it? Should the target be open water, or inundation relative to a shared reference-water mask?
+\item Does the VIIRS 30--100\% range reflect a reporting floor, a detection threshold, or a display convention, and how should clear-land cells be read below it? Is estimating overpass times from orbit data a reasonable substitute for per-pixel times?
+\item Your message describes classified flood as 2; the delivered RGB rasters and \texttt{quick\_look.py} use 3. Are these different product types or versions?
+\end{enumerate}
+
+\textbf{Reproducibility.} \href{https://akshatha-ai.github.io/flood-map-explorer/research/central-valley/central-valley.ipynb}{Notebook}, \href{https://akshatha-ai.github.io/flood-map-explorer/research/central-valley/result.json}{result and provenance}, and \href{https://akshatha-ai.github.io/flood-map-explorer/research/central-valley/pairs.csv}{per-cell CSV} use public, checksum-verified inputs and \href{https://github.com/QingYang6/SIENA/tree/2efb16c7149b022608578429275e311c6cda7764}{SIENA utilities at commit \texttt{2efb16c}}. Validated locally, not on hosted Colab.
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{2pt}
+\bibitem{yang2026} Q. Yang (2026). Operational SAR flood mapping as a full-stack systems problem: an AI-enabled perspective. \textit{Frontiers in Water}, 8, 1871753. \href{https://doi.org/10.3389/frwa.2026.1871753}{doi:10.3389/frwa.2026.1871753}.
+\bibitem{li2018} S. Li et al. (2018). Automatic near real-time flood detection using Suomi-NPP/VIIRS data. \textit{Remote Sensing of Environment}, 204, 672--689. \href{https://doi.org/10.1016/j.rse.2017.09.032}{doi:10.1016/j.rse.2017.09.032}.
+\bibitem{noaa} NOAA (2021). \textit{VIIRS Flood Mapping: Algorithm Theoretical Basis Document}, v1.0. \href{https://www.star.nesdis.noaa.gov/jpss/documents/ATBD/ATBD_VIIRS_Flood_Mapping_v1.0.pdf}{NOAA ATBD}.
+\end{thebibliography}
+\end{document}
