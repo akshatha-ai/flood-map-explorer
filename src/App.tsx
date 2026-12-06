@@ -13,6 +13,7 @@ import { NewsPanel } from './components/NewsPanel'
 import { ProcessingProvenance } from './components/ProcessingProvenance'
 import { ProductGuide } from './components/ProductGuide'
 import { CentralValleyPilot } from './components/CentralValleyPilot'
+import { FloodLossModel } from './components/FloodLossModel'
 import { ResearchSummary } from './components/ResearchSummary'
 import { eventAtPoint } from './lib/geography'
 import { loadCatalog } from './lib/manifest'
@@ -395,9 +396,10 @@ function App() {
 
           {section === 'research' && <div className="section-panel research-page">
             <p className="page-description">Connect the satellite observations to river conditions and comparable coverage.</p>
-            {selectedEvent.mode === 'national' ? <><CentralValleyPilot /><NationalEvidence entry={selectedEntry} /></> : currentResearch ? <>
+            {selectedEvent.mode === 'national' ? <><CentralValleyPilot /><FloodLossModel /><NationalEvidence entry={selectedEntry} /></> : currentResearch ? <>
               <GaugeHydrograph entry={selectedEntry} research={currentResearch} />
               <ResearchSummary entry={selectedEntry} research={currentResearch} />
+              {selectedEvent.id === 'seattle-2025' && <FloodLossModel initialRegion="king" />}
             </> : <div className="section-empty" role="status">
               <NavIcon kind="chart" />
               <h2>{researchError && selectedEvent.id === 'seattle-2025' ? 'Research details unavailable' : selectedEvent.id === 'seattle-2025' ? 'Loading research…' : 'No research package for this event'}</h2>
