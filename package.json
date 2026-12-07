@@ -11,6 +11,7 @@
     "data:publish": "node scripts/publish-r2.mjs",
     "data:legacy": "node scripts/build-data-manifest.mjs",
     "research:build": "node scripts/build-seattle-research.mjs",
+    "research:loss": "python3 scripts/flood_loss_model.py",
     "previews:build": "node scripts/build-previews.mjs",
     "build": "tsc -b && vite build",
     "lint": "oxlint",

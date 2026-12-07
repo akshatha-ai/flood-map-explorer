@@ -1,0 +1,2270 @@
+{
+ "schemaVersion": 1,
+ "generatedBy": "scripts/flood_loss_model.py",
+ "baseYear": 2025,
+ "settings": {
+  "seed": 20261206,
+  "simulatedPaths": 7000,
+  "horizonYears": 30,
+  "analogNeighbors": 5,
+  "countCapMultiple": 2,
+  "triggerReturnPeriod": 10,
+  "premiumLoading": 0.25
+ },
+ "regions": [
+  {
+   "region": "sacramento",
+   "name": "Sacramento County, California",
+   "shortName": "Sacramento, CA",
+   "counties": [
+    "06067"
+   ],
+   "window": [
+    1979,
+    2025
+   ],
+   "data": {
+    "paidClaims": 2364,
+    "lossYears": 41,
+    "totalPaid": 75656201.84999998,
+    "largestYear": {
+     "waterYear": 1995,
+     "loss": 24394189.66,
+     "claims": 835
+    },
+    "sfhaShareOfPaid": 0.7267046632018324,
+    "meanClaimBigYears": 32295.60979784947,
+    "meanClaimSmallYears": 14587.41205128205
+   },
+   "frequency": {
+    "model": "zero-inflated-lognormal",
+    "p0": 0.1276595744680851,
+    "mu": 2.2248901917029635,
+    "sigma": 1.9172762928907485,
+    "cap": 43147,
+    "ksStatistic": 0.12594941958318884,
+    "meanCount": 50.297872340425535,
+    "dispersionRatio": 389.3041455160745,
+    "check": [
+     {
+      "label": "No claims",
+      "observed": 6,
+      "zeroInflatedLognormal": 5.999999999999999,
+      "negativeBinomial": 11.143780617076985,
+      "poisson": 6.729912985046689e-21
+     },
+     {
+      "label": "1-9 claims",
+      "observed": 24,
+      "zeroInflatedLognormal": 20.725229802284954,
+      "negativeBinomial": 11.734517735992434,
+      "poisson": 4.630755855533914e-11
+     },
+     {
+      "label": "10-99 claims",
+      "observed": 12,
+      "zeroInflatedLognormal": 15.85924550434063,
+      "negativeBinomial": 16.727019041259023,
+      "poisson": 46.99999997961628
+     },
+     {
+      "label": "100+ claims",
+      "observed": 5,
+      "zeroInflatedLognormal": 4.415524693374409,
+      "negativeBinomial": 7.394682605671568,
+      "poisson": 2.0337415973514794e-08
+     }
+    ],
+    "negativeBinomial": {
+     "model": "negative-binomial",
+     "method": "mle",
+     "r": 0.2762581132440082,
+     "p": 0.005462439210834984,
+     "mean": 50.297872340425535,
+     "variance": 19581.170212765963,
+     "logLikelihood": -196.53235620605278,
+     "cap": 43147
+    }
+   },
+   "severity": {
+    "model": "analog-years",
+    "neighbors": 5,
+    "observedMean": 32003.46869712352,
+    "observedMedian": 10956.0,
+    "observedMax": 511101.0,
+    "countSeverityCorrelation": 0.4795671973387456,
+    "lognormal": {
+     "model": "lognormal",
+     "mu": 9.350387335132346,
+     "sigma": 1.555642054398992,
+     "n": 2364,
+     "fittedMean": 38576.495142291475,
+     "ksStatistic": 0.0369878433068479,
+     "quantiles": [
+      {
+       "q": 0.1,
+       "observed": 1558.6000000000001,
+       "fitted": 1566.7392455288652
+      },
+      {
+       "q": 0.25,
+       "observed": 3925.75,
+       "fitted": 4028.39259053952
+      },
+      {
+       "q": 0.5,
+       "observed": 10956.0,
+       "fitted": 11503.2782061378
+      },
+      {
+       "q": 0.75,
+       "observed": 39201.5,
+       "fitted": 32848.19106225261
+      },
+      {
+       "q": 0.9,
+       "observed": 85263.30000000005,
+       "fitted": 84459.1146008712
+      },
+      {
+       "q": 0.95,
+       "observed": 122769.59999999999,
+       "fitted": 148626.3638718463
+      },
+      {
+       "q": 0.99,
+       "observed": 247671.55999999947,
+       "fitted": 429059.9454585271
+      }
+     ]
+    }
+   },
+   "simulation": {
+    "seed": 20261206,
+    "years": 210000,
+    "metrics": {
+     "expectedAnnualLoss": 1637592.8120333333,
+     "standardDeviation": 10343943.420991184,
+     "probabilityOfLossYear": 0.8723809523809524,
+     "var95": 7804042.75,
+     "var99": 25612622.130000107,
+     "var995": 41797835.40000002,
+     "tvar95": 22937656.28095238,
+     "tvar99": 63045916.94142857
+    },
+    "returnPeriodLosses": {
+     "2": 76567.5,
+     "5": 620137.0,
+     "10": 2952327.100000001,
+     "25": 9438736.039999979,
+     "50": 15102908.839999964,
+     "100": 25612622.130000107,
+     "250": 47376585.45199934
+    },
+    "curve": [
+     {
+      "returnPeriod": 1.26,
+      "loss": 5145.0
+     },
+     {
+      "returnPeriod": 1.58,
+      "loss": 31982.0
+     },
+     {
+      "returnPeriod": 2.0,
+      "loss": 76567.5
+     },
+     {
+      "returnPeriod": 2.51,
+      "loss": 163059.1195219123
+     },
+     {
+      "returnPeriod": 3.16,
+      "loss": 270194.24050632917
+     },
+     {
+      "returnPeriod": 3.98,
+      "loss": 406722.86432160804
+     },
+     {
+      "returnPeriod": 5.01,
+      "loss": 622705.0
+     },
+     {
+      "returnPeriod": 6.31,
+      "loss": 1060740.8700475432
+     },
+     {
+      "returnPeriod": 7.94,
+      "loss": 2018657.997481112
+     },
+     {
+      "returnPeriod": 10.0,
+      "loss": 2952327.100000001
+     },
+     {
+      "returnPeriod": 12.59,
+      "loss": 4559706.8038125485
+     },
+     {
+      "returnPeriod": 15.85,
+      "loss": 6483629.041009449
+     },
+     {
+      "returnPeriod": 19.95,
+      "loss": 7787928.335839601
+     },
+     {
+      "returnPeriod": 25.12,
+      "loss": 9475946.221337572
+     },
+     {
+      "returnPeriod": 31.62,
+      "loss": 11291152.220746364
+     },
+     {
+      "returnPeriod": 39.81,
+      "loss": 12933652.695805099
+     },
+     {
+      "returnPeriod": 50.12,
+      "loss": 15137602.347964885
+     },
+     {
+      "returnPeriod": 63.1,
+      "loss": 18223924.839936607
+     },
+     {
+      "returnPeriod": 79.43,
+      "loss": 21728951.13395443
+     },
+     {
+      "returnPeriod": 100.0,
+      "loss": 25612622.130000107
+     },
+     {
+      "returnPeriod": 125.89,
+      "loss": 30225337.326078355
+     },
+     {
+      "returnPeriod": 158.49,
+      "loss": 35540519.11249897
+     },
+     {
+      "returnPeriod": 199.53,
+      "loss": 41771749.51927034
+     },
+     {
+      "returnPeriod": 251.19,
+      "loss": 47456089.56964863
+     },
+     {
+      "returnPeriod": 316.23,
+      "loss": 54903734.364008375
+     },
+     {
+      "returnPeriod": 398.11,
+      "loss": 62439400.6207829
+     },
+     {
+      "returnPeriod": 501.19,
+      "loss": 71792783.27037628
+     },
+     {
+      "returnPeriod": 630.96,
+      "loss": 85921061.73931962
+     },
+     {
+      "returnPeriod": 794.33,
+      "loss": 99455965.29364602
+     },
+     {
+      "returnPeriod": 1000.0,
+      "loss": 110551123.41499858
+     }
+    ],
+    "horizon": {
+     "years": 30,
+     "paths": 7000,
+     "meanTotal": 49127784.361,
+     "p95Total": 127612614.04999997,
+     "p99Total": 244292333.47000036,
+     "medianWorstYear": 13763354.0,
+     "probabilityAtLeastOne100YearLoss": 0.26185714285714284
+    },
+    "backtest": [
+     {
+      "returnPeriod": 2,
+      "model": 76567.5,
+      "history": 40164.89
+     },
+     {
+      "returnPeriod": 5,
+      "model": 620137.0,
+      "history": 647053.99
+     },
+     {
+      "returnPeriod": 10,
+      "model": 2952327.100000001,
+      "history": 3425250.79
+     },
+     {
+      "returnPeriod": 25,
+      "model": 9438736.039999979,
+      "history": 16337223.99
+     }
+    ],
+    "tailCheck": {
+     "worstObservedLoss": 24394189.66,
+     "modelReturnPeriod": 93.33333333333333,
+     "probabilityInRecord": 0.3972715757908396
+    },
+    "sensitivity": [
+     {
+      "frequency": "Zero-inflated lognormal",
+      "severity": "Analog years (main model)",
+      "expectedAnnualLoss": 1682324.0459333332,
+      "loss100": 25798572.37000006,
+      "tvar99": 66775956.251666665,
+      "worstYearReturnPeriod": 91.18541033434651
+     },
+     {
+      "frequency": "Zero-inflated lognormal, capped at worst year",
+      "severity": "Analog years",
+      "expectedAnnualLoss": 1294091.4657333333,
+      "loss100": 24392899.19000002,
+      "tvar99": 28823821.821666665,
+      "worstYearReturnPeriod": 100.0
+     },
+     {
+      "frequency": "Zero-inflated lognormal",
+      "severity": "All claims, resampled",
+      "expectedAnnualLoss": 1667099.7416333333,
+      "loss100": 24119439.7800001,
+      "tvar99": 61424183.24166667,
+      "worstYearReturnPeriod": 101.18043844856662
+     },
+     {
+      "frequency": "Zero-inflated lognormal",
+      "severity": "Fitted lognormal",
+      "expectedAnnualLoss": 1855025.0360820058,
+      "loss100": 25394575.3961163,
+      "tvar99": 66576816.7261526,
+      "worstYearReturnPeriod": 94.33962264150944
+     },
+     {
+      "frequency": "Negative binomial (MLE)",
+      "severity": "All claims, resampled",
+      "expectedAnnualLoss": 1617652.60345,
+      "loss100": 14995418.300000029,
+      "tvar99": 19889810.376666665,
+      "worstYearReturnPeriod": 705.8823529411765
+     },
+     {
+      "frequency": "Negative binomial (moments)",
+      "severity": "All claims, resampled",
+      "expectedAnnualLoss": 1596890.6523166667,
+      "loss100": 22165564.150000032,
+      "tvar99": 31684688.971666668,
+      "worstYearReturnPeriod": 125.78616352201257
+     }
+    ]
+   },
+   "history": {
+    "meanAnnualLoss": 1609706.4223404252,
+    "meanStandardError": 676232.6547063906,
+    "ranked": [
+     {
+      "waterYear": 1995,
+      "loss": 24394189.66,
+      "returnPeriod": 48.0
+     },
+     {
+      "waterYear": 1997,
+      "loss": 16337223.99,
+      "returnPeriod": 24.0
+     },
+     {
+      "waterYear": 1986,
+      "loss": 13003879.91,
+      "returnPeriod": 16.0
+     },
+     {
+      "waterYear": 2006,
+      "loss": 7118396.22,
+      "returnPeriod": 12.0
+     },
+     {
+      "waterYear": 2017,
+      "loss": 3425250.79,
+      "returnPeriod": 9.6
+     },
+     {
+      "waterYear": 2023,
+      "loss": 2847961.58,
+      "returnPeriod": 8.0
+     },
+     {
+      "waterYear": 2004,
+      "loss": 2184895.47,
+      "returnPeriod": 6.857
+     },
+     {
+      "waterYear": 1998,
+      "loss": 1355373.98,
+      "returnPeriod": 6.0
+     },
+     {
+      "waterYear": 1996,
+      "loss": 833259.15,
+      "returnPeriod": 5.333
+     },
+     {
+      "waterYear": 1983,
+      "loss": 647053.99,
+      "returnPeriod": 4.8
+     },
+     {
+      "waterYear": 2022,
+      "loss": 495688.71,
+      "returnPeriod": 4.364
+     },
+     {
+      "waterYear": 2013,
+      "loss": 448649.18,
+      "returnPeriod": 4.0
+     },
+     {
+      "waterYear": 1980,
+      "loss": 422544.74,
+      "returnPeriod": 3.692
+     },
+     {
+      "waterYear": 1993,
+      "loss": 397287.68,
+      "returnPeriod": 3.429
+     },
+     {
+      "waterYear": 1982,
+      "loss": 365724.03,
+      "returnPeriod": 3.2
+     },
+     {
+      "waterYear": 2000,
+      "loss": 328129.6,
+      "returnPeriod": 3.0
+     },
+     {
+      "waterYear": 2018,
+      "loss": 190482.97,
+      "returnPeriod": 2.824
+     },
+     {
+      "waterYear": 1992,
+      "loss": 144779.35,
+      "returnPeriod": 2.667
+     },
+     {
+      "waterYear": 1984,
+      "loss": 115771.79,
+      "returnPeriod": 2.526
+     },
+     {
+      "waterYear": 2011,
+      "loss": 97753.43,
+      "returnPeriod": 2.4
+     },
+     {
+      "waterYear": 2019,
+      "loss": 71996.84,
+      "returnPeriod": 2.286
+     },
+     {
+      "waterYear": 1994,
+      "loss": 60473.34,
+      "returnPeriod": 2.182
+     },
+     {
+      "waterYear": 1999,
+      "loss": 53172.16,
+      "returnPeriod": 2.087
+     },
+     {
+      "waterYear": 2024,
+      "loss": 40164.89,
+      "returnPeriod": 2.0
+     },
+     {
+      "waterYear": 2005,
+      "loss": 36940.58,
+      "returnPeriod": 1.92
+     },
+     {
+      "waterYear": 1991,
+      "loss": 36375.92,
+      "returnPeriod": 1.846
+     },
+     {
+      "waterYear": 2021,
+      "loss": 36064.77,
+      "returnPeriod": 1.778
+     },
+     {
+      "waterYear": 2015,
+      "loss": 34541.73,
+      "returnPeriod": 1.714
+     },
+     {
+      "waterYear": 2010,
+      "loss": 25802.7,
+      "returnPeriod": 1.655
+     },
+     {
+      "waterYear": 2003,
+      "loss": 25679.99,
+      "returnPeriod": 1.6
+     },
+     {
+      "waterYear": 1990,
+      "loss": 17854.16,
+      "returnPeriod": 1.548
+     },
+     {
+      "waterYear": 2008,
+      "loss": 17150.77,
+      "returnPeriod": 1.5
+     },
+     {
+      "waterYear": 2001,
+      "loss": 8966.6,
+      "returnPeriod": 1.455
+     },
+     {
+      "waterYear": 2009,
+      "loss": 7739.35,
+      "returnPeriod": 1.412
+     },
+     {
+      "waterYear": 2002,
+      "loss": 7377.51,
+      "returnPeriod": 1.371
+     },
+     {
+      "waterYear": 1988,
+      "loss": 5144.86,
+      "returnPeriod": 1.333
+     },
+     {
+      "waterYear": 2020,
+      "loss": 4852.49,
+      "returnPeriod": 1.297
+     },
+     {
+      "waterYear": 1979,
+      "loss": 4604.98,
+      "returnPeriod": 1.263
+     },
+     {
+      "waterYear": 2016,
+      "loss": 4005.1,
+      "returnPeriod": 1.231
+     },
+     {
+      "waterYear": 2025,
+      "loss": 1898.46,
+      "returnPeriod": 1.2
+     },
+     {
+      "waterYear": 1989,
+      "loss": 1098.43,
+      "returnPeriod": 1.171
+     },
+     {
+      "waterYear": 1981,
+      "loss": 0.0,
+      "returnPeriod": 1.143
+     },
+     {
+      "waterYear": 1985,
+      "loss": 0.0,
+      "returnPeriod": 1.116
+     },
+     {
+      "waterYear": 1987,
+      "loss": 0.0,
+      "returnPeriod": 1.091
+     },
+     {
+      "waterYear": 2007,
+      "loss": 0.0,
+      "returnPeriod": 1.067
+     },
+     {
+      "waterYear": 2012,
+      "loss": 0.0,
+      "returnPeriod": 1.043
+     },
+     {
+      "waterYear": 2014,
+      "loss": 0.0,
+      "returnPeriod": 1.021
+     }
+    ]
+   },
+   "hazard": {
+    "gauge": {
+     "id": "11335000",
+     "name": "COSUMNES R A MICHIGAN BAR CA",
+     "url": "https://waterdata.usgs.gov/monitoring-location/USGS-11335000/",
+     "excludedHistoricPeaks": 1,
+     "label": "Cosumnes River at Michigan Bar"
+    },
+    "lp3": {
+     "n": 118,
+     "lowOutliers": 1,
+     "lowOutlierThreshold": 280.9440454495045,
+     "keptFraction": 0.9915254237288136,
+     "meanLog10": 3.9382801722814524,
+     "sdLog10": 0.45821261094973115,
+     "skew": -0.4826986334151942
+    },
+    "record": [
+     1908,
+     2025
+    ],
+    "missingYears": 0,
+    "flows": {
+     "2": 9333.742680392646,
+     "5": 21272.813175501313,
+     "10": 31240.400061876047,
+     "25": 45548.856337756835,
+     "50": 57121.017475947345,
+     "100": 69246.69845292323,
+     "250": 85995.90617765955
+    },
+    "exceedanceCheck": [
+     {
+      "returnPeriod": 10,
+      "expected": 11.8,
+      "observed": 10
+     },
+     {
+      "returnPeriod": 25,
+      "expected": 4.72,
+      "observed": 3
+     },
+     {
+      "returnPeriod": 100,
+      "expected": 1.18,
+      "observed": 1
+     }
+    ],
+    "largestPeaks": [
+     {
+      "waterYear": 1997,
+      "flow": 93000.0,
+      "returnPeriod": 362.73357204752335
+     },
+     {
+      "waterYear": 2023,
+      "flow": 67900.0,
+      "returnPeriod": 92.72037145955493
+     },
+     {
+      "waterYear": 2017,
+      "flow": 49700.0,
+      "returnPeriod": 32.190285248959746
+     },
+     {
+      "waterYear": 1986,
+      "flow": 45100.0,
+      "returnPeriod": 24.318434180039436
+     },
+     {
+      "waterYear": 1956,
+      "flow": 42000.0,
+      "returnPeriod": 20.056992515809274
+     }
+    ]
+   },
+   "parametric": {
+    "triggerReturnPeriod": 10,
+    "triggerFlow": 31240.400061876047,
+    "payout": 2952000.0,
+    "expectedPayout": 295200.0,
+    "premium": 369000.0,
+    "premiumLoading": 0.25,
+    "years": [
+     1979,
+     2025
+    ],
+    "yearCount": 47,
+    "spearmanPeakVsLoss": 0.669676530647256,
+    "observedTriggers": 7,
+    "expectedTriggers": 4.7,
+    "damagingYears": 5,
+    "hits": [
+     1986,
+     1997,
+     2006,
+     2017
+    ],
+    "misses": [
+     1995
+    ],
+    "falseTriggers": [
+     1980,
+     1982,
+     2023
+    ],
+    "bootstrap": {
+     "paths": 7000,
+     "grossTvar99": 24394189.660000008,
+     "netTvar99": 24763189.660000008,
+     "grossP99Total": 118172655.84640004,
+     "netP99Total": 111554815.37070005,
+     "grossMeanAnnual": 1624119.412457286,
+     "netMeanAnnual": 1548070.269600143
+    }
+   },
+   "takeup": {
+    "resContractsInForce": 43147,
+    "totalResStructures": 439115,
+    "resContractsInForceSfha": 28941,
+    "totalResStructuresSfha": 36340,
+    "rate": 0.0982589982123134,
+    "rateSfha": 0.7963951568519537,
+    "rateOutsideSfha": 0.03527031220904972,
+    "asOfDate": "2026-11-18"
+   },
+   "inputsSha256": "0b7c760f24fbc93cfc0b773b1595f85ff9faf4849a9ea4bfe84a942023f94e1d",
+   "retrievedAt": "2026-12-06T23:33:59+00:00",
+   "cpiBaseYearMonths": 11,
+   "sources": [
+    {
+     "name": "FRED CPIAUCSL (CPI-U, monthly)",
+     "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL",
+     "sha256": "c9be2d4909ffd28d91f07df5d113151b0fe7ba602144ee6fd453d3bc8426efde"
+    },
+    {
+     "name": "OpenFEMA NFIP Redacted Claims v3, county 06067",
+     "url": "https://www.fema.gov/api/open/v3/NfipClaims",
+     "records": 3864,
+     "sha256": "d9e658aef427ba25908044cacf87b8203f79c0e99c14f9d9c92ad47fd9c7d75c"
+    },
+    {
+     "name": "OpenFEMA NFIP Residential Penetration Rates v1",
+     "url": "https://www.fema.gov/api/open/v1/NfipResidentialPenetrationRates"
+    },
+    {
+     "name": "USGS annual peak streamflow, 11335000",
+     "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/peaks/items?monitoring_location_id=USGS-11335000&parameter_code=00060",
+     "sha256": "8709db8cc3aa21d7a747c385ee3edd0d7c14ab6237a7b8a71102355db3f55533"
+    }
+   ]
+  },
+  {
+   "region": "king",
+   "name": "King County, Washington",
+   "shortName": "King County, WA",
+   "counties": [
+    "53033"
+   ],
+   "window": [
+    1979,
+    2025
+   ],
+   "data": {
+    "paidClaims": 2498,
+    "lossYears": 44,
+    "totalPaid": 96348270.44,
+    "largestYear": {
+     "waterYear": 2009,
+     "loss": 29393471.66,
+     "claims": 651
+    },
+    "sfhaShareOfPaid": 0.7872519626310793,
+    "meanClaimBigYears": 39212.204618927964,
+    "meanClaimSmallYears": 24632.05281818182
+   },
+   "frequency": {
+    "model": "zero-inflated-lognormal",
+    "p0": 0.06382978723404255,
+    "mu": 2.5940840980563213,
+    "sigma": 1.5928389117701907,
+    "cap": 4503,
+    "ksStatistic": 0.13076300490974324,
+    "meanCount": 53.148936170212764,
+    "dispersionRatio": 301.91694224945167,
+    "check": [
+     {
+      "label": "No claims",
+      "observed": 3,
+      "zeroInflatedLognormal": 2.9999999999999996,
+      "negativeBinomial": 7.147443094216132,
+      "poisson": 3.8887333100519803e-22
+     },
+     {
+      "label": "1-9 claims",
+      "observed": 19,
+      "zeroInflatedLognormal": 18.251306679499447,
+      "negativeBinomial": 11.62719618287497,
+      "poisson": 4.346803257396912e-12
+     },
+     {
+      "label": "10-99 claims",
+      "observed": 21,
+      "zeroInflatedLognormal": 21.17546413331568,
+      "negativeBinomial": 20.184163130717657,
+      "poisson": 46.99999969183326
+     },
+     {
+      "label": "100+ claims",
+      "observed": 4,
+      "zeroInflatedLognormal": 4.57322918718488,
+      "negativeBinomial": 8.041197592191244,
+      "poisson": 3.0816239871001017e-07
+     }
+    ],
+    "negativeBinomial": {
+     "model": "negative-binomial",
+     "method": "mle",
+     "r": 0.3808160373542192,
+     "p": 0.00711410050764978,
+     "mean": 53.148936170212764,
+     "variance": 16046.56429232192,
+     "logLikelihood": -215.23510294188313,
+     "cap": 4503
+    }
+   },
+   "severity": {
+    "model": "analog-years",
+    "neighbors": 5,
+    "observedMean": 38570.170136108885,
+    "observedMedian": 18466.5,
+    "observedMax": 756870.0,
+    "countSeverityCorrelation": 0.38263570130113644,
+    "lognormal": {
+     "model": "lognormal",
+     "mu": 9.749116342564468,
+     "sigma": 1.3905251463768231,
+     "n": 2498,
+     "fittedMean": 45066.589151828666,
+     "ksStatistic": 0.029486334698707317,
+     "quantiles": [
+      {
+       "q": 0.1,
+       "observed": 2806.2000000000003,
+       "fitted": 2884.4417642611857
+      },
+      {
+       "q": 0.25,
+       "observed": 7117.0,
+       "fitted": 6709.108662396782
+      },
+      {
+       "q": 0.5,
+       "observed": 18466.5,
+       "fitted": 17139.077042924288
+      },
+      {
+       "q": 0.75,
+       "observed": 47470.0,
+       "fitted": 43783.455696535835
+      },
+      {
+       "q": 0.9,
+       "observed": 98219.50000000003,
+       "fitted": 101838.75629693446
+      },
+      {
+       "q": 0.95,
+       "observed": 135339.65000000002,
+       "fitted": 168775.83156314696
+      },
+      {
+       "q": 0.99,
+       "observed": 290126.0700000009,
+       "fitted": 435374.36999986414
+      }
+     ]
+    }
+   },
+   "simulation": {
+    "seed": 20261206,
+    "years": 210000,
+    "metrics": {
+     "expectedAnnualLoss": 1630257.6001095239,
+     "standardDeviation": 5575777.490098318,
+     "probabilityOfLossYear": 0.9364476190476191,
+     "var95": 6970465.699999989,
+     "var99": 21464675.520000033,
+     "var995": 32607299.36500004,
+     "tvar95": 17724612.693428572,
+     "tvar99": 42230034.46714286
+    },
+    "returnPeriodLosses": {
+     "2": 290952.5,
+     "5": 1545761.0000000014,
+     "10": 3388790.4000000013,
+     "25": 8570058.199999982,
+     "50": 13966180.959999984,
+     "100": 21464675.520000033,
+     "250": 36672670.63999987
+    },
+    "curve": [
+     {
+      "returnPeriod": 1.26,
+      "loss": 35974.0
+     },
+     {
+      "returnPeriod": 1.58,
+      "loss": 135879.0
+     },
+     {
+      "returnPeriod": 2.0,
+      "loss": 290952.5
+     },
+     {
+      "returnPeriod": 2.51,
+      "loss": 578369.7171314738
+     },
+     {
+      "returnPeriod": 3.16,
+      "loss": 920862.88607595
+     },
+     {
+      "returnPeriod": 3.98,
+      "loss": 1205565.0753768843
+     },
+     {
+      "returnPeriod": 5.01,
+      "loss": 1549456.8842315373
+     },
+     {
+      "returnPeriod": 6.31,
+      "loss": 2075765.6513470681
+     },
+     {
+      "returnPeriod": 7.94,
+      "loss": 2704144.166246853
+     },
+     {
+      "returnPeriod": 10.0,
+      "loss": 3388790.4000000013
+     },
+     {
+      "returnPeriod": 12.59,
+      "loss": 4188009.5941223186
+     },
+     {
+      "returnPeriod": 15.85,
+      "loss": 5109703.599369079
+     },
+     {
+      "returnPeriod": 19.95,
+      "loss": 6945702.819548873
+     },
+     {
+      "returnPeriod": 25.12,
+      "loss": 8589112.390127376
+     },
+     {
+      "returnPeriod": 31.62,
+      "loss": 10155277.040480718
+     },
+     {
+      "returnPeriod": 39.81,
+      "loss": 11918271.46571215
+     },
+     {
+      "returnPeriod": 50.12,
+      "loss": 13990097.511572227
+     },
+     {
+      "returnPeriod": 63.1,
+      "loss": 16179821.982567353
+     },
+     {
+      "returnPeriod": 79.43,
+      "loss": 18673925.2582148
+     },
+     {
+      "returnPeriod": 100.0,
+      "loss": 21464675.520000033
+     },
+     {
+      "returnPeriod": 125.89,
+      "loss": 24862115.28040353
+     },
+     {
+      "returnPeriod": 158.49,
+      "loss": 28628714.036027357
+     },
+     {
+      "returnPeriod": 199.53,
+      "loss": 32575163.306169707
+     },
+     {
+      "returnPeriod": 251.19,
+      "loss": 36766550.77761922
+     },
+     {
+      "returnPeriod": 316.23,
+      "loss": 41183870.78053982
+     },
+     {
+      "returnPeriod": 398.11,
+      "loss": 46935092.75536852
+     },
+     {
+      "returnPeriod": 501.19,
+      "loss": 51910508.258145586
+     },
+     {
+      "returnPeriod": 630.96,
+      "loss": 56813802.5846969
+     },
+     {
+      "returnPeriod": 794.33,
+      "loss": 63292087.21186435
+     },
+     {
+      "returnPeriod": 1000.0,
+      "loss": 70151084.31599903
+     }
+    ],
+    "horizon": {
+     "years": 30,
+     "paths": 7000,
+     "meanTotal": 48907728.00328571,
+     "p95Total": 103905529.34999998,
+     "p99Total": 169191083.37000015,
+     "medianWorstYear": 12796097.5,
+     "probabilityAtLeastOne100YearLoss": 0.25985714285714284
+    },
+    "backtest": [
+     {
+      "returnPeriod": 2,
+      "model": 290952.5,
+      "history": 241948.61
+     },
+     {
+      "returnPeriod": 5,
+      "model": 1545761.0000000014,
+      "history": 1429669.18
+     },
+     {
+      "returnPeriod": 10,
+      "model": 3388790.4000000013,
+      "history": 3097234.0
+     },
+     {
+      "returnPeriod": 25,
+      "model": 8570058.199999982,
+      "history": 18234991.38
+     }
+    ],
+    "tailCheck": {
+     "worstObservedLoss": 29393471.66,
+     "modelReturnPeriod": 164.83516483516485,
+     "probabilityInRecord": 0.24873870013601596
+    },
+    "sensitivity": [
+     {
+      "frequency": "Zero-inflated lognormal",
+      "severity": "Analog years (main model)",
+      "expectedAnnualLoss": 1619114.35715,
+      "loss100": 20742854.030000143,
+      "tvar99": 41799830.90833333,
+      "worstYearReturnPeriod": 167.59776536312847
+     },
+     {
+      "frequency": "Zero-inflated lognormal, capped at worst year",
+      "severity": "Analog years",
+      "expectedAnnualLoss": 1462963.26645,
+      "loss100": 21272283.690000016,
+      "tvar99": 25703560.795,
+      "worstYearReturnPeriod": 4615.384615384615
+     },
+     {
+      "frequency": "Zero-inflated lognormal",
+      "severity": "All claims, resampled",
+      "expectedAnnualLoss": 1711105.7050833334,
+      "loss100": 20559035.430000037,
+      "tvar99": 41028497.903333336,
+      "worstYearReturnPeriod": 174.41860465116278
+     },
+     {
+      "frequency": "Zero-inflated lognormal",
+      "severity": "Fitted lognormal",
+      "expectedAnnualLoss": 1940769.5715620907,
+      "loss100": 22483627.138401117,
+      "tvar99": 44538778.153100684,
+      "worstYearReturnPeriod": 161.72506738544476
+     },
+     {
+      "frequency": "Negative binomial (MLE)",
+      "severity": "All claims, resampled",
+      "expectedAnnualLoss": 2056975.9216166667,
+      "loss100": 15966022.160000004,
+      "tvar99": 20664983.071666665,
+      "worstYearReturnPeriod": 2000.0
+     },
+     {
+      "frequency": "Negative binomial (moments)",
+      "severity": "All claims, resampled",
+      "expectedAnnualLoss": 2057979.4516666667,
+      "loss100": 24435134.79000001,
+      "tvar99": 34047422.54833333,
+      "worstYearReturnPeriod": 166.2049861495845
+     }
+    ]
+   },
+   "history": {
+    "meanAnnualLoss": 2049963.2008510637,
+    "meanStandardError": 790883.6669798292,
+    "ranked": [
+     {
+      "waterYear": 2009,
+      "loss": 29393471.66,
+      "returnPeriod": 48.0
+     },
+     {
+      "waterYear": 2007,
+      "loss": 18234991.38,
+      "returnPeriod": 24.0
+     },
+     {
+      "waterYear": 1991,
+      "loss": 13534545.74,
+      "returnPeriod": 16.0
+     },
+     {
+      "waterYear": 1996,
+      "loss": 11349013.33,
+      "returnPeriod": 12.0
+     },
+     {
+      "waterYear": 2020,
+      "loss": 3097234.0,
+      "returnPeriod": 9.6
+     },
+     {
+      "waterYear": 1987,
+      "loss": 2944814.25,
+      "returnPeriod": 8.0
+     },
+     {
+      "waterYear": 2008,
+      "loss": 2570579.83,
+      "returnPeriod": 6.857
+     },
+     {
+      "waterYear": 1997,
+      "loss": 2360259.98,
+      "returnPeriod": 6.0
+     },
+     {
+      "waterYear": 2023,
+      "loss": 1692740.8,
+      "returnPeriod": 5.333
+     },
+     {
+      "waterYear": 1990,
+      "loss": 1429669.18,
+      "returnPeriod": 4.8
+     },
+     {
+      "waterYear": 2013,
+      "loss": 1148251.64,
+      "returnPeriod": 4.364
+     },
+     {
+      "waterYear": 2016,
+      "loss": 1107201.6,
+      "returnPeriod": 4.0
+     },
+     {
+      "waterYear": 2022,
+      "loss": 946834.99,
+      "returnPeriod": 3.692
+     },
+     {
+      "waterYear": 2021,
+      "loss": 817842.34,
+      "returnPeriod": 3.429
+     },
+     {
+      "waterYear": 2011,
+      "loss": 617972.94,
+      "returnPeriod": 3.2
+     },
+     {
+      "waterYear": 1980,
+      "loss": 610188.4,
+      "returnPeriod": 3.0
+     },
+     {
+      "waterYear": 1981,
+      "loss": 414818.03,
+      "returnPeriod": 2.824
+     },
+     {
+      "waterYear": 2014,
+      "loss": 348134.83,
+      "returnPeriod": 2.667
+     },
+     {
+      "waterYear": 1986,
+      "loss": 347441.61,
+      "returnPeriod": 2.526
+     },
+     {
+      "waterYear": 2002,
+      "loss": 345190.93,
+      "returnPeriod": 2.4
+     },
+     {
+      "waterYear": 2024,
+      "loss": 341781.0,
+      "returnPeriod": 2.286
+     },
+     {
+      "waterYear": 1979,
+      "loss": 258615.08,
+      "returnPeriod": 2.182
+     },
+     {
+      "waterYear": 2025,
+      "loss": 254533.05,
+      "returnPeriod": 2.087
+     },
+     {
+      "waterYear": 1983,
+      "loss": 241948.61,
+      "returnPeriod": 2.0
+     },
+     {
+      "waterYear": 2004,
+      "loss": 224578.68,
+      "returnPeriod": 1.92
+     },
+     {
+      "waterYear": 2006,
+      "loss": 218851.29,
+      "returnPeriod": 1.846
+     },
+     {
+      "waterYear": 1982,
+      "loss": 206210.81,
+      "returnPeriod": 1.778
+     },
+     {
+      "waterYear": 2017,
+      "loss": 198543.14,
+      "returnPeriod": 1.714
+     },
+     {
+      "waterYear": 2005,
+      "loss": 177395.3,
+      "returnPeriod": 1.655
+     },
+     {
+      "waterYear": 1999,
+      "loss": 153488.81,
+      "returnPeriod": 1.6
+     },
+     {
+      "waterYear": 2000,
+      "loss": 150151.46,
+      "returnPeriod": 1.548
+     },
+     {
+      "waterYear": 2003,
+      "loss": 124230.4,
+      "returnPeriod": 1.5
+     },
+     {
+      "waterYear": 2001,
+      "loss": 93622.55,
+      "returnPeriod": 1.455
+     },
+     {
+      "waterYear": 1984,
+      "loss": 89148.4,
+      "returnPeriod": 1.412
+     },
+     {
+      "waterYear": 1998,
+      "loss": 67063.09,
+      "returnPeriod": 1.371
+     },
+     {
+      "waterYear": 1995,
+      "loss": 52735.36,
+      "returnPeriod": 1.333
+     },
+     {
+      "waterYear": 2015,
+      "loss": 43760.64,
+      "returnPeriod": 1.297
+     },
+     {
+      "waterYear": 2012,
+      "loss": 40804.74,
+      "returnPeriod": 1.263
+     },
+     {
+      "waterYear": 1992,
+      "loss": 28262.77,
+      "returnPeriod": 1.231
+     },
+     {
+      "waterYear": 2010,
+      "loss": 21262.1,
+      "returnPeriod": 1.2
+     },
+     {
+      "waterYear": 1993,
+      "loss": 18152.66,
+      "returnPeriod": 1.171
+     },
+     {
+      "waterYear": 1989,
+      "loss": 14558.97,
+      "returnPeriod": 1.143
+     },
+     {
+      "waterYear": 2018,
+      "loss": 10308.16,
+      "returnPeriod": 1.116
+     },
+     {
+      "waterYear": 1994,
+      "loss": 7065.91,
+      "returnPeriod": 1.091
+     },
+     {
+      "waterYear": 1985,
+      "loss": 0.0,
+      "returnPeriod": 1.067
+     },
+     {
+      "waterYear": 1988,
+      "loss": 0.0,
+      "returnPeriod": 1.043
+     },
+     {
+      "waterYear": 2019,
+      "loss": 0.0,
+      "returnPeriod": 1.021
+     }
+    ]
+   },
+   "hazard": {
+    "gauge": {
+     "id": "12144500",
+     "name": "SNOQUALMIE RIVER NEAR SNOQUALMIE, WA",
+     "url": "https://waterdata.usgs.gov/monitoring-location/USGS-12144500/",
+     "excludedHistoricPeaks": 0,
+     "label": "Snoqualmie River near Snoqualmie"
+    },
+    "lp3": {
+     "n": 66,
+     "lowOutliers": 0,
+     "lowOutlierThreshold": 8465.042286527574,
+     "keptFraction": 1.0,
+     "meanLog10": 4.476660888105448,
+     "sdLog10": 0.19119375442596007,
+     "skew": -0.3317825401659679
+    },
+    "record": [
+     1959,
+     2024
+    ],
+    "missingYears": 0,
+    "flows": {
+     "2": 30704.430825252195,
+     "5": 43629.630370273306,
+     "10": 51740.29154187821,
+     "25": 61463.686631628785,
+     "50": 68343.68437030574,
+     "100": 74934.13631625302,
+     "250": 83303.90596704162
+    },
+    "exceedanceCheck": [
+     {
+      "returnPeriod": 10,
+      "expected": 6.6,
+      "observed": 7
+     },
+     {
+      "returnPeriod": 25,
+      "expected": 2.64,
+      "observed": 1
+     },
+     {
+      "returnPeriod": 100,
+      "expected": 0.66,
+      "observed": 0
+     }
+    ],
+    "largestPeaks": [
+     {
+      "waterYear": 1991,
+      "flow": 74300.0,
+      "returnPeriod": 93.44141524965013
+     },
+     {
+      "waterYear": 1960,
+      "flow": 61000.0,
+      "returnPeriod": 23.888435335180937
+     },
+     {
+      "waterYear": 2009,
+      "flow": 60700.0,
+      "returnPeriod": 23.19778038559491
+     },
+     {
+      "waterYear": 1987,
+      "flow": 58100.0,
+      "returnPeriod": 18.04331801818407
+     },
+     {
+      "waterYear": 2007,
+      "flow": 55000.0,
+      "returnPeriod": 13.470839752285004
+     }
+    ]
+   },
+   "parametric": {
+    "triggerReturnPeriod": 10,
+    "triggerFlow": 51740.29154187821,
+    "payout": 3389000.0,
+    "expectedPayout": 338900.0,
+    "premium": 423625.0,
+    "premiumLoading": 0.25,
+    "years": [
+     1979,
+     2024
+    ],
+    "yearCount": 46,
+    "spearmanPeakVsLoss": 0.49580557705966655,
+    "observedTriggers": 4,
+    "expectedTriggers": 4.6000000000000005,
+    "damagingYears": 4,
+    "hits": [
+     1991,
+     2007,
+     2009
+    ],
+    "misses": [
+     1996
+    ],
+    "falseTriggers": [
+     1987
+    ],
+    "bootstrap": {
+     "paths": 7000,
+     "grossTvar99": 29393471.660000008,
+     "netTvar99": 26428096.660000008,
+     "grossP99Total": 144605149.35590002,
+     "netP99Total": 138129021.83480003,
+     "grossMeanAnnual": 2073637.563841952,
+     "netMeanAnnual": 2202952.120984809
+    }
+   },
+   "takeup": {
+    "resContractsInForce": 4503,
+    "totalResStructures": 590612,
+    "resContractsInForceSfha": 2533,
+    "totalResStructuresSfha": 5854,
+    "rate": 0.007624294799292937,
+    "rateSfha": 0.4326955927570892,
+    "rateOutsideSfha": 0.0033689150041555653,
+    "asOfDate": "2026-11-18"
+   },
+   "inputsSha256": "71c0a85dad2c8912c53eff0c9bfc0cc72cbd3975c6de64c2f1d16989ea00f009",
+   "retrievedAt": "2026-12-06T23:33:59+00:00",
+   "cpiBaseYearMonths": 11,
+   "sources": [
+    {
+     "name": "FRED CPIAUCSL (CPI-U, monthly)",
+     "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL",
+     "sha256": "c9be2d4909ffd28d91f07df5d113151b0fe7ba602144ee6fd453d3bc8426efde"
+    },
+    {
+     "name": "OpenFEMA NFIP Redacted Claims v3, county 53033",
+     "url": "https://www.fema.gov/api/open/v3/NfipClaims",
+     "records": 3385,
+     "sha256": "6d69fed379e9b6ae8b3df2df8f2dd77883239823ab13e88ae91699bc8ac1ce7d"
+    },
+    {
+     "name": "OpenFEMA NFIP Residential Penetration Rates v1",
+     "url": "https://www.fema.gov/api/open/v1/NfipResidentialPenetrationRates"
+    },
+    {
+     "name": "USGS annual peak streamflow, 12144500",
+     "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/peaks/items?monitoring_location_id=USGS-12144500&parameter_code=00060",
+     "sha256": "be1282c67dc6b3bb545b5fba659d590442e88d199148f501a8bf3980a736f4ed"
+    }
+   ]
+  },
+  {
+   "region": "passaic",
+   "name": "Passaic and Morris counties, New Jersey",
+   "shortName": "Passaic basin, NJ",
+   "counties": [
+    "34031",
+    "34027"
+   ],
+   "window": [
+    1979,
+    2025
+   ],
+   "data": {
+    "paidClaims": 20247,
+    "lossYears": 47,
+    "totalPaid": 828970286.33,
+    "largestYear": {
+     "waterYear": 2011,
+     "loss": 369222880.64,
+     "claims": 6343
+    },
+    "sfhaShareOfPaid": 0.9085508172958371,
+    "meanClaimBigYears": 41266.31025644886,
+    "meanClaimSmallYears": 20865.383676012465
+   },
+   "frequency": {
+    "model": "zero-inflated-lognormal",
+    "p0": 0.0,
+    "mu": 4.084245134533837,
+    "sigma": 2.124749096573071,
+    "cap": 12686,
+    "ksStatistic": 0.10497776751391652,
+    "meanCount": 430.78723404255317,
+    "dispersionRatio": 2550.230282102985,
+    "check": [
+     {
+      "label": "No claims",
+      "observed": 0,
+      "zeroInflatedLognormal": 0.0,
+      "negativeBinomial": 4.168199674704686,
+      "poisson": 3.833356752573335e-186
+     },
+     {
+      "label": "1-9 claims",
+      "observed": 9,
+      "zeroInflatedLognormal": 9.125519016920185,
+      "negativeBinomial": 5.893272582888758,
+      "poisson": 5.512253220203459e-168
+     },
+     {
+      "label": "10-99 claims",
+      "observed": 21,
+      "zeroInflatedLognormal": 18.882913845476576,
+      "negativeBinomial": 11.730591629408911,
+      "poisson": 3.300737769022166e-81
+     },
+     {
+      "label": "100+ claims",
+      "observed": 17,
+      "zeroInflatedLognormal": 18.991567137603237,
+      "negativeBinomial": 25.207936112997643,
+      "poisson": 47.0
+     }
+    ],
+    "negativeBinomial": {
+     "model": "negative-binomial",
+     "method": "mle",
+     "r": 0.33890868094923143,
+     "p": 0.0007861009745507046,
+     "mean": 430.78723404255317,
+     "variance": 1098606.649398705,
+     "logLikelihood": -302.64365821617656,
+     "cap": 12686
+    }
+   },
+   "severity": {
+    "model": "analog-years",
+    "neighbors": 5,
+    "observedMean": 40942.87272188473,
+    "observedMedian": 19085.0,
+    "observedMax": 1869788.0,
+    "countSeverityCorrelation": 0.24196160721382878,
+    "lognormal": {
+     "model": "lognormal",
+     "mu": 9.792780521807856,
+     "sigma": 1.363977772662044,
+     "n": 20247,
+     "fittedMean": 45387.78086976273,
+     "ksStatistic": 0.03088220919247331,
+     "quantiles": [
+      {
+       "q": 0.1,
+       "observed": 2917.2000000000003,
+       "fitted": 3117.4563376313563
+      },
+      {
+       "q": 0.25,
+       "observed": 7297.5,
+       "fitted": 7135.17099047653
+      },
+      {
+       "q": 0.5,
+       "observed": 19085.0,
+       "fitted": 17904.019537860764
+      },
+      {
+       "q": 0.75,
+       "observed": 49594.5,
+       "fitted": 44925.89120007779
+      },
+      {
+       "q": 0.9,
+       "observed": 93210.6,
+       "fitted": 102825.47079894527
+      },
+      {
+       "q": 0.95,
+       "observed": 127393.30000000002,
+       "fitted": 168775.43245984823
+      },
+      {
+       "q": 0.99,
+       "observed": 332983.78000000195,
+       "fitted": 427567.44178558997
+      }
+     ]
+    }
+   },
+   "simulation": {
+    "seed": 20261206,
+    "years": 210000,
+    "metrics": {
+     "expectedAnnualLoss": 17019553.503790475,
+     "standardDeviation": 65142510.064561695,
+     "probabilityOfLossYear": 1.0,
+     "var95": 73801614.34999995,
+     "var99": 389206061.7900014,
+     "var995": 594694512.5200001,
+     "tvar95": 237750985.82942858,
+     "tvar99": 550798347.6457143
+    },
+    "returnPeriodLosses": {
+     "2": 2183198.0,
+     "5": 6294248.800000001,
+     "10": 29128785.10000002,
+     "25": 92158449.03999975,
+     "50": 217450627.95999995,
+     "100": 389206061.7900014,
+     "250": 600085334.1199993
+    },
+    "curve": [
+     {
+      "returnPeriod": 1.26,
+      "loss": 204096.0
+     },
+     {
+      "returnPeriod": 1.58,
+      "loss": 776491.1265822793
+     },
+     {
+      "returnPeriod": 2.0,
+      "loss": 2183198.0
+     },
+     {
+      "returnPeriod": 2.51,
+      "loss": 3116451.1792828683
+     },
+     {
+      "returnPeriod": 3.16,
+      "loss": 4109732.7215189873
+     },
+     {
+      "returnPeriod": 3.98,
+      "loss": 5200754.743718592
+     },
+     {
+      "returnPeriod": 5.01,
+      "loss": 6306752.191616766
+     },
+     {
+      "returnPeriod": 6.31,
+      "loss": 12118425.786053877
+     },
+     {
+      "returnPeriod": 7.94,
+      "loss": 16963401.372795973
+     },
+     {
+      "returnPeriod": 10.0,
+      "loss": 29128785.10000002
+     },
+     {
+      "returnPeriod": 12.59,
+      "loss": 38355445.64575059
+     },
+     {
+      "returnPeriod": 15.85,
+      "loss": 57883735.66246051
+     },
+     {
+      "returnPeriod": 19.95,
+      "loss": 73607787.67167923
+     },
+     {
+      "returnPeriod": 25.12,
+      "loss": 92597230.6719743
+     },
+     {
+      "returnPeriod": 31.62,
+      "loss": 115643082.02340293
+     },
+     {
+      "returnPeriod": 39.81,
+      "loss": 145087774.40618065
+     },
+     {
+      "returnPeriod": 50.12,
+      "loss": 217950674.31125298
+     },
+     {
+      "returnPeriod": 63.1,
+      "loss": 265286033.8320125
+     },
+     {
+      "returnPeriod": 79.43,
+      "loss": 319697425.57459503
+     },
+     {
+      "returnPeriod": 100.0,
+      "loss": 389206061.7900014
+     },
+     {
+      "returnPeriod": 125.89,
+      "loss": 469265327.48320013
+     },
+     {
+      "returnPeriod": 158.49,
+      "loss": 553588633.5085429
+     },
+     {
+      "returnPeriod": 199.53,
+      "loss": 594643712.9993987
+     },
+     {
+      "returnPeriod": 251.19,
+      "loss": 600192223.7115331
+     },
+     {
+      "returnPeriod": 316.23,
+      "loss": 603718856.8058378
+     },
+     {
+      "returnPeriod": 398.11,
+      "loss": 606651403.270729
+     },
+     {
+      "returnPeriod": 501.19,
+      "loss": 608489419.3439614
+     },
+     {
+      "returnPeriod": 630.96,
+      "loss": 610535062.8773934
+     },
+     {
+      "returnPeriod": 794.33,
+      "loss": 612041958.4243073
+     },
+     {
+      "returnPeriod": 1000.0,
+      "loss": 613919387.3799999
+     }
+    ],
+    "horizon": {
+     "years": 30,
+     "paths": 7000,
+     "meanTotal": 510586605.1137143,
+     "p95Total": 1181385672.9499996,
+     "p99Total": 1621652366.65,
+     "medianWorstYear": 196922660.0,
+     "probabilityAtLeastOne100YearLoss": 0.26185714285714284
+    },
+    "backtest": [
+     {
+      "returnPeriod": 2,
+      "model": 2183198.0,
+      "history": 847775.81
+     },
+     {
+      "returnPeriod": 5,
+      "model": 6294248.800000001,
+      "history": 7663193.96
+     },
+     {
+      "returnPeriod": 10,
+      "model": 29128785.10000002,
+      "history": 69182361.2
+     },
+     {
+      "returnPeriod": 25,
+      "model": 92158449.03999975,
+      "history": 90026128.28
+     }
+    ],
+    "tailCheck": {
+     "worstObservedLoss": 369222880.64,
+     "modelReturnPeriod": 94.42446043165468,
+     "probabilityInRecord": 0.393716060971955
+    },
+    "sensitivity": [
+     {
+      "frequency": "Zero-inflated lognormal",
+      "severity": "Analog years (main model)",
+      "expectedAnnualLoss": 17085480.88725,
+      "loss100": 386602554.8900029,
+      "tvar99": 543194988.4683334,
+      "worstYearReturnPeriod": 94.04388714733543
+     },
+     {
+      "frequency": "Zero-inflated lognormal, capped at worst year",
+      "severity": "Analog years",
+      "expectedAnnualLoss": 14448641.971783333,
+      "loss100": 298920385.97,
+      "tvar99": 305908477.6483333,
+      "worstYearReturnPeriod": null
+     },
+     {
+      "frequency": "Zero-inflated lognormal",
+      "severity": "All claims, resampled",
+      "expectedAnnualLoss": 18326082.953066666,
+      "loss100": 354060874.01000214,
+      "tvar99": 479776060.1433333,
+      "worstYearReturnPeriod": 106.76156583629893
+     },
+     {
+      "frequency": "Zero-inflated lognormal",
+      "severity": "Fitted lognormal",
+      "expectedAnnualLoss": 19760249.46083077,
+      "loss100": 365934555.7352695,
+      "tvar99": 517326773.16000396,
+      "worstYearReturnPeriod": 100.84033613445378
+     },
+     {
+      "frequency": "Negative binomial (MLE)",
+      "severity": "All claims, resampled",
+      "expectedAnnualLoss": 17476348.992916666,
+      "loss100": 145868522.04000026,
+      "tvar99": 191280783.095,
+      "worstYearReturnPeriod": 8571.42857142857
+     },
+     {
+      "frequency": "Negative binomial (moments)",
+      "severity": "All claims, resampled",
+      "expectedAnnualLoss": 17770012.438166667,
+      "loss100": 216361194.20000008,
+      "tvar99": 298639965.6816667,
+      "worstYearReturnPeriod": 645.1612903225806
+     }
+    ]
+   },
+   "history": {
+    "meanAnnualLoss": 17637665.666595746,
+    "meanStandardError": 8308268.151564335,
+    "ranked": [
+     {
+      "waterYear": 2011,
+      "loss": 369222880.64,
+      "returnPeriod": 48.0
+     },
+     {
+      "waterYear": 1984,
+      "loss": 90026128.28,
+      "returnPeriod": 24.0
+     },
+     {
+      "waterYear": 2010,
+      "loss": 82915284.98,
+      "returnPeriod": 16.0
+     },
+     {
+      "waterYear": 2007,
+      "loss": 73247427.32,
+      "returnPeriod": 12.0
+     },
+     {
+      "waterYear": 1999,
+      "loss": 69182361.2,
+      "returnPeriod": 9.6
+     },
+     {
+      "waterYear": 2021,
+      "loss": 34771506.96,
+      "returnPeriod": 8.0
+     },
+     {
+      "waterYear": 2005,
+      "loss": 25704914.15,
+      "returnPeriod": 6.857
+     },
+     {
+      "waterYear": 2024,
+      "loss": 12925437.9,
+      "returnPeriod": 6.0
+     },
+     {
+      "waterYear": 1979,
+      "loss": 8845398.95,
+      "returnPeriod": 5.333
+     },
+     {
+      "waterYear": 2018,
+      "loss": 7663193.96,
+      "returnPeriod": 4.8
+     },
+     {
+      "waterYear": 2006,
+      "loss": 6888723.12,
+      "returnPeriod": 4.364
+     },
+     {
+      "waterYear": 2013,
+      "loss": 5869845.07,
+      "returnPeriod": 4.0
+     },
+     {
+      "waterYear": 1980,
+      "loss": 5647274.03,
+      "returnPeriod": 3.692
+     },
+     {
+      "waterYear": 1989,
+      "loss": 5040227.98,
+      "returnPeriod": 3.429
+     },
+     {
+      "waterYear": 1997,
+      "loss": 4826499.57,
+      "returnPeriod": 3.2
+     },
+     {
+      "waterYear": 2000,
+      "loss": 4629275.83,
+      "returnPeriod": 3.0
+     },
+     {
+      "waterYear": 1983,
+      "loss": 4292586.73,
+      "returnPeriod": 2.824
+     },
+     {
+      "waterYear": 1987,
+      "loss": 3211857.71,
+      "returnPeriod": 2.667
+     },
+     {
+      "waterYear": 1996,
+      "loss": 2710947.68,
+      "returnPeriod": 2.526
+     },
+     {
+      "waterYear": 1990,
+      "loss": 1175976.13,
+      "returnPeriod": 2.4
+     },
+     {
+      "waterYear": 1993,
+      "loss": 1049723.66,
+      "returnPeriod": 2.286
+     },
+     {
+      "waterYear": 1998,
+      "loss": 856336.72,
+      "returnPeriod": 2.182
+     },
+     {
+      "waterYear": 2003,
+      "loss": 852824.51,
+      "returnPeriod": 2.087
+     },
+     {
+      "waterYear": 1994,
+      "loss": 847775.81,
+      "returnPeriod": 2.0
+     },
+     {
+      "waterYear": 1992,
+      "loss": 843429.91,
+      "returnPeriod": 1.92
+     },
+     {
+      "waterYear": 1982,
+      "loss": 767553.62,
+      "returnPeriod": 1.846
+     },
+     {
+      "waterYear": 2004,
+      "loss": 725259.69,
+      "returnPeriod": 1.778
+     },
+     {
+      "waterYear": 1981,
+      "loss": 454217.51,
+      "returnPeriod": 1.714
+     },
+     {
+      "waterYear": 2008,
+      "loss": 430283.13,
+      "returnPeriod": 1.655
+     },
+     {
+      "waterYear": 1985,
+      "loss": 402339.4,
+      "returnPeriod": 1.6
+     },
+     {
+      "waterYear": 2023,
+      "loss": 382936.67,
+      "returnPeriod": 1.548
+     },
+     {
+      "waterYear": 1995,
+      "loss": 365965.88,
+      "returnPeriod": 1.5
+     },
+     {
+      "waterYear": 2016,
+      "loss": 273090.54,
+      "returnPeriod": 1.455
+     },
+     {
+      "waterYear": 1988,
+      "loss": 230580.74,
+      "returnPeriod": 1.412
+     },
+     {
+      "waterYear": 2019,
+      "loss": 226733.74,
+      "returnPeriod": 1.371
+     },
+     {
+      "waterYear": 1986,
+      "loss": 208485.76,
+      "returnPeriod": 1.333
+     },
+     {
+      "waterYear": 2014,
+      "loss": 196683.1,
+      "returnPeriod": 1.297
+     },
+     {
+      "waterYear": 2012,
+      "loss": 183990.78,
+      "returnPeriod": 1.263
+     },
+     {
+      "waterYear": 1991,
+      "loss": 180000.81,
+      "returnPeriod": 1.231
+     },
+     {
+      "waterYear": 2001,
+      "loss": 178958.1,
+      "returnPeriod": 1.2
+     },
+     {
+      "waterYear": 2020,
+      "loss": 157730.52,
+      "returnPeriod": 1.171
+     },
+     {
+      "waterYear": 2009,
+      "loss": 144771.0,
+      "returnPeriod": 1.143
+     },
+     {
+      "waterYear": 2022,
+      "loss": 85048.11,
+      "returnPeriod": 1.116
+     },
+     {
+      "waterYear": 2017,
+      "loss": 50396.78,
+      "returnPeriod": 1.091
+     },
+     {
+      "waterYear": 2015,
+      "loss": 41367.37,
+      "returnPeriod": 1.067
+     },
+     {
+      "waterYear": 2025,
+      "loss": 29418.51,
+      "returnPeriod": 1.043
+     },
+     {
+      "waterYear": 2002,
+      "loss": 6635.77,
+      "returnPeriod": 1.021
+     }
+    ]
+   },
+   "hazard": {
+    "gauge": {
+     "id": "01389500",
+     "name": "Passaic River at Little Falls NJ",
+     "url": "https://waterdata.usgs.gov/monitoring-location/USGS-01389500/",
+     "excludedHistoricPeaks": 5,
+     "label": "Passaic River at Little Falls"
+    },
+    "lp3": {
+     "n": 126,
+     "lowOutliers": 0,
+     "lowOutlierThreshold": 1675.1509321215808,
+     "keptFraction": 1.0,
+     "meanLog10": 3.8507328344743814,
+     "sdLog10": 0.2025672451568178,
+     "skew": 0.2613430775040534
+    },
+    "record": [
+     1898,
+     2023
+    ],
+    "missingYears": 0,
+    "flows": {
+     "2": 6949.063907975357,
+     "5": 10425.074668557534,
+     "10": 13039.946300800859,
+     "25": 16706.754391258375,
+     "50": 19707.252061605934,
+     "100": 22943.230203926665,
+     "250": 27633.90437009071
+    },
+    "exceedanceCheck": [
+     {
+      "returnPeriod": 10,
+      "expected": 12.6,
+      "observed": 9
+     },
+     {
+      "returnPeriod": 25,
+      "expected": 5.04,
+      "observed": 6
+     },
+     {
+      "returnPeriod": 100,
+      "expected": 1.26,
+      "observed": 2
+     }
+    ],
+    "largestPeaks": [
+     {
+      "waterYear": 1904,
+      "flow": 31700.0,
+      "returnPeriod": 514.5799613738682
+     },
+     {
+      "waterYear": 1902,
+      "flow": 23400.0,
+      "returnPeriod": 109.81328319004123
+     },
+     {
+      "waterYear": 2011,
+      "flow": 20800.0,
+      "returnPeriod": 63.570236825092415
+     },
+     {
+      "waterYear": 1945,
+      "flow": 19500.0,
+      "returnPeriod": 47.7394224273161
+     },
+     {
+      "waterYear": 1936,
+      "flow": 19200.0,
+      "returnPeriod": 44.62848883615535
+     }
+    ]
+   },
+   "parametric": {
+    "triggerReturnPeriod": 10,
+    "triggerFlow": 13039.946300800859,
+    "payout": 29129000.0,
+    "expectedPayout": 2912900.0,
+    "premium": 3641125.0,
+    "premiumLoading": 0.25,
+    "years": [
+     1979,
+     2023
+    ],
+    "yearCount": 45,
+    "spearmanPeakVsLoss": 0.7287281387496702,
+    "observedTriggers": 4,
+    "expectedTriggers": 4.5,
+    "damagingYears": 6,
+    "hits": [
+     1984,
+     2007,
+     2010,
+     2011
+    ],
+    "misses": [
+     1999,
+     2021
+    ],
+    "falseTriggers": [],
+    "bootstrap": {
+     "paths": 7000,
+     "grossTvar99": 369222880.64,
+     "netTvar99": 343735005.64,
+     "grossP99Total": 1483689877.9533,
+     "netP99Total": 1430415492.4546003,
+     "grossMeanAnnual": 18149657.174341045,
+     "netMeanAnnual": 19204959.231483907
+    }
+   },
+   "takeup": {
+    "resContractsInForce": 4265,
+    "totalResStructures": 266725,
+    "resContractsInForceSfha": 3221,
+    "totalResStructuresSfha": 5498,
+    "rate": 0.01599025213234605,
+    "rateSfha": 0.5858493997817388,
+    "rateOutsideSfha": 0.003996524095901266,
+    "asOfDate": "2026-11-18"
+   },
+   "inputsSha256": "b04d89dfc0da0b6f10400534d7cc1945495fd423866b7b6678ac18a52eeae3f9",
+   "retrievedAt": "2026-12-06T23:33:59+00:00",
+   "cpiBaseYearMonths": 11,
+   "sources": [
+    {
+     "name": "FRED CPIAUCSL (CPI-U, monthly)",
+     "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL",
+     "sha256": "c9be2d4909ffd28d91f07df5d113151b0fe7ba602144ee6fd453d3bc8426efde"
+    },
+    {
+     "name": "OpenFEMA NFIP Redacted Claims v3, county 34031",
+     "url": "https://www.fema.gov/api/open/v3/NfipClaims",
+     "records": 14394,
+     "sha256": "d3e20f397562a606111f02539ca9e7d04788145674de10eb10f20e5c0988d634"
+    },
+    {
+     "name": "OpenFEMA NFIP Redacted Claims v3, county 34027",
+     "url": "https://www.fema.gov/api/open/v3/NfipClaims",
+     "records": 9464,
+     "sha256": "0a599065e92267abdf1823aa7ef73a822bfc04e6e8f1def06a549d1463260f21"
+    },
+    {
+     "name": "OpenFEMA NFIP Residential Penetration Rates v1",
+     "url": "https://www.fema.gov/api/open/v1/NfipResidentialPenetrationRates"
+    },
+    {
+     "name": "USGS annual peak streamflow, 01389500",
+     "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/peaks/items?monitoring_location_id=USGS-01389500&parameter_code=00060",
+     "sha256": "51e3cfd503f164a338cafa4695d36cece159fe18be9fdaa6cc1115f89300760f"
+    }
+   ]
+  }
+ ]
+}

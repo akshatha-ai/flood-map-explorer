@@ -79,6 +79,28 @@ derived from Flood Insurance Studies. It is not a December 2025 forecast,
 event simulation, satellite observation, property determination, or ground
 truth.
 
+## Flood loss model (frequency × severity Monte Carlo)
+
+`npm run research:loss` reruns an actuarial model of NFIP-insured flood losses
+for Sacramento County (CA), King County (WA) and the Passaic basin (NJ) from the
+committed `public/research/flood-loss/<region>/inputs.json`. It needs Python 3
+with NumPy. It fits a claim-count (frequency) model and a claim-size
+(severity) model, then simulates 210,000 years. From those it reports the
+expected annual loss, 1-in-*T*-year losses, Value at Risk and Tail Value at
+Risk, and 30-year outcomes, and checks each region against its own history. It
+also fits a log-Pearson III flood-frequency curve at one USGS gauge per region
+and tests a river-triggered parametric policy for basis risk.
+
+- Method and limitations: `public/research/flood-loss/method.md`
+- Results table: `public/research/flood-loss/summary.md`
+- Full output: `public/research/flood-loss/result.json`
+- Tests: `python3 -m unittest discover -s scripts/tests -p 'test_flood_loss_model.py'`
+
+`python3 scripts/flood_loss_model.py --fetch` downloads fresh OpenFEMA claims,
+FEMA take-up rates, FRED CPI-U and USGS peaks into the ignored `work/` folder
+(this needs `requests`), then rebuilds the inputs. `--prepare` rebuilds inputs
+from an existing download. Losses are insured losses only, not total damage.
+
 ## Catalog and storage
 
 `public/data/catalog.json` is the bundled last-good fallback. Production builds

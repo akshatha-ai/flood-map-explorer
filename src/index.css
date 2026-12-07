@@ -2603,6 +2603,221 @@ footer a {
   background: none;
 }
 
+.loss-model {
+  margin-top: 18px;
+}
+
+.loss-regions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 18px 0 4px;
+}
+
+.loss-regions button {
+  border: 1px solid #d9e3e1;
+  border-radius: 999px;
+  padding: 7px 13px;
+  color: #42534e;
+  background: #f3f6f4;
+  font: 600 12px/1 'DM Sans', sans-serif;
+  cursor: pointer;
+}
+
+.loss-regions button[aria-pressed='true'] {
+  border-color: #9cc3b8;
+  color: #164f48;
+  background: #fff;
+  font-weight: 700;
+}
+
+.loss-metrics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.loss-chart {
+  margin: 20px 0 0;
+}
+
+.loss-chart figcaption {
+  margin-bottom: 6px;
+  color: #223f3a;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.loss-chart__line {
+  fill: none;
+  stroke: #009c84;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.loss-chart__dot {
+  fill: #d9480f;
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.loss-chart__hit,
+.loss-chart__hit-dot {
+  fill: transparent;
+}
+
+.loss-chart g[tabindex]:focus {
+  outline: none;
+}
+
+.loss-chart g[tabindex]:focus .loss-chart__dot {
+  stroke: #172323;
+}
+
+.loss-chart__marker {
+  stroke: #9aa7a2;
+  stroke-width: 1;
+}
+
+.loss-chart__crosshair {
+  stroke: #9aa7a2;
+  stroke-width: 1;
+  pointer-events: none;
+}
+
+.loss-chart__label {
+  fill: #172323;
+  font: 700 11px/1 'DM Sans', sans-serif;
+}
+
+.loss-chart__label--muted {
+  fill: #56635f;
+  font-weight: 600;
+}
+
+.loss-chart__focus {
+  fill: none;
+  stroke: #172323;
+  stroke-width: 1.5;
+}
+
+.loss-chart__tip rect {
+  fill: #fff;
+  stroke: #c9d3ce;
+}
+
+.loss-chart__tip text {
+  fill: #172323;
+  font: 600 11px/1 'DM Sans', sans-serif;
+}
+
+.loss-chart__tip text.muted {
+  fill: #56635f;
+  font-weight: 500;
+}
+
+.loss-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 6px;
+  color: #43524e;
+  font-size: 11px;
+}
+
+.loss-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.loss-legend .model::before {
+  width: 19px;
+  height: 2px;
+  content: '';
+  background: #009c84;
+}
+
+.loss-legend .history::before {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  content: '';
+  background: #d9480f;
+}
+
+.loss-table-scroll {
+  overflow-x: auto;
+}
+
+.loss-table {
+  width: 100%;
+  margin-top: 12px;
+  border-collapse: collapse;
+  color: #2f3d39;
+  font-size: 12px;
+}
+
+.loss-table caption {
+  margin-bottom: 6px;
+  color: #56635f;
+  font-size: 11px;
+  text-align: left;
+}
+
+.loss-table th,
+.loss-table td {
+  border-bottom: 1px solid #e3e9e5;
+  padding: 6px 8px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.loss-table th[scope='row'],
+.loss-table thead th:first-child,
+.loss-table .text {
+  text-align: left;
+}
+
+.loss-table thead th {
+  color: #43534e;
+  font-weight: 700;
+}
+
+.loss-basis {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  color: #2f3d39;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.loss-note {
+  margin: 8px 0 0;
+  color: #4e5c57;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.loss-details {
+  margin-top: 14px;
+  color: #4e5c57;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.loss-details summary {
+  color: #223f3a;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .loss-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .research-footnote {
   margin: 13px 0 0;
   color: #56635f;
